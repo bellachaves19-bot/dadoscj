@@ -6,81 +6,79 @@
 <title>FIUS · Jurimetria & Predição</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 <style>
-/* ═══════════════ FIUS BRAND COLORS ═══════════════
-   Azul FIUS:    #009edb  (principal)
-   Chumbo:       #111d30  (bg)
+/* ═══════════════ FIUS BRAND ═══════════════
+   Azul FIUS:    #009edb
+   Chumbo:       #111d30
    Azul marinho: #21305a
-   Azul petróleo:#004561
    Azul médio:   #304f9d
    Azul claro:   #68c4d4
    Roxo:         #494092
    Verde:        #8ebf22
-   Verde esc.:   #58b031
    Amarelo:      #efc517
    Vermelho:     #bb274b
    Laranja:      #ea5627
    Cinza:        #6d6e71
-   Cinza claro:  #f3f3f3
-   ════════════════════════════════════════════════ */
+   ═══════════════════════════════════════ */
 
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Verdana,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif}
 html,body{height:100%}
-body{background:#0d1929;color:#f3f3f3;display:flex;min-height:100vh}
+body{background:#f4f6f9;color:#111d30;display:flex;min-height:100vh}
 
 ::-webkit-scrollbar{width:5px;height:5px}
-::-webkit-scrollbar-track{background:#111d30}
-::-webkit-scrollbar-thumb{background:#304f9d;border-radius:99px}
+::-webkit-scrollbar-track{background:#f0f2f5}
+::-webkit-scrollbar-thumb{background:#009edb44;border-radius:99px}
 ::-webkit-scrollbar-thumb:hover{background:#009edb}
 
 /* ── LAYOUT ── */
-#sidebar{width:216px;min-height:100vh;background:#0a1220;border-right:1px solid rgba(0,158,219,.15);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
+#sidebar{width:220px;min-height:100vh;background:#111d30;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
 #main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-#topbar{background:#0a1220;border-bottom:1px solid rgba(0,158,219,.15);padding:11px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-#content{flex:1;overflow-y:auto;padding:24px;background:#0d1929}
+#topbar{background:#fff;border-bottom:1px solid #e8eaf0;padding:12px 28px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+#content{flex:1;overflow-y:auto;padding:28px;background:#f4f6f9}
 
 /* ── SIDEBAR ── */
-.logo-area{padding:22px 18px 18px;border-bottom:1px solid rgba(0,158,219,.15);display:flex;align-items:center;gap:12px}
-.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,#009edb,#304f9d);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:white;flex-shrink:0;letter-spacing:-1px}
-.logo-text .name{font-size:20px;font-weight:900;color:#009edb;letter-spacing:.5px}
-.logo-text .sub{font-size:10px;color:#6d6e71;margin-top:1px;letter-spacing:.03em}
+.logo-area{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:13px}
+.logo-circle{width:40px;height:40px;background:linear-gradient(135deg,#009edb,#304f9d);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;color:white;flex-shrink:0;letter-spacing:-1px}
+.logo-text .name{font-size:18px;font-weight:900;color:#fff;letter-spacing:.5px}
+.logo-text .sub{font-size:10px;color:#6d6e71;margin-top:1px;letter-spacing:.04em}
 
-nav{flex:1;padding:12px 10px}
-.nav-section{font-size:9px;font-weight:700;color:#304f9d;text-transform:uppercase;letter-spacing:.12em;padding:10px 10px 6px}
-.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:500;width:100%;text-align:left;cursor:pointer;border:none;background:transparent;color:#6d6e71;transition:all .15s;margin-bottom:1px}
-.nav-btn:hover{color:#f3f3f3;background:rgba(0,158,219,.08)}
-.nav-btn.active{color:#009edb;background:rgba(0,158,219,.12);border-left:3px solid #009edb;padding-left:9px}
-.nav-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+nav{flex:1;padding:16px 10px}
+.nav-section{font-size:9px;font-weight:700;color:#304f9d;text-transform:uppercase;letter-spacing:.14em;padding:14px 12px 6px}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:500;width:100%;text-align:left;cursor:pointer;border:none;background:transparent;color:rgba(255,255,255,.45);transition:all .15s;margin-bottom:2px}
+.nav-btn:hover{color:rgba(255,255,255,.9);background:rgba(255,255,255,.06)}
+.nav-btn.active{color:#009edb;background:rgba(0,158,219,.14);font-weight:600}
+.nav-btn.active .nav-icon{color:#009edb}
+.nav-icon{font-size:14px;width:18px;text-align:center;flex-shrink:0;color:rgba(255,255,255,.3)}
 
-.sidebar-footer{padding:14px;border-top:1px solid rgba(0,158,219,.12)}
-.model-badge{background:rgba(0,158,219,.08);border:1px solid rgba(0,158,219,.2);border-radius:10px;padding:12px 14px}
-.model-badge .label{font-size:10px;font-weight:700;color:#009edb;letter-spacing:.06em;text-transform:uppercase}
-.model-badge .val{font-size:18px;font-weight:900;color:#f3f3f3;margin:4px 0 2px}
-.model-badge .sub{font-size:10px;color:#6d6e71}
-.pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8ebf22;animation:pulse 1.5s ease-in-out infinite;margin-right:5px;vertical-align:middle}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.sidebar-footer{padding:16px;border-top:1px solid rgba(255,255,255,.07)}
+.sb-badge{background:rgba(0,158,219,.1);border:1px solid rgba(0,158,219,.2);border-radius:10px;padding:14px 15px}
+.sb-badge .label{font-size:9.5px;font-weight:700;color:#009edb;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.sb-badge .val{font-size:22px;font-weight:900;color:#fff;margin-bottom:3px}
+.sb-badge .sub{font-size:10px;color:#6d6e71;display:flex;align-items:center;gap:5px}
+.pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8ebf22;animation:pulse 1.5s ease-in-out infinite;flex-shrink:0}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
 
 /* ── TOPBAR ── */
-.top-title{font-size:14px;font-weight:700;color:#f3f3f3}
-.top-sep{color:#304f9d;margin:0 8px;font-size:12px}
+.top-title{font-size:14px;font-weight:700;color:#111d30}
+.top-sep{color:#d0d3dd;margin:0 9px;font-size:12px}
 .top-sub{font-size:12px;color:#6d6e71}
 .top-badges{display:flex;gap:8px}
-.badge{border-radius:7px;padding:5px 12px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
-.badge-blue{background:rgba(0,158,219,.12);border:1px solid rgba(0,158,219,.25);color:#009edb}
-.badge-dark{background:rgba(33,48,90,.5);border:1px solid rgba(48,79,157,.3);color:#68c4d4}
-.badge-dot{width:6px;height:6px;border-radius:50%;background:#8ebf22;animation:pulse 1.5s ease-in-out infinite;flex-shrink:0}
+.tbadge{border-radius:7px;padding:5px 13px;font-size:11.5px;font-weight:600;display:flex;align-items:center;gap:6px}
+.tbadge-blue{background:#e8f6fd;border:1px solid #b3dff7;color:#009edb}
+.tbadge-gray{background:#f4f6f9;border:1px solid #e0e3ec;color:#6d6e71}
+.tdot{width:6px;height:6px;border-radius:50%;background:#8ebf22;animation:pulse 1.5s ease-in-out infinite}
 
 /* ── VIEWS ── */
 .view{display:none}.view.active{display:block}
 
 /* ── SEC HEADER ── */
-.sec-header{margin-bottom:22px}
-.sec-title{font-size:22px;font-weight:900;color:#f3f3f3;margin-bottom:3px}
-.sec-sub{font-size:12.5px;color:#6d6e71}
+.sec-header{margin-bottom:24px}
+.sec-title{font-size:22px;font-weight:900;color:#111d30;margin-bottom:4px}
+.sec-sub{font-size:13px;color:#6d6e71}
 
-/* ── GLASS CARDS ── */
-.glass{background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.12);border-radius:14px}
-.glass-blue{background:rgba(0,158,219,.08);border:1px solid rgba(0,158,219,.22);border-radius:14px}
-.glass-dark{background:rgba(10,18,32,.6);border:1px solid rgba(48,79,157,.2);border-radius:14px}
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid #e8eaf0;border-radius:14px;box-shadow:0 1px 3px rgba(17,29,48,.04)}
+.card-hover{transition:box-shadow .18s,transform .18s}
+.card-hover:hover{box-shadow:0 6px 20px rgba(17,29,48,.08);transform:translateY(-1px)}
 
 /* ── KPI GRID ── */
 .kpi-grid{display:grid;gap:14px;margin-bottom:20px}
@@ -88,16 +86,15 @@ nav{flex:1;padding:12px 10px}
 .kpi-grid.g3{grid-template-columns:repeat(3,1fr)}
 .kpi-grid.g2{grid-template-columns:repeat(2,1fr)}
 
-.kpi{border-radius:14px;padding:18px 20px;border:1px solid;transition:transform .18s,box-shadow .18s;cursor:default}
-.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
-
-.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6d6e71}
-.kpi-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.kpi-value{font-size:28px;font-weight:900;margin-bottom:4px;line-height:1}
-.kpi-sub{font-size:11px;color:#6d6e71;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-.trend-up{color:#8ebf22;font-weight:700;font-size:11px}
-.trend-dn{color:#bb274b;font-weight:700;font-size:11px}
+.kpi{border-radius:14px;padding:20px 22px;border:1.5px solid;background:#fff;transition:box-shadow .18s,transform .18s;cursor:default}
+.kpi:hover{box-shadow:0 6px 22px rgba(17,29,48,.1);transform:translateY(-1px)}
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#6d6e71}
+.kpi-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.kpi-value{font-size:30px;font-weight:900;margin-bottom:5px;line-height:1}
+.kpi-sub{font-size:11.5px;color:#6d6e71;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.trend-up{color:#8ebf22;font-weight:700}
+.trend-dn{color:#bb274b;font-weight:700}
 
 /* ── CHART BOXES ── */
 .chart-row{display:grid;gap:16px;margin-bottom:16px}
@@ -106,104 +103,82 @@ nav{flex:1;padding:12px 10px}
 .chart-row.c12{grid-template-columns:1.4fr 1fr}
 .chart-row.c21{grid-template-columns:1fr 1.4fr}
 
-.cbox{border-radius:14px;padding:20px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.12)}
-.cbox-title{font-size:14px;font-weight:700;color:#f3f3f3;margin-bottom:3px}
+.cbox{border-radius:14px;padding:22px 22px 18px;background:#fff;border:1px solid #e8eaf0;box-shadow:0 1px 3px rgba(17,29,48,.04)}
+.cbox-title{font-size:14px;font-weight:700;color:#111d30;margin-bottom:3px}
 .cbox-sub{font-size:11.5px;color:#6d6e71;margin-bottom:16px}
 
 /* ── MINI BARS ── */
-.bar-stack{display:flex;height:7px;border-radius:99px;overflow:hidden;gap:2px}
+.bar-stack{display:flex;height:6px;border-radius:99px;overflow:hidden;gap:2px}
 .bar-stack.sm{height:5px}
 
 /* ── TABLE ROWS ── */
-.t-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.t-rank{font-size:10px;color:#304f9d;width:16px;font-weight:900;text-align:right;flex-shrink:0}
-.t-label{font-size:12.5px;color:#d1d5db;min-width:0}
-.t-bar-wrap{flex:1;height:20px;background:rgba(33,48,90,.8);border-radius:6px;overflow:hidden;display:flex}
-.t-bar-fill{height:100%;display:flex;align-items:center;padding:0 6px;font-size:10px;font-weight:700;color:white}
-.t-num{font-size:13px;font-weight:700;color:#f3f3f3;width:44px;text-align:right;flex-shrink:0}
-.t-pct{font-size:11px;color:#6d6e71;width:32px;text-align:right;flex-shrink:0}
+.t-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.t-rank{font-size:10px;color:#009edb;width:16px;font-weight:900;text-align:right;flex-shrink:0}
+.t-label{font-size:12.5px;color:#21305a;min-width:0;font-weight:600}
+.t-bar-wrap{flex:1;height:22px;background:#f0f2f6;border-radius:6px;overflow:hidden;display:flex}
+.t-bar-fill{height:100%;display:flex;align-items:center;padding:0 7px;font-size:10.5px;font-weight:700;color:white;min-width:0}
+.t-num{font-size:13px;font-weight:700;color:#111d30;width:44px;text-align:right;flex-shrink:0}
+.t-pct{font-size:11px;color:#6d6e71;width:35px;text-align:right;flex-shrink:0}
 
 /* ── RISK ROWS ── */
-.risk-row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.risk-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .risk-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
-.risk-label{font-size:12.5px;color:#d1d5db;width:70px}
-.risk-bar{flex:1;height:7px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden}
+.risk-label{font-size:12.5px;color:#21305a;width:70px;font-weight:500}
+.risk-bar{flex:1;height:6px;background:#f0f2f6;border-radius:99px;overflow:hidden}
 .risk-fill{height:100%;border-radius:99px}
-.risk-num{font-size:12px;font-weight:700;color:#f3f3f3;width:40px;text-align:right}
-.risk-pct{font-size:11px;color:#6d6e71;width:28px;text-align:right}
+.risk-num{font-size:12.5px;font-weight:700;color:#111d30;width:40px;text-align:right}
+.risk-pct{font-size:11px;color:#6d6e71;width:30px;text-align:right}
 
 /* ── ADV CARDS ── */
-.adv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
-.adv-card{border-radius:12px;padding:16px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.1);transition:transform .18s,border-color .18s}
-.adv-card:hover{transform:translateY(-2px);border-color:rgba(0,158,219,.3)}
-.adv-name{font-size:13px;font-weight:700;color:#f3f3f3;margin-bottom:2px}
+.adv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin-bottom:16px}
+.adv-card{border-radius:13px;padding:18px;background:#fff;border:1.5px solid #e8eaf0;transition:box-shadow .18s,transform .18s,border-color .18s}
+.adv-card:hover{box-shadow:0 6px 20px rgba(17,29,48,.08);transform:translateY(-1px);border-color:#009edb44}
+.adv-name{font-size:13px;font-weight:700;color:#111d30;margin-bottom:2px}
 .adv-meta{font-size:11px;color:#6d6e71;margin-bottom:10px}
 .adv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:10px}
-.adv-stat-val{font-size:16px;font-weight:900}
+.adv-stat-val{font-size:17px;font-weight:900}
 .adv-stat-lab{font-size:9.5px;color:#6d6e71}
-.adv-prov{font-size:11px;color:#efc517;font-weight:700}
+.adv-prov{font-size:11px;color:#bb274b;font-weight:700;margin-top:2px}
 
 /* ── EQUIPE CARDS ── */
 .eq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.eq-card{border-radius:14px;padding:20px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.12);text-align:center;transition:transform .18s,border-color .18s}
-.eq-card:hover{transform:translateY(-2px);border-color:rgba(0,158,219,.3)}
-.eq-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;border:2px solid}
-.eq-name{font-size:14px;font-weight:700;color:#f3f3f3;margin-bottom:4px}
-.eq-sub{font-size:11px;color:#6d6e71;margin-bottom:14px}
-.eq-num{font-size:30px;font-weight:900;color:#009edb;margin-bottom:2px}
+.eq-card{border-radius:14px;padding:22px;background:#fff;border:1.5px solid #e8eaf0;text-align:center;transition:box-shadow .18s,transform .18s,border-color .18s}
+.eq-card:hover{box-shadow:0 6px 22px rgba(17,29,48,.09);transform:translateY(-1px);border-color:#009edb44}
+.eq-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 14px;border:2px solid}
+.eq-name{font-size:14px;font-weight:700;color:#111d30;margin-bottom:4px}
+.eq-sub{font-size:11px;color:#6d6e71;margin-bottom:16px}
+.eq-num{font-size:32px;font-weight:900;color:#009edb;margin-bottom:2px}
 .eq-num-lab{font-size:11px;color:#6d6e71}
-
-/* ── FATOR ROWS ── */
-.fator-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
-.fator-label{font-size:12px;color:#d1d5db;width:195px;flex-shrink:0}
-.fator-bar-w{flex:1;height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden}
-.fator-bar-f{height:100%;background:#009edb;border-radius:99px}
-.fator-pct{font-size:12px;font-weight:700;color:#009edb;width:30px;text-align:right}
-
-/* ── INSIGHT CARDS ── */
-.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.insight-card{border-radius:10px;padding:14px 16px;background:rgba(33,48,90,.4);border:1px solid rgba(0,158,219,.1);display:flex;gap:12px;transition:border-color .18s}
-.insight-card:hover{border-color:rgba(0,158,219,.25)}
-.ins-icon{font-size:20px;flex-shrink:0;margin-top:1px}
-.ins-head{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;flex-wrap:wrap}
-.ins-title{font-size:12.5px;font-weight:700;color:#f3f3f3}
-.ins-tag{font-size:9.5px;padding:2px 7px;border-radius:99px;font-weight:700;flex-shrink:0}
-.ins-body{font-size:11.5px;color:#6d6e71;line-height:1.55}
 
 /* ── ESTADO CARD TOP ── */
 .est-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
-.est-card{border-radius:12px;padding:16px 14px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.1);transition:transform .18s,border-color .18s}
-.est-card:hover{transform:translateY(-2px);border-color:rgba(0,158,219,.3)}
-.est-sigla{font-size:22px;font-weight:900;color:#009edb;margin-bottom:2px}
+.est-card{border-radius:13px;padding:18px 16px;background:#fff;border:1.5px solid #e8eaf0;transition:box-shadow .18s,transform .18s,border-color .18s}
+.est-card:hover{box-shadow:0 6px 20px rgba(17,29,48,.08);transform:translateY(-1px);border-color:#009edb44}
+.est-sigla{font-size:24px;font-weight:900;color:#009edb;margin-bottom:2px}
 .est-nome{font-size:10px;color:#6d6e71;margin-bottom:8px}
-.est-num{font-size:20px;font-weight:900;color:#f3f3f3}
-.est-prov{font-size:11px;color:#efc517;font-weight:700;margin-top:2px}
+.est-num{font-size:22px;font-weight:900;color:#111d30}
+.est-prov{font-size:11.5px;color:#bb274b;font-weight:700;margin-top:3px}
 
-/* ── PROCESSO MINI ── */
-.proc-mini{border-radius:10px;padding:14px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.1);margin-bottom:10px;transition:border-color .18s}
-.proc-mini:hover{border-color:rgba(0,158,219,.25)}
-.proc-num{font-size:10px;color:#6d6e71;font-family:monospace}
-.proc-ass{font-size:13px;font-weight:600;color:#f3f3f3;margin:2px 0 6px}
-.proc-row{display:flex;gap:10px;font-size:11px;color:#6d6e71;flex-wrap:wrap}
-.proc-badge{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}
-.prob-wrap{margin-top:8px}
-.prob-label{display:flex;justify-content:space-between;font-size:10.5px;color:#6d6e71;margin-bottom:3px}
-.prob-bar{height:5px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden}
-.prob-fill{height:100%;border-radius:99px}
+/* ── INSIGHT CARDS ── */
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.insight-card{border-radius:11px;padding:15px 16px;background:#f8fafc;border:1px solid #e4e8f0;display:flex;gap:12px;transition:border-color .15s}
+.insight-card:hover{border-color:#009edb44}
+.ins-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.ins-head{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.ins-title{font-size:12.5px;font-weight:700;color:#111d30}
+.ins-tag{font-size:9.5px;padding:2px 7px;border-radius:99px;font-weight:700;flex-shrink:0}
+.ins-body{font-size:11.5px;color:#6d6e71;line-height:1.6}
 
-/* ── LEGEND ── */
-.legend{display:flex;gap:14px;font-size:11px;color:#6d6e71;flex-wrap:wrap}
-.leg-i{display:flex;align-items:center;gap:5px}
-.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
-
-/* ── FILTER ── */
-.filter-row{display:flex;gap:8px;flex-wrap:wrap}
-.fbtn{padding:5px 13px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid rgba(48,79,157,.3);background:rgba(33,48,90,.4);color:#6d6e71;transition:all .15s}
-.fbtn:hover{color:#f3f3f3;background:rgba(0,158,219,.08);border-color:rgba(0,158,219,.25)}
-.fbtn.active{background:rgba(0,158,219,.15);color:#009edb;border-color:rgba(0,158,219,.4)}
+/* ── FILTER BTNS ── */
+.fbtn{padding:5px 13px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;border:1.5px solid #e0e3ec;background:#fff;color:#6d6e71;transition:all .15s}
+.fbtn:hover{color:#009edb;border-color:#009edb55}
+.fbtn.active{background:#e8f6fd;color:#009edb;border-color:#009edb}
 
 /* ── DIVIDER ── */
-.divider{height:1px;background:rgba(0,158,219,.1);margin:16px 0}
+.divider{height:1px;background:#e8eaf0;margin:16px 0}
+
+/* ── PILL TAG ── */
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:700}
 </style>
 </head>
 <body>
@@ -211,7 +186,7 @@ nav{flex:1;padding:12px 10px}
 <!-- ══════════════ SIDEBAR ══════════════ -->
 <div id="sidebar">
   <div class="logo-area">
-    <div class="logo-icon">F</div>
+    <div class="logo-circle">F</div>
     <div class="logo-text">
       <div class="name">FIUS</div>
       <div class="sub">Jurimetria & Predição</div>
@@ -233,7 +208,7 @@ nav{flex:1;padding:12px 10px}
   </nav>
 
   <div class="sidebar-footer">
-    <div class="model-badge">
+    <div class="sb-badge">
       <div class="label">Base de Processos</div>
       <div class="val">2.321</div>
       <div class="sub"><span class="pulse"></span>Atualizado 30/06/2026</div>
@@ -250,8 +225,8 @@ nav{flex:1;padding:12px 10px}
       <span class="top-sub">Contencioso Trabalhista · Smart Report</span>
     </div>
     <div class="top-badges">
-      <div class="badge badge-blue"><span class="badge-dot"></span>2.321 processos ativos</div>
-      <div class="badge badge-dark">Emissão: <strong style="color:#f3f3f3;margin-left:4px">30/06/2026</strong></div>
+      <div class="tbadge tbadge-blue"><span class="tdot"></span>2.321 processos ativos</div>
+      <div class="tbadge tbadge-gray">Emissão: <strong style="color:#111d30;margin-left:4px">30/06/2026</strong></div>
     </div>
   </div>
 
@@ -266,23 +241,35 @@ nav{flex:1;padding:12px 10px}
 
       <!-- KPIs linha 1 -->
       <div class="kpi-grid g4" style="margin-bottom:14px">
-        <div class="kpi" style="border-color:rgba(0,158,219,.3);background:rgba(0,158,219,.07)">
-          <div class="kpi-top"><div class="kpi-label">Total de Processos</div><div class="kpi-icon" style="background:rgba(0,158,219,.15)">§</div></div>
+        <div class="kpi card-hover" style="border-color:#009edb33">
+          <div class="kpi-top">
+            <div class="kpi-label">Total de Processos</div>
+            <div class="kpi-icon" style="background:#e8f6fd">§</div>
+          </div>
           <div class="kpi-value" style="color:#009edb">2.321</div>
           <div class="kpi-sub">Todos ativos <span class="trend-up">↑ 535 em 2026</span></div>
         </div>
-        <div class="kpi" style="border-color:rgba(187,39,75,.3);background:rgba(187,39,75,.06)">
-          <div class="kpi-top"><div class="kpi-label">Risco Provável</div><div class="kpi-icon" style="background:rgba(187,39,75,.15)">⚠</div></div>
+        <div class="kpi card-hover" style="border-color:#bb274b33">
+          <div class="kpi-top">
+            <div class="kpi-label">Risco Provável</div>
+            <div class="kpi-icon" style="background:#fdf0f3">⚠</div>
+          </div>
           <div class="kpi-value" style="color:#bb274b">603</div>
-          <div class="kpi-sub">26% da carteira · <span style="color:#bb274b;font-weight:700">R$ 74,4M</span> em provisão</div>
+          <div class="kpi-sub">26% da carteira · <span style="color:#bb274b;font-weight:700">R$ 74,4M</span></div>
         </div>
-        <div class="kpi" style="border-color:rgba(239,197,23,.3);background:rgba(239,197,23,.06)">
-          <div class="kpi-top"><div class="kpi-label">Risco Possível</div><div class="kpi-icon" style="background:rgba(239,197,23,.15)">◎</div></div>
-          <div class="kpi-value" style="color:#efc517">1.396</div>
+        <div class="kpi card-hover" style="border-color:#efc51733">
+          <div class="kpi-top">
+            <div class="kpi-label">Risco Possível</div>
+            <div class="kpi-icon" style="background:#fefbea">◎</div>
+          </div>
+          <div class="kpi-value" style="color:#d4a800">1.396</div>
           <div class="kpi-sub">60,2% da carteira ativa</div>
         </div>
-        <div class="kpi" style="border-color:rgba(142,191,34,.3);background:rgba(142,191,34,.06)">
-          <div class="kpi-top"><div class="kpi-label">Risco Remoto</div><div class="kpi-icon" style="background:rgba(142,191,34,.15)">✓</div></div>
+        <div class="kpi card-hover" style="border-color:#8ebf2233">
+          <div class="kpi-top">
+            <div class="kpi-label">Risco Remoto</div>
+            <div class="kpi-icon" style="background:#f2f9e6">✓</div>
+          </div>
           <div class="kpi-value" style="color:#8ebf22">158</div>
           <div class="kpi-sub">6,8% da carteira · baixa exposição</div>
         </div>
@@ -290,23 +277,35 @@ nav{flex:1;padding:12px 10px}
 
       <!-- KPIs linha 2 -->
       <div class="kpi-grid g4" style="margin-bottom:20px">
-        <div class="kpi" style="border-color:rgba(104,196,212,.25);background:rgba(104,196,212,.05)">
-          <div class="kpi-top"><div class="kpi-label">Valor Atual Total</div><div class="kpi-icon" style="background:rgba(104,196,212,.15)">R$</div></div>
-          <div class="kpi-value" style="color:#68c4d4;font-size:22px">R$ 437,7M</div>
+        <div class="kpi card-hover" style="border-color:#68c4d433">
+          <div class="kpi-top">
+            <div class="kpi-label">Valor Atual Total</div>
+            <div class="kpi-icon" style="background:#eaf8fb;font-size:13px;font-weight:700;color:#68c4d4">R$</div>
+          </div>
+          <div class="kpi-value" style="color:#21305a;font-size:22px">R$ 437,7M</div>
           <div class="kpi-sub">Valor atualizado de todos os processos</div>
         </div>
-        <div class="kpi" style="border-color:rgba(187,39,75,.25);background:rgba(187,39,75,.05)">
-          <div class="kpi-top"><div class="kpi-label">Provisão Total</div><div class="kpi-icon" style="background:rgba(187,39,75,.12)">🏦</div></div>
+        <div class="kpi card-hover" style="border-color:#bb274b33">
+          <div class="kpi-top">
+            <div class="kpi-label">Provisão Total</div>
+            <div class="kpi-icon" style="background:#fdf0f3">🏦</div>
+          </div>
           <div class="kpi-value" style="color:#bb274b;font-size:22px">R$ 74,4M</div>
           <div class="kpi-sub">528 processos provisionados</div>
         </div>
-        <div class="kpi" style="border-color:rgba(48,79,157,.3);background:rgba(48,79,157,.07)">
-          <div class="kpi-top"><div class="kpi-label">Estado Principal</div><div class="kpi-icon" style="background:rgba(48,79,157,.15)">🗺</div></div>
-          <div class="kpi-value" style="color:#304f9d;font-size:26px">SP</div>
+        <div class="kpi card-hover" style="border-color:#304f9d33">
+          <div class="kpi-top">
+            <div class="kpi-label">Estado Principal</div>
+            <div class="kpi-icon" style="background:#edf1fb">🗺</div>
+          </div>
+          <div class="kpi-value" style="color:#304f9d;font-size:28px">SP</div>
           <div class="kpi-sub">1.891 processos · 81,5% do total</div>
         </div>
-        <div class="kpi" style="border-color:rgba(73,64,146,.3);background:rgba(73,64,146,.06)">
-          <div class="kpi-top"><div class="kpi-label">Advogados Ativos</div><div class="kpi-icon" style="background:rgba(73,64,146,.15)">⚖</div></div>
+        <div class="kpi card-hover" style="border-color:#49409233">
+          <div class="kpi-top">
+            <div class="kpi-label">Advogados Ativos</div>
+            <div class="kpi-icon" style="background:#eeedf7">⚖</div>
+          </div>
           <div class="kpi-value" style="color:#494092">10</div>
           <div class="kpi-sub">3 equipes · 2.321 processos</div>
         </div>
@@ -314,51 +313,47 @@ nav{flex:1;padding:12px 10px}
 
       <!-- Charts linha 1 -->
       <div class="chart-row c2" style="margin-bottom:16px">
-        <!-- Pizza risco -->
         <div class="cbox">
           <div class="cbox-title">Distribuição de Risco</div>
-          <div class="cbox-sub">Classificação de risco dos 2.321 processos</div>
-          <canvas id="c-pizza-risco" height="230"></canvas>
-          <div class="legend" style="margin-top:12px;justify-content:center">
-            <div class="leg-i"><div class="leg-dot" style="background:#bb274b"></div>Provável (603)</div>
-            <div class="leg-i"><div class="leg-dot" style="background:#efc517"></div>Possível (1.396)</div>
-            <div class="leg-i"><div class="leg-dot" style="background:#8ebf22"></div>Remoto (158)</div>
-            <div class="leg-i"><div class="leg-dot" style="background:#494092"></div>N/A (164)</div>
+          <div class="cbox-sub">Classificação dos 2.321 processos por nível de risco</div>
+          <canvas id="c-pizza-risco" height="220"></canvas>
+          <div style="display:flex;gap:16px;margin-top:14px;flex-wrap:wrap;justify-content:center">
+            <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6d6e71"><div style="width:10px;height:10px;border-radius:3px;background:#bb274b;flex-shrink:0"></div>Provável (603)</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6d6e71"><div style="width:10px;height:10px;border-radius:3px;background:#efc517;flex-shrink:0"></div>Possível (1.396)</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6d6e71"><div style="width:10px;height:10px;border-radius:3px;background:#8ebf22;flex-shrink:0"></div>Remoto (158)</div>
+            <div style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6d6e71"><div style="width:10px;height:10px;border-radius:3px;background:#494092;flex-shrink:0"></div>N/A (164)</div>
           </div>
         </div>
 
-        <!-- Barras por estado -->
         <div class="cbox">
           <div class="cbox-title">Volume por Estado</div>
           <div class="cbox-sub">Top 8 estados · proporção de processos</div>
-          <canvas id="c-estados-bar" height="260"></canvas>
+          <canvas id="c-estados-bar" height="255"></canvas>
         </div>
       </div>
 
       <!-- Charts linha 2 -->
       <div class="chart-row c2">
-        <!-- Natureza -->
         <div class="cbox">
           <div class="cbox-title">Natureza dos Processos</div>
           <div class="cbox-sub">Judicial vs Administrativo</div>
-          <canvas id="c-natureza" height="200"></canvas>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
-            <div class="glass-dark" style="padding:12px;text-align:center;border-radius:10px">
+          <canvas id="c-natureza" height="190"></canvas>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px">
+            <div style="background:#f0f8fe;border:1.5px solid #b3dff7;border-radius:10px;padding:14px;text-align:center">
               <div style="font-size:22px;font-weight:900;color:#009edb">2.287</div>
-              <div style="font-size:11px;color:#6d6e71">Judicial (98,5%)</div>
+              <div style="font-size:11px;color:#6d6e71;margin-top:2px">Judicial (98,5%)</div>
             </div>
-            <div class="glass-dark" style="padding:12px;text-align:center;border-radius:10px">
+            <div style="background:#f4f6f9;border:1.5px solid #e0e3ec;border-radius:10px;padding:14px;text-align:center">
               <div style="font-size:22px;font-weight:900;color:#68c4d4">34</div>
-              <div style="font-size:11px;color:#6d6e71">Administrativo (1,5%)</div>
+              <div style="font-size:11px;color:#6d6e71;margin-top:2px">Administrativo (1,5%)</div>
             </div>
           </div>
         </div>
 
-        <!-- Fase atual -->
         <div class="cbox">
           <div class="cbox-title">Fase dos Processos</div>
-          <div class="cbox-sub">Distribuição pelas principais fases</div>
-          <canvas id="c-fase" height="280"></canvas>
+          <div class="cbox-sub">Distribuição pelas principais fases processuais</div>
+          <canvas id="c-fase" height="275"></canvas>
         </div>
       </div>
     </div>
@@ -371,18 +366,18 @@ nav{flex:1;padding:12px 10px}
       </div>
 
       <div class="kpi-grid g3" style="margin-bottom:20px">
-        <div class="kpi" style="border-color:rgba(187,39,75,.35);background:rgba(187,39,75,.08)">
-          <div class="kpi-top"><div class="kpi-label">Provável</div><div class="kpi-icon" style="background:rgba(187,39,75,.18)">🔴</div></div>
+        <div class="kpi card-hover" style="border-color:#bb274b44">
+          <div class="kpi-top"><div class="kpi-label">Provável</div><div class="kpi-icon" style="background:#fdf0f3">🔴</div></div>
           <div class="kpi-value" style="color:#bb274b">603</div>
           <div class="kpi-sub">processos · <strong style="color:#bb274b">R$ 74,4M</strong> provisionados</div>
         </div>
-        <div class="kpi" style="border-color:rgba(239,197,23,.3);background:rgba(239,197,23,.06)">
-          <div class="kpi-top"><div class="kpi-label">Possível</div><div class="kpi-icon" style="background:rgba(239,197,23,.15)">🟡</div></div>
-          <div class="kpi-value" style="color:#efc517">1.396</div>
+        <div class="kpi card-hover" style="border-color:#efc51744">
+          <div class="kpi-top"><div class="kpi-label">Possível</div><div class="kpi-icon" style="background:#fefbea">🟡</div></div>
+          <div class="kpi-value" style="color:#d4a800">1.396</div>
           <div class="kpi-sub">processos · sem provisão contábil</div>
         </div>
-        <div class="kpi" style="border-color:rgba(142,191,34,.3);background:rgba(142,191,34,.06)">
-          <div class="kpi-top"><div class="kpi-label">Remoto</div><div class="kpi-icon" style="background:rgba(142,191,34,.15)">🟢</div></div>
+        <div class="kpi card-hover" style="border-color:#8ebf2244">
+          <div class="kpi-top"><div class="kpi-label">Remoto</div><div class="kpi-icon" style="background:#f2f9e6">🟢</div></div>
           <div class="kpi-value" style="color:#8ebf22">158</div>
           <div class="kpi-sub">processos · baixo risco de impacto</div>
         </div>
@@ -391,13 +386,13 @@ nav{flex:1;padding:12px 10px}
       <div class="chart-row c2" style="margin-bottom:16px">
         <div class="cbox">
           <div class="cbox-title">Provisão por Advogado</div>
-          <div class="cbox-sub">R$ de provisão por responsável (processos Prováveis)</div>
+          <div class="cbox-sub">R$ de provisão por responsável nos processos Prováveis</div>
           <canvas id="c-prov-adv" height="300"></canvas>
         </div>
         <div class="cbox">
           <div class="cbox-title">Distribuição de Risco</div>
           <div class="cbox-sub">Volume de processos por nível de risco</div>
-          <canvas id="c-risco-donut" height="240"></canvas>
+          <canvas id="c-risco-donut" height="230"></canvas>
           <div style="margin-top:16px">
             <div class="risk-row">
               <div class="risk-dot" style="background:#bb274b"></div>
@@ -427,7 +422,6 @@ nav{flex:1;padding:12px 10px}
         </div>
       </div>
 
-      <!-- Risco por estado -->
       <div class="cbox">
         <div class="cbox-title">Provisão & Valor Atual por Estado (Top 8)</div>
         <div class="cbox-sub">Exposição financeira geográfica</div>
@@ -442,66 +436,65 @@ nav{flex:1;padding:12px 10px}
         <div class="sec-sub">2.321 processos em 13 estados · SP concentra 81,5% do volume</div>
       </div>
 
-      <!-- Top 5 cards -->
       <div class="est-grid">
-        <div class="est-card" style="border-color:rgba(0,158,219,.25);background:rgba(0,158,219,.07)">
-          <div class="est-sigla">SP</div>
+        <div class="est-card card-hover" style="border-color:#009edb44">
+          <div class="est-sigla" style="color:#009edb">SP</div>
           <div class="est-nome">São Paulo</div>
           <div class="est-num">1.891</div>
-          <div style="font-size:11px;color:#6d6e71">81,5% do total</div>
-          <div class="est-prov">R$ 55,0M</div>
+          <div style="font-size:11px;color:#6d6e71;margin-top:2px">81,5% do total</div>
+          <div class="est-prov" style="margin-top:6px">R$ 55,0M</div>
           <div style="font-size:10px;color:#6d6e71">provisão</div>
           <div class="bar-stack sm" style="margin-top:10px">
             <div style="background:#009edb;width:82%"></div>
-            <div style="background:#304f9d;width:18%"></div>
+            <div style="background:#e0e3ec;width:18%"></div>
           </div>
         </div>
-        <div class="est-card">
+        <div class="est-card card-hover">
           <div class="est-sigla" style="color:#68c4d4">RJ</div>
           <div class="est-nome">Rio de Janeiro</div>
           <div class="est-num">144</div>
-          <div style="font-size:11px;color:#6d6e71">6,2% do total</div>
-          <div class="est-prov">R$ 12,2M</div>
+          <div style="font-size:11px;color:#6d6e71;margin-top:2px">6,2% do total</div>
+          <div class="est-prov" style="margin-top:6px">R$ 12,2M</div>
           <div style="font-size:10px;color:#6d6e71">provisão</div>
           <div class="bar-stack sm" style="margin-top:10px">
             <div style="background:#68c4d4;width:62%"></div>
-            <div style="background:#304f9d;width:38%"></div>
+            <div style="background:#e0e3ec;width:38%"></div>
           </div>
         </div>
-        <div class="est-card">
+        <div class="est-card card-hover">
           <div class="est-sigla" style="color:#8ebf22">MG</div>
           <div class="est-nome">Minas Gerais</div>
           <div class="est-num">85</div>
-          <div style="font-size:11px;color:#6d6e71">3,7% do total</div>
-          <div class="est-prov">R$ 467K</div>
+          <div style="font-size:11px;color:#6d6e71;margin-top:2px">3,7% do total</div>
+          <div class="est-prov" style="margin-top:6px">R$ 467K</div>
           <div style="font-size:10px;color:#6d6e71">provisão</div>
           <div class="bar-stack sm" style="margin-top:10px">
             <div style="background:#8ebf22;width:37%"></div>
-            <div style="background:#304f9d;width:63%"></div>
+            <div style="background:#e0e3ec;width:63%"></div>
           </div>
         </div>
-        <div class="est-card">
-          <div class="est-sigla" style="color:#efc517">PR</div>
+        <div class="est-card card-hover">
+          <div class="est-sigla" style="color:#d4a800">PR</div>
           <div class="est-nome">Paraná</div>
           <div class="est-num">55</div>
-          <div style="font-size:11px;color:#6d6e71">2,4% do total</div>
-          <div class="est-prov">R$ 3,9M</div>
+          <div style="font-size:11px;color:#6d6e71;margin-top:2px">2,4% do total</div>
+          <div class="est-prov" style="margin-top:6px">R$ 3,9M</div>
           <div style="font-size:10px;color:#6d6e71">provisão</div>
           <div class="bar-stack sm" style="margin-top:10px">
             <div style="background:#efc517;width:24%"></div>
-            <div style="background:#304f9d;width:76%"></div>
+            <div style="background:#e0e3ec;width:76%"></div>
           </div>
         </div>
-        <div class="est-card">
+        <div class="est-card card-hover">
           <div class="est-sigla" style="color:#ea5627">PE</div>
           <div class="est-nome">Pernambuco</div>
           <div class="est-num">39</div>
-          <div style="font-size:11px;color:#6d6e71">1,7% do total</div>
-          <div class="est-prov">R$ 1,3M</div>
+          <div style="font-size:11px;color:#6d6e71;margin-top:2px">1,7% do total</div>
+          <div class="est-prov" style="margin-top:6px">R$ 1,3M</div>
           <div style="font-size:10px;color:#6d6e71">provisão</div>
           <div class="bar-stack sm" style="margin-top:10px">
             <div style="background:#ea5627;width:17%"></div>
-            <div style="background:#304f9d;width:83%"></div>
+            <div style="background:#e0e3ec;width:83%"></div>
           </div>
         </div>
       </div>
@@ -552,34 +545,34 @@ nav{flex:1;padding:12px 10px}
 
       <div class="eq-grid">
         <div class="eq-card">
-          <div class="eq-icon" style="background:rgba(0,158,219,.1);border-color:rgba(0,158,219,.3)">👩‍⚖️</div>
-          <div class="eq-name">Trabalhista* — Bruna Soares</div>
+          <div class="eq-icon" style="background:#e8f6fd;border-color:#b3dff7">👩‍⚖️</div>
+          <div class="eq-name">Trabalhista — Bruna Soares</div>
           <div class="eq-sub">Equipe Principal A</div>
           <div class="eq-num">828</div>
           <div class="eq-num-lab">processos</div>
-          <div style="height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden;margin:12px 0 8px">
+          <div style="height:5px;background:#e8eaf0;border-radius:99px;overflow:hidden;margin:14px 0 8px">
             <div style="height:100%;background:#009edb;width:36%;border-radius:99px"></div>
           </div>
           <div style="font-size:11px;color:#6d6e71">35,7% da carteira total</div>
         </div>
         <div class="eq-card">
-          <div class="eq-icon" style="background:rgba(73,64,146,.1);border-color:rgba(73,64,146,.3)">👩‍⚖️</div>
-          <div class="eq-name">Trabalhista* — Brunna Louise</div>
+          <div class="eq-icon" style="background:#eeedf7;border-color:#c9c6e8">👩‍⚖️</div>
+          <div class="eq-name">Trabalhista — Brunna Louise</div>
           <div class="eq-sub">Equipe Principal B</div>
           <div class="eq-num" style="color:#494092">796</div>
           <div class="eq-num-lab">processos</div>
-          <div style="height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden;margin:12px 0 8px">
+          <div style="height:5px;background:#e8eaf0;border-radius:99px;overflow:hidden;margin:14px 0 8px">
             <div style="height:100%;background:#494092;width:34%;border-radius:99px"></div>
           </div>
           <div style="font-size:11px;color:#6d6e71">34,3% da carteira total</div>
         </div>
         <div class="eq-card">
-          <div class="eq-icon" style="background:rgba(104,196,212,.1);border-color:rgba(104,196,212,.3)">👩‍⚖️</div>
-          <div class="eq-name">Trabalhista* — Marina</div>
+          <div class="eq-icon" style="background:#eaf8fb;border-color:#a8dde8">👩‍⚖️</div>
+          <div class="eq-name">Trabalhista — Marina</div>
           <div class="eq-sub">Equipe Principal C</div>
           <div class="eq-num" style="color:#68c4d4">692</div>
           <div class="eq-num-lab">processos</div>
-          <div style="height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden;margin:12px 0 8px">
+          <div style="height:5px;background:#e8eaf0;border-radius:99px;overflow:hidden;margin:14px 0 8px">
             <div style="height:100%;background:#68c4d4;width:30%;border-radius:99px"></div>
           </div>
           <div style="font-size:11px;color:#6d6e71">29,8% da carteira total</div>
@@ -595,10 +588,10 @@ nav{flex:1;padding:12px 10px}
         <div class="cbox">
           <div class="cbox-title">Risco por Equipe</div>
           <div class="cbox-sub">Classificação de risco dos processos de cada equipe</div>
-          <canvas id="c-equipe-risco" height="280"></canvas>
-          <div style="margin-top:14px;padding:14px;background:rgba(33,48,90,.4);border-radius:10px">
-            <div style="font-size:11px;color:#6d6e71;margin-bottom:8px">Observação</div>
-            <div style="font-size:12px;color:#d1d5db;line-height:1.5">A distribuição de risco é majoritariamente <strong style="color:#efc517">Possível</strong> (60%) em todas as equipes, com a parcela <strong style="color:#bb274b">Provável</strong> (26%) representando a principal exposição financeira — R$ 74,4M em provisão total.</div>
+          <canvas id="c-equipe-risco" height="250"></canvas>
+          <div style="margin-top:14px;padding:14px 16px;background:#f8fafc;border:1px solid #e4e8f0;border-radius:10px">
+            <div style="font-size:10.5px;color:#6d6e71;margin-bottom:6px;font-weight:600;text-transform:uppercase;letter-spacing:.06em">Observação</div>
+            <div style="font-size:12px;color:#21305a;line-height:1.6">A distribuição de risco é majoritariamente <strong style="color:#d4a800">Possível</strong> (60%) em todas as equipes, com a parcela <strong style="color:#bb274b">Provável</strong> (26%) representando a principal exposição — R$ 74,4M em provisão total.</div>
           </div>
         </div>
       </div>
@@ -612,23 +605,23 @@ nav{flex:1;padding:12px 10px}
       </div>
 
       <div class="kpi-grid g4" style="margin-bottom:20px">
-        <div class="kpi" style="border-color:rgba(0,158,219,.25);background:rgba(0,158,219,.06)">
-          <div class="kpi-top"><div class="kpi-label">Entrada em 2023</div><div class="kpi-icon" style="background:rgba(0,158,219,.12)">↗</div></div>
+        <div class="kpi card-hover" style="border-color:#009edb33">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2023</div><div class="kpi-icon" style="background:#e8f6fd">↗</div></div>
           <div class="kpi-value" style="color:#009edb">185</div>
           <div class="kpi-sub">processos distribuídos</div>
         </div>
-        <div class="kpi" style="border-color:rgba(104,196,212,.25);background:rgba(104,196,212,.05)">
-          <div class="kpi-top"><div class="kpi-label">Entrada em 2024</div><div class="kpi-icon" style="background:rgba(104,196,212,.12)">↗</div></div>
+        <div class="kpi card-hover" style="border-color:#68c4d433">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2024</div><div class="kpi-icon" style="background:#eaf8fb">↗</div></div>
           <div class="kpi-value" style="color:#68c4d4">565</div>
           <div class="kpi-sub"><span class="trend-up">↑ +205% vs 2023</span></div>
         </div>
-        <div class="kpi" style="border-color:rgba(73,64,146,.25);background:rgba(73,64,146,.06)">
-          <div class="kpi-top"><div class="kpi-label">Entrada em 2025</div><div class="kpi-icon" style="background:rgba(73,64,146,.12)">↗</div></div>
+        <div class="kpi card-hover" style="border-color:#49409233">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2025</div><div class="kpi-icon" style="background:#eeedf7">↗</div></div>
           <div class="kpi-value" style="color:#494092">745</div>
           <div class="kpi-sub"><span class="trend-up">↑ +31,8% vs 2024</span></div>
         </div>
-        <div class="kpi" style="border-color:rgba(142,191,34,.25);background:rgba(142,191,34,.05)">
-          <div class="kpi-top"><div class="kpi-label">Entrada em 2026</div><div class="kpi-icon" style="background:rgba(142,191,34,.12)">↗</div></div>
+        <div class="kpi card-hover" style="border-color:#8ebf2233">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2026</div><div class="kpi-icon" style="background:#f2f9e6">↗</div></div>
           <div class="kpi-value" style="color:#8ebf22">535</div>
           <div class="kpi-sub">Jan–Jun/2026 (6 meses)</div>
         </div>
@@ -637,7 +630,7 @@ nav{flex:1;padding:12px 10px}
       <div class="cbox" style="margin-bottom:16px">
         <div class="cbox-title">Entrada Mensal de Processos</div>
         <div class="cbox-sub">Jan/2023 – Jun/2026 · dados reais da base Smart Report</div>
-        <canvas id="c-evolucao" height="240"></canvas>
+        <canvas id="c-evolucao" height="235"></canvas>
       </div>
 
       <div class="chart-row c2">
@@ -649,16 +642,12 @@ nav{flex:1;padding:12px 10px}
         <div class="cbox">
           <div class="cbox-title">Médias Mensais por Ano</div>
           <div class="cbox-sub">Média de processos distribuídos por mês em cada ano</div>
-          <canvas id="c-media" height="280"></canvas>
-          <div style="margin-top:14px">
-            <div class="insight-grid" style="grid-template-columns:1fr">
-              <div class="insight-card">
-                <div class="ins-icon">📈</div>
-                <div>
-                  <div class="ins-head"><div class="ins-title">Aceleração em 2024–2025</div><span class="ins-tag" style="background:rgba(142,191,34,.12);color:#8ebf22">Tendência</span></div>
-                  <div class="ins-body">Março/2024 e Maio/2024 registraram picos de 108 e 117 processos respectivamente. Em 2026, Junho já atingiu 123 processos — maior volume mensal da série.</div>
-                </div>
-              </div>
+          <canvas id="c-media" height="230"></canvas>
+          <div style="margin-top:16px;padding:15px 16px;background:#f0f8fe;border:1.5px solid #b3dff7;border-radius:10px;display:flex;gap:12px">
+            <div style="font-size:20px;flex-shrink:0;margin-top:1px">📈</div>
+            <div>
+              <div style="font-size:12.5px;font-weight:700;color:#111d30;margin-bottom:4px">Aceleração em 2024–2026</div>
+              <div style="font-size:11.5px;color:#6d6e71;line-height:1.6">Março/2024 (108) e Maio/2024 (117) registraram os primeiros grandes picos. Em junho/2026, o volume mensal atingiu <strong style="color:#009edb">123 processos</strong> — maior da série histórica.</div>
             </div>
           </div>
         </div>
@@ -669,22 +658,21 @@ nav{flex:1;padding:12px 10px}
 </div><!-- #main -->
 
 <script>
-// ══════════════════════════════════════════════════════════
-// CHART.JS DEFAULTS — FIUS BRAND
-// ══════════════════════════════════════════════════════════
+// ══════════════ CHART.JS DEFAULTS ══════════════
 Chart.defaults.color = '#6d6e71';
-Chart.defaults.borderColor = 'rgba(0,158,219,0.08)';
-Chart.defaults.font.family = "-apple-system,BlinkMacSystemFont,'Segoe UI',Verdana,sans-serif";
+Chart.defaults.borderColor = 'rgba(17,29,48,0.06)';
+Chart.defaults.font.family = "-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif";
 Chart.defaults.font.size = 11;
 
 const TT = {
-  backgroundColor:'#0a1220',
-  borderColor:'rgba(0,158,219,0.25)',
+  backgroundColor:'#fff',
+  borderColor:'#e0e3ec',
   borderWidth:1,
-  titleColor:'#f3f3f3',
-  bodyColor:'#9ca3af',
-  padding:10,
-  cornerRadius:8,
+  titleColor:'#111d30',
+  bodyColor:'#6d6e71',
+  padding:11,
+  cornerRadius:9,
+  boxShadow:'0 4px 12px rgba(17,29,48,.1)',
 };
 
 let charts = {};
@@ -702,10 +690,9 @@ const AMARELO= '#efc517';
 const VERM   = '#bb274b';
 const LARANJA= '#ea5627';
 const CINZA  = '#6d6e71';
+const DARK   = '#111d30';
 
-// ══════════════════════════════════════════════════════════
-// NAV
-// ══════════════════════════════════════════════════════════
+// ══════════════ NAV ══════════════
 const TITLES = {overview:'Visão Geral',risco:'Risco & Provisão',estados:'Estados',advogados:'Advogados',equipes:'Equipes',evolucao:'Evolução'};
 
 document.querySelectorAll('.nav-btn').forEach(btn => {
@@ -729,9 +716,7 @@ function renderView(v){
   if(v==='evolucao')  renderEvolucao();
 }
 
-// ══════════════════════════════════════════════════════════
-// REAL DATA (from Excel)
-// ══════════════════════════════════════════════════════════
+// ══════════════ DADOS REAIS ══════════════
 const ESTADOS_DATA = [
   { s:'SP', n:'São Paulo',          total:1891, prov:54996678,  val:387760503 },
   { s:'RJ', n:'Rio de Janeiro',     total:144,  prov:12215844,  val:23282224  },
@@ -776,19 +761,17 @@ const MENSAL_DATA = [
 ];
 
 const ANUAL_DATA = [
-  { a:'2018',n:24},{a:'2019',n:44},{a:'2020',n:24},{a:'2021',n:103},
+  {a:'2018',n:24},{a:'2019',n:44},{a:'2020',n:24},{a:'2021',n:103},
   {a:'2022',n:86},{a:'2023',n:185},{a:'2024',n:565},{a:'2025',n:745},{a:'2026*',n:535},
 ];
 
 const FASES = [
-  { f:'Conhecimento', n:1877 }, { f:'Inicial', n:101 }, { f:'Recursal TRT', n:94 },
-  { f:'Recursal', n:53 }, { f:'Execução', n:38 }, { f:'Exec. Definitiva', n:31 },
-  { f:'Administrativa', n:13 }, { f:'Outros', n:114 },
+  { f:'Conhecimento',   n:1877 }, { f:'Inicial',        n:101 }, { f:'Recursal TRT',   n:94 },
+  { f:'Recursal',       n:53  }, { f:'Execução',        n:38  }, { f:'Exec. Definitiva',n:31},
+  { f:'Administrativa', n:13  }, { f:'Outros',          n:114 },
 ];
 
-// ══════════════════════════════════════════════════════════
-// OVERVIEW
-// ══════════════════════════════════════════════════════════
+// ══════════════ OVERVIEW ══════════════
 function renderOverview(){
   dc('pizza-risco'); dc('estados-bar'); dc('natureza'); dc('fase');
 
@@ -796,23 +779,24 @@ function renderOverview(){
     type:'doughnut',
     data:{
       labels:['Provável','Possível','Remoto','N/A'],
-      datasets:[{ data:[603,1396,158,164], backgroundColor:[VERM,AMARELO,VERDE,ROXO], borderWidth:3, borderColor:'#0d1929', hoverOffset:6 }]
+      datasets:[{ data:[603,1396,158,164], backgroundColor:[VERM,AMARELO,VERDE,ROXO], borderWidth:3, borderColor:'#fff', hoverOffset:8 }]
     },
     options:{ plugins:{ legend:{display:false}, tooltip:{...TT}}, cutout:'68%' }
   });
 
   const top8 = ESTADOS_DATA.slice(0,8);
+  const barCores = [AZUL,AZUL3,VERDE,AMARELO,LARANJA,'#ac1b82',ROXO,AZUL2];
   charts['estados-bar'] = new Chart(document.getElementById('c-estados-bar'),{
     type:'bar',
     data:{
       labels: top8.map(e=>e.s),
-      datasets:[{ label:'Processos', data:top8.map(e=>e.total), backgroundColor:[AZUL,AZUL3,VERDE,AMARELO,LARANJA,'#ac1b82',ROXO,AZUL2].map(c=>c+'cc'), borderRadius:5, borderSkipped:false }]
+      datasets:[{ label:'Processos', data:top8.map(e=>e.total), backgroundColor:barCores.map(c=>c+'dd'), borderRadius:6, borderSkipped:false }]
     },
     options:{
       plugins:{legend:{display:false},tooltip:{...TT}},
       scales:{
         x:{ticks:{color:CINZA},grid:{display:false}},
-        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+        y:{ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}}
       }
     }
   });
@@ -821,7 +805,7 @@ function renderOverview(){
     type:'doughnut',
     data:{
       labels:['Judicial','Administrativa'],
-      datasets:[{ data:[2287,34], backgroundColor:[AZUL,AZUL3], borderWidth:3, borderColor:'#0d1929', hoverOffset:4 }]
+      datasets:[{ data:[2287,34], backgroundColor:[AZUL,AZUL3], borderWidth:3, borderColor:'#fff', hoverOffset:5 }]
     },
     options:{ plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT}}, cutout:'60%' }
   });
@@ -830,22 +814,20 @@ function renderOverview(){
     type:'bar',
     data:{
       labels: FASES.map(f=>f.f),
-      datasets:[{ label:'Processos', data:FASES.map(f=>f.n), backgroundColor:AZUL+'99', borderRadius:4, borderSkipped:false }]
+      datasets:[{ label:'Processos', data:FASES.map(f=>f.n), backgroundColor:AZUL+'bb', borderRadius:5, borderSkipped:false }]
     },
     options:{
       indexAxis:'y',
       plugins:{legend:{display:false},tooltip:{...TT}},
       scales:{
-        x:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}},
-        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+        x:{ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}},
+        y:{ticks:{color:DARK,font:{size:11}},grid:{display:false}}
       }
     }
   });
 }
 
-// ══════════════════════════════════════════════════════════
-// RISCO
-// ══════════════════════════════════════════════════════════
+// ══════════════ RISCO ══════════════
 function renderRisco(){
   dc('prov-adv'); dc('risco-donut'); dc('prov-estado');
 
@@ -854,14 +836,14 @@ function renderRisco(){
     type:'bar',
     data:{
       labels: sorted.map(a=>a.n.split(' ')[0]+' '+a.n.split(' ')[1]),
-      datasets:[{ label:'Provisão (R$)', data:sorted.map(a=>a.prov), backgroundColor:VERM+'99', borderRadius:4, borderSkipped:false }]
+      datasets:[{ label:'Provisão (R$)', data:sorted.map(a=>a.prov), backgroundColor:VERM+'cc', borderRadius:5, borderSkipped:false }]
     },
     options:{
       indexAxis:'y',
       plugins:{ legend:{display:false}, tooltip:{...TT, callbacks:{ label: ctx=>`R$ ${ctx.parsed.x.toLocaleString('pt-BR',{maximumFractionDigits:0})}` }} },
       scales:{
-        x:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(1)}M`},grid:{color:'rgba(0,158,219,.07)'}},
-        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+        x:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(1)}M`},grid:{color:'rgba(17,29,48,.05)'}},
+        y:{ticks:{color:DARK,font:{size:11}},grid:{display:false}}
       }
     }
   });
@@ -870,7 +852,7 @@ function renderRisco(){
     type:'doughnut',
     data:{
       labels:['Provável','Possível','Remoto','N/A'],
-      datasets:[{ data:[603,1396,158,164], backgroundColor:[VERM,AMARELO,VERDE,ROXO], borderWidth:3, borderColor:'#0d1929', hoverOffset:5 }]
+      datasets:[{ data:[603,1396,158,164], backgroundColor:[VERM,AMARELO,VERDE,ROXO], borderWidth:3, borderColor:'#fff', hoverOffset:5 }]
     },
     options:{ plugins:{ legend:{display:false}, tooltip:{...TT}}, cutout:'65%' }
   });
@@ -881,38 +863,35 @@ function renderRisco(){
     data:{
       labels: top8.map(e=>e.s),
       datasets:[
-        { label:'Provisão', data:top8.map(e=>e.prov), backgroundColor:VERM+'aa', borderRadius:4, yAxisID:'y' },
-        { label:'Valor Atual', data:top8.map(e=>e.val), backgroundColor:AZUL+'55', borderRadius:4, yAxisID:'y' },
+        { label:'Provisão', data:top8.map(e=>e.prov), backgroundColor:VERM+'bb', borderRadius:5, yAxisID:'y' },
+        { label:'Valor Atual', data:top8.map(e=>e.val), backgroundColor:AZUL+'55', borderRadius:5, yAxisID:'y' },
       ]
     },
     options:{
       plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT, callbacks:{ label: ctx=>`R$ ${ctx.parsed.y.toLocaleString('pt-BR',{maximumFractionDigits:0})}` }} },
       scales:{
         x:{ticks:{color:CINZA},grid:{display:false}},
-        y:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(0)}M`},grid:{color:'rgba(0,158,219,.07)'}}
+        y:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(0)}M`},grid:{color:'rgba(17,29,48,.05)'}}
       }
     }
   });
 }
 
-// ══════════════════════════════════════════════════════════
-// ESTADOS
-// ══════════════════════════════════════════════════════════
+// ══════════════ ESTADOS ══════════════
 function renderEstados(){
   dc('estados-combo');
 
   const el = document.getElementById('estados-ranking');
+  const cols = [AZUL,AZUL3,VERDE,AMARELO,LARANJA,'#ac1b82',ROXO,AZUL2,VERDE2,'#58b031',CINZA,CINZA,CINZA];
   el.innerHTML = ESTADOS_DATA.map((e,i)=>{
-    const maxT = 1891;
-    const pct = (e.total/maxT*100).toFixed(0);
+    const pct = (e.total/1891*100).toFixed(0);
     const tpct = (e.total/2321*100).toFixed(1);
-    const cols = [AZUL,AZUL3,VERDE,AMARELO,LARANJA,'#ac1b82',ROXO,AZUL2,VERDE2,'#58b031',CINZA,CINZA,CINZA];
     const cor = cols[i]||CINZA;
     return `<div class="t-row">
       <span class="t-rank">${i+1}</span>
-      <span class="t-label" style="width:30px;font-weight:700;color:${cor}">${e.s}</span>
+      <span class="t-label" style="width:32px;color:${cor}">${e.s}</span>
       <div class="t-bar-wrap">
-        <div class="t-bar-fill" style="background:${cor}99;width:${pct}%">${e.total>200?e.total:''}</div>
+        <div class="t-bar-fill" style="background:${cor}dd;width:${pct}%">${e.total>200?e.total:''}</div>
       </div>
       <span class="t-num">${e.total.toLocaleString('pt-BR')}</span>
       <span class="t-pct">${tpct}%</span>
@@ -925,24 +904,22 @@ function renderEstados(){
     data:{
       labels: top8.map(e=>e.s),
       datasets:[
-        { type:'bar', label:'Processos', data:top8.map(e=>e.total), backgroundColor:AZUL+'99', borderRadius:4, yAxisID:'y1' },
-        { type:'line', label:'Provisão (R$ mil)', data:top8.map(e=>+(e.prov/1000).toFixed(0)), borderColor:VERM, backgroundColor:'transparent', borderWidth:2, pointBackgroundColor:VERM, pointRadius:5, yAxisID:'y2' },
+        { type:'bar',  label:'Processos',      data:top8.map(e=>e.total), backgroundColor:AZUL+'bb', borderRadius:5, yAxisID:'y1' },
+        { type:'line', label:'Provisão (R$k)', data:top8.map(e=>+(e.prov/1000).toFixed(0)), borderColor:VERM, backgroundColor:'transparent', borderWidth:2.5, pointBackgroundColor:VERM, pointRadius:5, yAxisID:'y2' },
       ]
     },
     options:{
       plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT} },
       scales:{
         x:{ticks:{color:CINZA},grid:{display:false}},
-        y1:{ticks:{color:AZUL},grid:{color:'rgba(0,158,219,.07)'}},
+        y1:{ticks:{color:AZUL},grid:{color:'rgba(17,29,48,.05)'}},
         y2:{position:'right', ticks:{color:VERM,callback:v=>`R$${(v/1000).toFixed(0)}M`}, grid:{display:false}},
       }
     }
   });
 }
 
-// ══════════════════════════════════════════════════════════
-// ADVOGADOS
-// ══════════════════════════════════════════════════════════
+// ══════════════ ADVOGADOS ══════════════
 function renderAdvogados(){
   dc('adv-bar'); dc('adv-prov');
 
@@ -950,15 +927,13 @@ function renderAdvogados(){
 
   document.getElementById('adv-cards').innerHTML = ADVS.map((a,i)=>{
     const cor = cores[i];
-    const taxaPro = (a.pro/a.total*100).toFixed(0);
-    const taxaRem = (a.rem/a.total*100).toFixed(0);
     return `<div class="adv-card">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
         <div>
           <div class="adv-name">${a.n}</div>
-          <div class="adv-meta">${a.total} processos</div>
+          <div class="adv-meta">${a.total} processos no total</div>
         </div>
-        <div style="width:32px;height:32px;border-radius:8px;background:${cor}20;border:1px solid ${cor}40;display:flex;align-items:center;justify-content:center;font-size:15px;color:${cor};font-weight:900;flex-shrink:0">${a.n[0]}</div>
+        <div style="width:34px;height:34px;border-radius:9px;background:${cor}18;border:1.5px solid ${cor}44;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:${cor};flex-shrink:0">${a.n[0]}</div>
       </div>
       <div class="bar-stack sm" style="margin-bottom:10px">
         <div style="background:${VERM};width:${(a.pro/a.total*100).toFixed(0)}%"></div>
@@ -967,7 +942,7 @@ function renderAdvogados(){
       </div>
       <div class="adv-stats">
         <div><div class="adv-stat-val" style="color:${VERM}">${a.pro}</div><div class="adv-stat-lab">Provável</div></div>
-        <div><div class="adv-stat-val" style="color:${AMARELO}">${a.pos}</div><div class="adv-stat-lab">Possível</div></div>
+        <div><div class="adv-stat-val" style="color:#d4a800">${a.pos}</div><div class="adv-stat-lab">Possível</div></div>
         <div><div class="adv-stat-val" style="color:${VERDE}">${a.rem}</div><div class="adv-stat-lab">Remoto</div></div>
       </div>
       ${a.prov > 0 ? `<div class="adv-prov">R$ ${(a.prov/1e6).toFixed(2)}M em provisão</div>` : '<div style="font-size:11px;color:#6d6e71">Sem provisão ativa</div>'}
@@ -978,14 +953,14 @@ function renderAdvogados(){
     type:'bar',
     data:{
       labels: ADVS.map(a=>a.n.split(' ')[0]+' '+a.n.split(' ')[1]),
-      datasets:[{ label:'Processos', data:ADVS.map(a=>a.total), backgroundColor:cores.map(c=>c+'cc'), borderRadius:5, borderSkipped:false }]
+      datasets:[{ label:'Processos', data:ADVS.map(a=>a.total), backgroundColor:cores.map(c=>c+'cc'), borderRadius:6, borderSkipped:false }]
     },
     options:{
       indexAxis:'y',
       plugins:{legend:{display:false},tooltip:{...TT}},
       scales:{
-        x:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}},
-        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+        x:{ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}},
+        y:{ticks:{color:DARK,font:{size:11}},grid:{display:false}}
       }
     }
   });
@@ -995,22 +970,20 @@ function renderAdvogados(){
     type:'bar',
     data:{
       labels: sorted.map(a=>a.n.split(' ')[0]+' '+a.n.split(' ')[1]),
-      datasets:[{ label:'Provisão (R$)', data:sorted.map(a=>a.prov), backgroundColor:VERM+'99', borderRadius:5, borderSkipped:false }]
+      datasets:[{ label:'Provisão (R$)', data:sorted.map(a=>a.prov), backgroundColor:VERM+'cc', borderRadius:6, borderSkipped:false }]
     },
     options:{
       indexAxis:'y',
       plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:ctx=>`R$ ${ctx.parsed.x.toLocaleString('pt-BR',{maximumFractionDigits:0})}`}}},
       scales:{
-        x:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(1)}M`},grid:{color:'rgba(0,158,219,.07)'}},
-        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+        x:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(1)}M`},grid:{color:'rgba(17,29,48,.05)'}},
+        y:{ticks:{color:DARK,font:{size:11}},grid:{display:false}}
       }
     }
   });
 }
 
-// ══════════════════════════════════════════════════════════
-// EQUIPES
-// ══════════════════════════════════════════════════════════
+// ══════════════ EQUIPES ══════════════
 function renderEquipes(){
   dc('equipe-pizza'); dc('equipe-risco');
 
@@ -1018,7 +991,7 @@ function renderEquipes(){
     type:'doughnut',
     data:{
       labels:['Bruna Soares','Brunna Louise','Marina'],
-      datasets:[{ data:[828,796,692], backgroundColor:[AZUL,ROXO,AZUL3], borderWidth:3, borderColor:'#0d1929', hoverOffset:6 }]
+      datasets:[{ data:[828,796,692], backgroundColor:[AZUL,ROXO,AZUL3], borderWidth:3, borderColor:'#fff', hoverOffset:7 }]
     },
     options:{ plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT}}, cutout:'60%' }
   });
@@ -1037,24 +1010,21 @@ function renderEquipes(){
       plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT}},
       scales:{
         x:{stacked:true,ticks:{color:CINZA},grid:{display:false}},
-        y:{stacked:true,ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+        y:{stacked:true,ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}}
       }
     }
   });
 }
 
-// ══════════════════════════════════════════════════════════
-// EVOLUÇÃO
-// ══════════════════════════════════════════════════════════
+// ══════════════ EVOLUÇÃO ══════════════
 function renderEvolucao(){
   dc('evolucao'); dc('anual'); dc('media');
 
-  // cores por ano (gradiente visual)
   const corMes = m => {
-    if(m.includes('23')) return AZUL3+'bb';
-    if(m.includes('24')) return AZUL+'bb';
-    if(m.includes('25')) return ROXO+'bb';
-    return VERDE+'bb';
+    if(m.includes('23')) return AZUL3+'cc';
+    if(m.includes('24')) return AZUL+'cc';
+    if(m.includes('25')) return ROXO+'cc';
+    return VERDE+'cc';
   };
 
   charts['evolucao'] = new Chart(document.getElementById('c-evolucao'),{
@@ -1062,17 +1032,17 @@ function renderEvolucao(){
     data:{
       labels: MENSAL_DATA.map(m=>m.m),
       datasets:[
-        { type:'bar', label:'Processos', data:MENSAL_DATA.map(m=>m.n), backgroundColor:MENSAL_DATA.map(m=>corMes(m.m)), borderRadius:3, borderSkipped:false },
-        { type:'line', label:'Média móvel', data:MENSAL_DATA.map((_,i,a)=>{
+        { type:'bar',  label:'Processos',    data:MENSAL_DATA.map(m=>m.n), backgroundColor:MENSAL_DATA.map(m=>corMes(m.m)), borderRadius:4, borderSkipped:false },
+        { type:'line', label:'Média móvel',  data:MENSAL_DATA.map((_,i,a)=>{
           const s=a.slice(Math.max(0,i-2),i+3); return +(s.reduce((t,x)=>t+x.n,0)/s.length).toFixed(0);
-        }), borderColor:AZUL, backgroundColor:'transparent', borderWidth:2, pointRadius:0, tension:.4 },
+        }), borderColor:DARK, backgroundColor:'transparent', borderWidth:2, pointRadius:0, tension:.4 },
       ]
     },
     options:{
-      plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10,filter:i=>i.text!=='Processos'||true}}, tooltip:{...TT} },
+      plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT} },
       scales:{
         x:{ticks:{color:CINZA,font:{size:9},maxRotation:45},grid:{display:false}},
-        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+        y:{ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}}
       }
     }
   });
@@ -1082,42 +1052,40 @@ function renderEvolucao(){
     data:{
       labels: ANUAL_DATA.map(d=>d.a),
       datasets:[{ label:'Processos', data:ANUAL_DATA.map(d=>d.n),
-        backgroundColor:[CINZA+'55',CINZA+'55',CINZA+'55',AZUL3+'99',AZUL2+'99',AZUL+'bb',AZUL+'ee',ROXO+'ee',VERDE+'cc'],
-        borderRadius:6, borderSkipped:false }]
+        backgroundColor:[CINZA+'44',CINZA+'44',CINZA+'44',AZUL3+'99',AZUL2+'bb',AZUL+'cc',AZUL+'ee',ROXO+'ee',VERDE+'cc'],
+        borderRadius:7, borderSkipped:false }]
     },
     options:{
       plugins:{legend:{display:false},tooltip:{...TT}},
       scales:{
         x:{ticks:{color:CINZA},grid:{display:false}},
-        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+        y:{ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}}
       }
     }
   });
 
   const mediasAnuais = [
-    { a:'2023', med:15.4 }, { a:'2024', med:47.1 }, { a:'2025', med:62.1 }, { a:'2026*', med:89.2 }
+    {a:'2023',med:15.4},{a:'2024',med:47.1},{a:'2025',med:62.1},{a:'2026*',med:89.2}
   ];
   charts['media'] = new Chart(document.getElementById('c-media'),{
     type:'line',
     data:{
       labels: mediasAnuais.map(d=>d.a),
       datasets:[{ label:'Média mensal', data:mediasAnuais.map(d=>d.med),
-        borderColor:AZUL, backgroundColor:'rgba(0,158,219,.08)', fill:true,
-        borderWidth:3, pointBackgroundColor:AZUL, pointRadius:6, tension:.4 }]
+        borderColor:AZUL, backgroundColor:'rgba(0,158,219,.06)', fill:true,
+        borderWidth:3, pointBackgroundColor:'#fff', pointBorderColor:AZUL, pointBorderWidth:2.5, pointRadius:6, tension:.4 }]
     },
     options:{
       plugins:{legend:{display:false},tooltip:{...TT}},
       scales:{
         x:{ticks:{color:CINZA},grid:{display:false}},
-        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+        y:{ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}}
       }
     }
   });
 }
 
-// ══════════════════════════════════════════════════════════
-// INIT
-// ══════════════════════════════════════════════════════════
+// ══════════════ INIT ══════════════
 renderView('overview');
 </script>
 </body>
