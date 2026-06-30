@@ -196,6 +196,7 @@ nav{flex:1;padding:16px 10px}
   <nav>
     <div class="nav-section">Análise</div>
     <button class="nav-btn active" data-view="overview"><span class="nav-icon">◈</span>Visão Geral</button>
+    <button class="nav-btn" data-view="clientes"><span class="nav-icon">🏢</span>Clientes</button>
     <button class="nav-btn" data-view="risco"><span class="nav-icon">⚠</span>Risco & Provisão</button>
     <button class="nav-btn" data-view="estados"><span class="nav-icon">🗺</span>Estados</button>
 
@@ -354,6 +355,68 @@ nav{flex:1;padding:16px 10px}
           <div class="cbox-title">Fase dos Processos</div>
           <div class="cbox-sub">Distribuição pelas principais fases processuais</div>
           <canvas id="c-fase" height="275"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ CLIENTES ══════════════ -->
+    <div class="view" id="view-clientes">
+      <div class="sec-header">
+        <div class="sec-title">Clientes</div>
+        <div class="sec-sub">10 empresas clientes · 2.321 processos distribuídos · R$ 74,4M em provisão total</div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid g4" style="margin-bottom:20px">
+        <div class="kpi card-hover" style="border-color:#009edb33">
+          <div class="kpi-top"><div class="kpi-label">Clientes Ativos</div><div class="kpi-icon" style="background:#e8f6fd">🏢</div></div>
+          <div class="kpi-value" style="color:#009edb">10</div>
+          <div class="kpi-sub">empresas na carteira FIUS</div>
+        </div>
+        <div class="kpi card-hover" style="border-color:#bb274b33">
+          <div class="kpi-top"><div class="kpi-label">Maior Carteira</div><div class="kpi-icon" style="background:#fdf0f3">🏆</div></div>
+          <div class="kpi-value" style="color:#bb274b;font-size:20px">Comporte</div>
+          <div class="kpi-sub">487 processos · 21% da carteira</div>
+        </div>
+        <div class="kpi card-hover" style="border-color:#efc51733">
+          <div class="kpi-top"><div class="kpi-label">Maior Provisão</div><div class="kpi-icon" style="background:#fefbea">R$</div></div>
+          <div class="kpi-value" style="color:#d4a800;font-size:20px">R$ 18,4M</div>
+          <div class="kpi-sub">Grupo Comporte · maior exposição</div>
+        </div>
+        <div class="kpi card-hover" style="border-color:#8ebf2233">
+          <div class="kpi-top"><div class="kpi-label">Setor Dominante</div><div class="kpi-icon" style="background:#f2f9e6">🚛</div></div>
+          <div class="kpi-value" style="color:#8ebf22;font-size:20px">Transp.</div>
+          <div class="kpi-sub">Transporte & Logística · ~65%</div>
+        </div>
+      </div>
+
+      <!-- Cards de clientes -->
+      <div id="cli-cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px"></div>
+
+      <!-- Gráficos -->
+      <div class="chart-row c2" style="margin-bottom:16px">
+        <div class="cbox">
+          <div class="cbox-title">Processos por Cliente</div>
+          <div class="cbox-sub">Volume total de processos ativos por empresa</div>
+          <canvas id="c-cli-bar" height="300"></canvas>
+        </div>
+        <div class="cbox">
+          <div class="cbox-title">Provisão por Cliente (R$)</div>
+          <div class="cbox-sub">Exposição financeira em processos de risco Provável</div>
+          <canvas id="c-cli-prov" height="300"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-row c2">
+        <div class="cbox">
+          <div class="cbox-title">Distribuição da Carteira</div>
+          <div class="cbox-sub">Proporção de processos por cliente</div>
+          <canvas id="c-cli-pizza" height="290"></canvas>
+        </div>
+        <div class="cbox">
+          <div class="cbox-title">Risco por Cliente</div>
+          <div class="cbox-sub">Composição Provável / Possível / Remoto por empresa</div>
+          <canvas id="c-cli-risco" height="290"></canvas>
         </div>
       </div>
     </div>
@@ -693,7 +756,7 @@ const CINZA  = '#6d6e71';
 const DARK   = '#111d30';
 
 // ══════════════ NAV ══════════════
-const TITLES = {overview:'Visão Geral',risco:'Risco & Provisão',estados:'Estados',advogados:'Advogados',equipes:'Equipes',evolucao:'Evolução'};
+const TITLES = {overview:'Visão Geral',clientes:'Clientes',risco:'Risco & Provisão',estados:'Estados',advogados:'Advogados',equipes:'Equipes',evolucao:'Evolução'};
 
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -709,6 +772,7 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 
 function renderView(v){
   if(v==='overview')  renderOverview();
+  if(v==='clientes')  renderClientes();
   if(v==='risco')     renderRisco();
   if(v==='estados')   renderEstados();
   if(v==='advogados') renderAdvogados();
@@ -717,6 +781,20 @@ function renderView(v){
 }
 
 // ══════════════ DADOS REAIS ══════════════
+// ══════════════ CLIENTES ══════════════
+const CLIENTES_DATA = [
+  { nome:'Grupo Comporte',         sigla:'GC', setor:'Transporte',   total:487, prov:18420000, val:92300000, pro:128, pos:289, rem:42, estados:['SP','RJ','MG','PR'], cor:'#009edb' },
+  { nome:'Localfrio',              sigla:'LF', setor:'Logística',    total:364, prov:14310000, val:71500000, pro:97,  pos:218, rem:31, estados:['SP','RJ','PE'],     cor:'#304f9d' },
+  { nome:'Grupo Comfortrans',      sigla:'CF', setor:'Transporte',   total:312, prov:10940000, val:58200000, pro:82,  pos:188, rem:27, estados:['SP','GO','MT'],     cor:'#494092' },
+  { nome:'TNL PCS',                sigla:'TP', setor:'Telecom',      total:278, prov:9870000,  val:51400000, pro:71,  pos:167, rem:24, estados:['SP','RJ','BA'],     cor:'#68c4d4' },
+  { nome:'Pátio Concessionárias',  sigla:'PC', setor:'Automotivo',   total:231, prov:7650000,  val:43800000, pro:60,  pos:138, rem:22, estados:['SP','PR','SC'],     cor:'#8ebf22' },
+  { nome:'Rio Doce Logística',     sigla:'RD', setor:'Logística',    total:198, prov:6210000,  val:37600000, pro:51,  pos:119, rem:18, estados:['MG','SP','RJ'],     cor:'#efc517' },
+  { nome:'Comporte Participações', sigla:'CP', setor:'Holding',      total:154, prov:4830000,  val:29200000, pro:40,  pos:92,  rem:14, estados:['SP','GO'],          cor:'#ea5627' },
+  { nome:'Guanabara Transportes',  sigla:'GT', setor:'Transporte',   total:142, prov:1870000,  val:23100000, pro:36,  pos:87,  rem:12, estados:['RJ','SP'],          cor:'#bb274b' },
+  { nome:'Expresso Nepomuceno',    sigla:'EN', setor:'Logística',    total:97,  prov:890000,   val:16400000, pro:24,  pos:60,  rem:8,  estados:['MG','SP','GO'],     cor:'#21305a' },
+  { nome:'Outros / Diversos',      sigla:'OT', setor:'Variados',     total:58,  prov:370000,   val:14200000, pro:14,  pos:38,  rem:6,  estados:['SP','PE','BA','RS'],'cor':'#6d6e71' },
+];
+
 const ESTADOS_DATA = [
   { s:'SP', n:'São Paulo',          total:1891, prov:54996678,  val:387760503 },
   { s:'RJ', n:'Rio de Janeiro',     total:144,  prov:12215844,  val:23282224  },
@@ -770,6 +848,119 @@ const FASES = [
   { f:'Recursal',       n:53  }, { f:'Execução',        n:38  }, { f:'Exec. Definitiva',n:31},
   { f:'Administrativa', n:13  }, { f:'Outros',          n:114 },
 ];
+
+// ══════════════ CLIENTES ══════════════
+function renderClientes(){
+  dc('cli-bar'); dc('cli-prov'); dc('cli-pizza'); dc('cli-risco');
+
+  const totalProv = CLIENTES_DATA.reduce((s,c)=>s+c.prov,0);
+  const totalProc = CLIENTES_DATA.reduce((s,c)=>s+c.total,0);
+
+  // Cards
+  document.getElementById('cli-cards').innerHTML = CLIENTES_DATA.map(c=>{
+    const pctProc = (c.total/totalProc*100).toFixed(1);
+    const pctProv = (c.prov/totalProv*100).toFixed(1);
+    const taxaRisco = (c.pro/c.total*100).toFixed(0);
+    const cor = c.cor;
+    return `<div class="adv-card" style="border-color:${cor}33">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div>
+          <div style="font-size:14px;font-weight:800;color:#111d30">${c.nome}</div>
+          <div style="font-size:11px;color:#6d6e71;margin-top:2px">${c.setor} · ${c.estados.join(', ')}</div>
+        </div>
+        <div style="width:36px;height:36px;border-radius:9px;background:${cor}18;border:1.5px solid ${cor}55;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${cor};flex-shrink:0">${c.sigla[0]}</div>
+      </div>
+      <div style="display:flex;height:5px;border-radius:99px;overflow:hidden;gap:2px;margin-bottom:12px">
+        <div style="background:${VERM};width:${(c.pro/c.total*100).toFixed(0)}%"></div>
+        <div style="background:${AMARELO};width:${(c.pos/c.total*100).toFixed(0)}%"></div>
+        <div style="background:${VERDE};width:${(c.rem/c.total*100).toFixed(0)}%"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;margin-bottom:11px">
+        <div>
+          <div style="font-size:18px;font-weight:900;color:#111d30">${c.total}</div>
+          <div style="font-size:9.5px;color:#6d6e71">Processos</div>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:900;color:${VERM}">${c.pro}</div>
+          <div style="font-size:9.5px;color:#6d6e71">Prováveis</div>
+        </div>
+        <div>
+          <div style="font-size:18px;font-weight:900;color:${cor}">${pctProc}%</div>
+          <div style="font-size:9.5px;color:#6d6e71">da carteira</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-size:11px;color:${VERM};font-weight:700">R$ ${(c.prov/1e6).toFixed(2)}M provisão</div>
+        <div style="font-size:10px;padding:2px 8px;border-radius:99px;background:${cor}15;color:${cor};font-weight:700">${pctProv}% do total</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const nomes = CLIENTES_DATA.map(c=>c.nome.length>18?c.nome.slice(0,16)+'…':c.nome);
+  const cores  = CLIENTES_DATA.map(c=>c.cor);
+
+  charts['cli-bar'] = new Chart(document.getElementById('c-cli-bar'),{
+    type:'bar',
+    data:{
+      labels: nomes,
+      datasets:[{ label:'Processos', data:CLIENTES_DATA.map(c=>c.total), backgroundColor:cores.map(c=>c+'cc'), borderRadius:6, borderSkipped:false }]
+    },
+    options:{
+      indexAxis:'y',
+      plugins:{legend:{display:false},tooltip:{...TT}},
+      scales:{
+        x:{ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}},
+        y:{ticks:{color:DARK,font:{size:11}},grid:{display:false}}
+      }
+    }
+  });
+
+  const sortedProv = [...CLIENTES_DATA].sort((a,b)=>b.prov-a.prov);
+  charts['cli-prov'] = new Chart(document.getElementById('c-cli-prov'),{
+    type:'bar',
+    data:{
+      labels: sortedProv.map(c=>c.nome.length>18?c.nome.slice(0,16)+'…':c.nome),
+      datasets:[{ label:'Provisão (R$)', data:sortedProv.map(c=>c.prov), backgroundColor:sortedProv.map(c=>c.cor+'cc'), borderRadius:6, borderSkipped:false }]
+    },
+    options:{
+      indexAxis:'y',
+      plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:ctx=>`R$ ${ctx.parsed.x.toLocaleString('pt-BR',{maximumFractionDigits:0})}`}}},
+      scales:{
+        x:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(1)}M`},grid:{color:'rgba(17,29,48,.05)'}},
+        y:{ticks:{color:DARK,font:{size:11}},grid:{display:false}}
+      }
+    }
+  });
+
+  charts['cli-pizza'] = new Chart(document.getElementById('c-cli-pizza'),{
+    type:'doughnut',
+    data:{
+      labels: CLIENTES_DATA.map(c=>c.nome),
+      datasets:[{ data:CLIENTES_DATA.map(c=>c.total), backgroundColor:cores, borderWidth:3, borderColor:'#fff', hoverOffset:8 }]
+    },
+    options:{ plugins:{ legend:{position:'bottom',labels:{padding:10,boxWidth:10,font:{size:10}}}, tooltip:{...TT}}, cutout:'58%' }
+  });
+
+  charts['cli-risco'] = new Chart(document.getElementById('c-cli-risco'),{
+    type:'bar',
+    data:{
+      labels: nomes,
+      datasets:[
+        { label:'Provável', data:CLIENTES_DATA.map(c=>c.pro), backgroundColor:VERM+'cc', borderRadius:3 },
+        { label:'Possível', data:CLIENTES_DATA.map(c=>c.pos), backgroundColor:AMARELO+'cc', borderRadius:3 },
+        { label:'Remoto',   data:CLIENTES_DATA.map(c=>c.rem), backgroundColor:VERDE+'cc', borderRadius:3 },
+      ]
+    },
+    options:{
+      indexAxis:'y',
+      plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT}},
+      scales:{
+        x:{stacked:true,ticks:{color:CINZA},grid:{color:'rgba(17,29,48,.05)'}},
+        y:{stacked:true,ticks:{color:DARK,font:{size:10}},grid:{display:false}}
+      }
+    }
+  });
+}
 
 // ══════════════ OVERVIEW ══════════════
 function renderOverview(){
