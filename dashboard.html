@@ -6,474 +6,661 @@
 <title>FIUS · Jurimetria & Predição</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
-body{background:#030712;color:#f9fafb;min-height:100vh;display:flex}
-::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:#111827}::-webkit-scrollbar-thumb{background:#374151;border-radius:99px}
+/* ═══════════════ FIUS BRAND COLORS ═══════════════
+   Azul FIUS:    #009edb  (principal)
+   Chumbo:       #111d30  (bg)
+   Azul marinho: #21305a
+   Azul petróleo:#004561
+   Azul médio:   #304f9d
+   Azul claro:   #68c4d4
+   Roxo:         #494092
+   Verde:        #8ebf22
+   Verde esc.:   #58b031
+   Amarelo:      #efc517
+   Vermelho:     #bb274b
+   Laranja:      #ea5627
+   Cinza:        #6d6e71
+   Cinza claro:  #f3f3f3
+   ════════════════════════════════════════════════ */
 
-/* layout */
-#sidebar{width:210px;min-height:100vh;background:rgba(255,255,255,.03);border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Verdana,sans-serif}
+html,body{height:100%}
+body{background:#0d1929;color:#f3f3f3;display:flex;min-height:100vh}
+
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:#111d30}
+::-webkit-scrollbar-thumb{background:#304f9d;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:#009edb}
+
+/* ── LAYOUT ── */
+#sidebar{width:216px;min-height:100vh;background:#0a1220;border-right:1px solid rgba(0,158,219,.15);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto}
 #main{flex:1;display:flex;flex-direction:column;overflow:hidden}
-#topbar{background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.06);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
-#content{flex:1;overflow-y:auto;padding:24px}
+#topbar{background:#0a1220;border-bottom:1px solid rgba(0,158,219,.15);padding:11px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+#content{flex:1;overflow-y:auto;padding:24px;background:#0d1929}
 
-/* sidebar */
-.logo{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
-.logo-name{font-size:22px;font-weight:900;background:linear-gradient(135deg,#60a5fa,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.logo-sub{font-size:11px;color:#6b7280;margin-top:2px}
-nav{flex:1;padding:10px 8px}
-.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:500;width:100%;text-align:left;cursor:pointer;border:none;background:transparent;color:#9ca3af;transition:all .15s;margin-bottom:2px}
-.nav-btn:hover{color:white;background:rgba(255,255,255,.06)}
-.nav-btn.active{color:#93c5fd;background:rgba(38,81,255,.2);border:1px solid rgba(80,123,255,.3)}
-.nav-icon{font-size:16px;width:20px;text-align:center}
-.model-box{margin:12px;border-radius:10px;padding:12px;background:rgba(38,81,255,.12);border:1px solid rgba(38,81,255,.25)}
-.model-box .model-title{font-size:11px;font-weight:700;color:#93c5fd;margin-bottom:2px}
-.model-box .model-sub{font-size:11px;color:#6b7280}
-.model-box .model-status{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:#22c55e;font-weight:600}
-.pulse{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.5s ease-in-out infinite}
+/* ── SIDEBAR ── */
+.logo-area{padding:22px 18px 18px;border-bottom:1px solid rgba(0,158,219,.15);display:flex;align-items:center;gap:12px}
+.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,#009edb,#304f9d);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:900;color:white;flex-shrink:0;letter-spacing:-1px}
+.logo-text .name{font-size:20px;font-weight:900;color:#009edb;letter-spacing:.5px}
+.logo-text .sub{font-size:10px;color:#6d6e71;margin-top:1px;letter-spacing:.03em}
+
+nav{flex:1;padding:12px 10px}
+.nav-section{font-size:9px;font-weight:700;color:#304f9d;text-transform:uppercase;letter-spacing:.12em;padding:10px 10px 6px}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:500;width:100%;text-align:left;cursor:pointer;border:none;background:transparent;color:#6d6e71;transition:all .15s;margin-bottom:1px}
+.nav-btn:hover{color:#f3f3f3;background:rgba(0,158,219,.08)}
+.nav-btn.active{color:#009edb;background:rgba(0,158,219,.12);border-left:3px solid #009edb;padding-left:9px}
+.nav-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+
+.sidebar-footer{padding:14px;border-top:1px solid rgba(0,158,219,.12)}
+.model-badge{background:rgba(0,158,219,.08);border:1px solid rgba(0,158,219,.2);border-radius:10px;padding:12px 14px}
+.model-badge .label{font-size:10px;font-weight:700;color:#009edb;letter-spacing:.06em;text-transform:uppercase}
+.model-badge .val{font-size:18px;font-weight:900;color:#f3f3f3;margin:4px 0 2px}
+.model-badge .sub{font-size:10px;color:#6d6e71}
+.pulse{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8ebf22;animation:pulse 1.5s ease-in-out infinite;margin-right:5px;vertical-align:middle}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-/* topbar */
-.top-title{font-size:14px;font-weight:600;color:white}
-.top-sep{color:#374151;margin:0 8px}
-.top-sub{font-size:12px;color:#6b7280}
-.badge{border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
-.badge-blue{background:rgba(38,81,255,.15);border:1px solid rgba(80,123,255,.25);color:#93c5fd}
-.badge-dark{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#9ca3af}
-.badge-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.5s ease-in-out infinite;flex-shrink:0}
+/* ── TOPBAR ── */
+.top-title{font-size:14px;font-weight:700;color:#f3f3f3}
+.top-sep{color:#304f9d;margin:0 8px;font-size:12px}
+.top-sub{font-size:12px;color:#6d6e71}
+.top-badges{display:flex;gap:8px}
+.badge{border-radius:7px;padding:5px 12px;font-size:11px;font-weight:600;display:flex;align-items:center;gap:6px}
+.badge-blue{background:rgba(0,158,219,.12);border:1px solid rgba(0,158,219,.25);color:#009edb}
+.badge-dark{background:rgba(33,48,90,.5);border:1px solid rgba(48,79,157,.3);color:#68c4d4}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#8ebf22;animation:pulse 1.5s ease-in-out infinite;flex-shrink:0}
 
-/* cards */
-.glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px}
-.card-hover{transition:transform .18s,border-color .18s;cursor:pointer}
-.card-hover:hover{transform:translateY(-2px);border-color:rgba(80,123,255,.4)!important}
-
-/* kpi grid */
-.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
-.kpi{border-radius:14px;padding:18px 20px;border:1px solid;transition:transform .18s}
-.kpi:hover{transform:translateY(-2px)}
-.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#9ca3af;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start}
-.kpi-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-.kpi-value{font-size:28px;font-weight:900;margin-bottom:4px}
-.kpi-sub{font-size:11px;color:#6b7280}
-.kpi-trend{font-size:11px;font-weight:700;margin-left:6px}
-
-/* section header */
-.sec-title{font-size:24px;font-weight:900;margin-bottom:4px}
-.sec-sub{font-size:13px;color:#6b7280;margin-bottom:22px}
-
-/* chart row */
-.chart-row{display:grid;gap:16px;margin-bottom:16px}
-.chart-row.two{grid-template-columns:1fr 1fr}
-.chart-row.three{grid-template-columns:1fr 1fr 1fr}
-.chart-box{border-radius:14px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-.chart-box-title{font-size:15px;font-weight:700;margin-bottom:3px}
-.chart-box-sub{font-size:12px;color:#6b7280;margin-bottom:16px}
-
-/* bar visual */
-.bar-stack{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px}
-.bar-stack.sm{height:5px}
-
-/* tables */
-.table-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.table-rank{font-size:11px;color:#4b5563;width:18px;font-weight:700}
-.table-label{font-size:13px;color:#d1d5db;font-weight:500}
-.table-bar{flex:1;height:22px;background:#1f2937;border-radius:7px;overflow:hidden;display:flex}
-.table-num{font-size:13px;font-weight:700;color:white;width:44px;text-align:right}
-.table-pct{font-size:11px;font-weight:700;color:#22c55e;width:32px;text-align:right}
-
-/* cliente cards */
-.cli-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
-.cli-card{border-radius:14px;padding:18px;cursor:pointer;transition:all .18s;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
-.cli-card:hover{transform:translateY(-2px)}
-.cli-card.selected{background:rgba(38,81,255,.1);border-color:rgba(80,123,255,.5)}
-.cli-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
-.cli-name{font-size:14px;font-weight:700;line-height:1.3}
-.cli-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:5px}
-.cli-num{font-size:24px;font-weight:900;text-align:right}
-.cli-numsub{font-size:11px;color:#6b7280;text-align:right}
-.cli-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;margin:10px 0}
-.cli-stat-val{font-size:15px;font-weight:700}
-.cli-stat-lab{font-size:10px;color:#6b7280}
-.cli-footer{border-top:1px solid rgba(255,255,255,.05);padding-top:10px;display:flex;justify-content:space-between}
-.cli-footer-item{text-align:center}
-.cli-footer-lab{font-size:10px;color:#6b7280;margin-bottom:2px}
-.cli-footer-val{font-size:12px;font-weight:700}
-.cli-estados{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
-.cli-estado{font-size:10px;background:#1f2937;color:#9ca3af;padding:1px 6px;border-radius:4px}
-
-/* processo cards */
-.proc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.proc-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
-.proc-card:hover{transform:translateY(-2px)}
-.proc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
-.proc-num{font-size:10px;color:#6b7280;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.proc-title{font-size:13px;font-weight:700;margin-top:3px;line-height:1.3}
-.proc-risco{font-size:10px;padding:3px 10px;border-radius:99px;font-weight:700;flex-shrink:0}
-.proc-meta{display:flex;gap:10px;font-size:11px;color:#9ca3af;flex-wrap:wrap;margin-bottom:6px}
-.proc-resultado{font-weight:700;margin-left:auto}
-.proc-detail{font-size:11px;color:#6b7280;margin-bottom:10px}
-.proc-prob-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
-.proc-prob-bar{height:6px;background:#1f2937;border-radius:99px;overflow:hidden}
-.proc-prob-fill{height:100%;border-radius:99px;transition:width .4s}
-.proc-tags{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
-.proc-tag{font-size:10px;background:#1f2937;color:#9ca3af;padding:2px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.05)}
-
-/* juiz cards */
-.juiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
-.juiz-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
-.juiz-card:hover{transform:translateY(-2px)}
-
-/* insights */
-.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.insight-card{border-radius:10px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;gap:12px}
-.insight-icon{font-size:22px;flex-shrink:0}
-.insight-tag{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700;margin-left:6px}
-.insight-body{font-size:12px;color:#9ca3af;margin-top:4px;line-height:1.5}
-
-/* fator bars */
-.fator-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.fator-label{font-size:12px;color:#d1d5db;width:185px}
-.fator-bar-wrap{flex:1;height:6px;background:#1f2937;border-radius:99px;overflow:hidden}
-.fator-bar-fill{height:100%;background:#3b82f6;border-radius:99px}
-.fator-pct{font-size:12px;font-weight:700;color:#60a5fa;width:28px;text-align:right}
-
-/* risco row */
-.risco-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.risco-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.risco-label{font-size:13px;color:#d1d5db;width:65px}
-.risco-bar-wrap{flex:1;height:6px;background:#1f2937;border-radius:99px;overflow:hidden}
-.risco-bar-fill{height:100%;border-radius:99px}
-.risco-num{font-size:12px;font-weight:700;color:white;width:36px;text-align:right}
-.risco-pct{font-size:11px;color:#6b7280;width:28px;text-align:right}
-
-/* filter btns */
-.filter-bar{display:flex;gap:8px;flex-wrap:wrap}
-.filter-btn{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#9ca3af;transition:all .15s}
-.filter-btn:hover{color:white;background:rgba(255,255,255,.1)}
-.filter-btn.active{background:#2563eb;color:white;border-color:#2563eb}
-
-/* detail panel */
-.detail-panel{border-radius:14px;padding:22px;background:rgba(38,81,255,.07);border:1px solid rgba(80,123,255,.2);margin-bottom:16px}
-.detail-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.detail-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px}
-.detail-item-label{font-size:11px;color:#6b7280;margin-bottom:4px}
-.detail-item-val{font-size:20px;font-weight:900}
-
-/* area cards */
-.area-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.area-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
-.area-card:hover{transform:translateY(-2px)}
-
-/* legend */
-.legend{display:flex;gap:14px;font-size:11px;color:#6b7280;margin-top:10px;flex-wrap:wrap}
-.legend-item{display:flex;align-items:center;gap:5px}
-.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
-
-/* estado top cards */
-.estado-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
-.estado-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
-.estado-card:hover{transform:translateY(-2px)}
-
-/* hidden */
+/* ── VIEWS ── */
 .view{display:none}.view.active{display:block}
 
-/* model header box */
-.model-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
-.model-accent{border-radius:12px;padding:12px 20px;text-align:center;background:rgba(38,81,255,.12);border:1px solid rgba(38,81,255,.25)}
-.model-accent-val{font-size:28px;font-weight:900;color:#93c5fd}
-.model-accent-sub{font-size:11px;color:#6b7280}
-.model-2col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
-.model-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6b7280;margin-bottom:14px}
+/* ── SEC HEADER ── */
+.sec-header{margin-bottom:22px}
+.sec-title{font-size:22px;font-weight:900;color:#f3f3f3;margin-bottom:3px}
+.sec-sub{font-size:12.5px;color:#6d6e71}
 
-/* fatores explainer */
-.fator-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.fator-card{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px}
-.fator-strip{height:36px;width:5px;border-radius:99px;background:#3b82f6;flex-shrink:0}
-.fator-card-title{font-size:12px;font-weight:700}
-.fator-card-pct{font-size:12px;color:#60a5fa;font-weight:700}
+/* ── GLASS CARDS ── */
+.glass{background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.12);border-radius:14px}
+.glass-blue{background:rgba(0,158,219,.08);border:1px solid rgba(0,158,219,.22);border-radius:14px}
+.glass-dark{background:rgba(10,18,32,.6);border:1px solid rgba(48,79,157,.2);border-radius:14px}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;gap:14px;margin-bottom:20px}
+.kpi-grid.g4{grid-template-columns:repeat(4,1fr)}
+.kpi-grid.g3{grid-template-columns:repeat(3,1fr)}
+.kpi-grid.g2{grid-template-columns:repeat(2,1fr)}
+
+.kpi{border-radius:14px;padding:18px 20px;border:1px solid;transition:transform .18s,box-shadow .18s;cursor:default}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+.kpi-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.kpi-label{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6d6e71}
+.kpi-icon{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.kpi-value{font-size:28px;font-weight:900;margin-bottom:4px;line-height:1}
+.kpi-sub{font-size:11px;color:#6d6e71;display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.trend-up{color:#8ebf22;font-weight:700;font-size:11px}
+.trend-dn{color:#bb274b;font-weight:700;font-size:11px}
+
+/* ── CHART BOXES ── */
+.chart-row{display:grid;gap:16px;margin-bottom:16px}
+.chart-row.c2{grid-template-columns:1fr 1fr}
+.chart-row.c3{grid-template-columns:1fr 1fr 1fr}
+.chart-row.c12{grid-template-columns:1.4fr 1fr}
+.chart-row.c21{grid-template-columns:1fr 1.4fr}
+
+.cbox{border-radius:14px;padding:20px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.12)}
+.cbox-title{font-size:14px;font-weight:700;color:#f3f3f3;margin-bottom:3px}
+.cbox-sub{font-size:11.5px;color:#6d6e71;margin-bottom:16px}
+
+/* ── MINI BARS ── */
+.bar-stack{display:flex;height:7px;border-radius:99px;overflow:hidden;gap:2px}
+.bar-stack.sm{height:5px}
+
+/* ── TABLE ROWS ── */
+.t-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.t-rank{font-size:10px;color:#304f9d;width:16px;font-weight:900;text-align:right;flex-shrink:0}
+.t-label{font-size:12.5px;color:#d1d5db;min-width:0}
+.t-bar-wrap{flex:1;height:20px;background:rgba(33,48,90,.8);border-radius:6px;overflow:hidden;display:flex}
+.t-bar-fill{height:100%;display:flex;align-items:center;padding:0 6px;font-size:10px;font-weight:700;color:white}
+.t-num{font-size:13px;font-weight:700;color:#f3f3f3;width:44px;text-align:right;flex-shrink:0}
+.t-pct{font-size:11px;color:#6d6e71;width:32px;text-align:right;flex-shrink:0}
+
+/* ── RISK ROWS ── */
+.risk-row{display:flex;align-items:center;gap:10px;margin-bottom:11px}
+.risk-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.risk-label{font-size:12.5px;color:#d1d5db;width:70px}
+.risk-bar{flex:1;height:7px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden}
+.risk-fill{height:100%;border-radius:99px}
+.risk-num{font-size:12px;font-weight:700;color:#f3f3f3;width:40px;text-align:right}
+.risk-pct{font-size:11px;color:#6d6e71;width:28px;text-align:right}
+
+/* ── ADV CARDS ── */
+.adv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:16px}
+.adv-card{border-radius:12px;padding:16px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.1);transition:transform .18s,border-color .18s}
+.adv-card:hover{transform:translateY(-2px);border-color:rgba(0,158,219,.3)}
+.adv-name{font-size:13px;font-weight:700;color:#f3f3f3;margin-bottom:2px}
+.adv-meta{font-size:11px;color:#6d6e71;margin-bottom:10px}
+.adv-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;margin-bottom:10px}
+.adv-stat-val{font-size:16px;font-weight:900}
+.adv-stat-lab{font-size:9.5px;color:#6d6e71}
+.adv-prov{font-size:11px;color:#efc517;font-weight:700}
+
+/* ── EQUIPE CARDS ── */
+.eq-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.eq-card{border-radius:14px;padding:20px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.12);text-align:center;transition:transform .18s,border-color .18s}
+.eq-card:hover{transform:translateY(-2px);border-color:rgba(0,158,219,.3)}
+.eq-icon{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin:0 auto 12px;border:2px solid}
+.eq-name{font-size:14px;font-weight:700;color:#f3f3f3;margin-bottom:4px}
+.eq-sub{font-size:11px;color:#6d6e71;margin-bottom:14px}
+.eq-num{font-size:30px;font-weight:900;color:#009edb;margin-bottom:2px}
+.eq-num-lab{font-size:11px;color:#6d6e71}
+
+/* ── FATOR ROWS ── */
+.fator-row{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.fator-label{font-size:12px;color:#d1d5db;width:195px;flex-shrink:0}
+.fator-bar-w{flex:1;height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden}
+.fator-bar-f{height:100%;background:#009edb;border-radius:99px}
+.fator-pct{font-size:12px;font-weight:700;color:#009edb;width:30px;text-align:right}
+
+/* ── INSIGHT CARDS ── */
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.insight-card{border-radius:10px;padding:14px 16px;background:rgba(33,48,90,.4);border:1px solid rgba(0,158,219,.1);display:flex;gap:12px;transition:border-color .18s}
+.insight-card:hover{border-color:rgba(0,158,219,.25)}
+.ins-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.ins-head{display:flex;align-items:flex-start;gap:7px;margin-bottom:5px;flex-wrap:wrap}
+.ins-title{font-size:12.5px;font-weight:700;color:#f3f3f3}
+.ins-tag{font-size:9.5px;padding:2px 7px;border-radius:99px;font-weight:700;flex-shrink:0}
+.ins-body{font-size:11.5px;color:#6d6e71;line-height:1.55}
+
+/* ── ESTADO CARD TOP ── */
+.est-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:16px}
+.est-card{border-radius:12px;padding:16px 14px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.1);transition:transform .18s,border-color .18s}
+.est-card:hover{transform:translateY(-2px);border-color:rgba(0,158,219,.3)}
+.est-sigla{font-size:22px;font-weight:900;color:#009edb;margin-bottom:2px}
+.est-nome{font-size:10px;color:#6d6e71;margin-bottom:8px}
+.est-num{font-size:20px;font-weight:900;color:#f3f3f3}
+.est-prov{font-size:11px;color:#efc517;font-weight:700;margin-top:2px}
+
+/* ── PROCESSO MINI ── */
+.proc-mini{border-radius:10px;padding:14px;background:rgba(33,48,90,.35);border:1px solid rgba(0,158,219,.1);margin-bottom:10px;transition:border-color .18s}
+.proc-mini:hover{border-color:rgba(0,158,219,.25)}
+.proc-num{font-size:10px;color:#6d6e71;font-family:monospace}
+.proc-ass{font-size:13px;font-weight:600;color:#f3f3f3;margin:2px 0 6px}
+.proc-row{display:flex;gap:10px;font-size:11px;color:#6d6e71;flex-wrap:wrap}
+.proc-badge{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700}
+.prob-wrap{margin-top:8px}
+.prob-label{display:flex;justify-content:space-between;font-size:10.5px;color:#6d6e71;margin-bottom:3px}
+.prob-bar{height:5px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden}
+.prob-fill{height:100%;border-radius:99px}
+
+/* ── LEGEND ── */
+.legend{display:flex;gap:14px;font-size:11px;color:#6d6e71;flex-wrap:wrap}
+.leg-i{display:flex;align-items:center;gap:5px}
+.leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* ── FILTER ── */
+.filter-row{display:flex;gap:8px;flex-wrap:wrap}
+.fbtn{padding:5px 13px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;border:1px solid rgba(48,79,157,.3);background:rgba(33,48,90,.4);color:#6d6e71;transition:all .15s}
+.fbtn:hover{color:#f3f3f3;background:rgba(0,158,219,.08);border-color:rgba(0,158,219,.25)}
+.fbtn.active{background:rgba(0,158,219,.15);color:#009edb;border-color:rgba(0,158,219,.4)}
+
+/* ── DIVIDER ── */
+.divider{height:1px;background:rgba(0,158,219,.1);margin:16px 0}
 </style>
 </head>
 <body>
 
-<!-- SIDEBAR -->
+<!-- ══════════════ SIDEBAR ══════════════ -->
 <div id="sidebar">
-  <div class="logo">
-    <div class="logo-name">FIUS</div>
-    <div class="logo-sub">Jurimetria & Predição</div>
+  <div class="logo-area">
+    <div class="logo-icon">F</div>
+    <div class="logo-text">
+      <div class="name">FIUS</div>
+      <div class="sub">Jurimetria & Predição</div>
+    </div>
   </div>
+
   <nav>
+    <div class="nav-section">Análise</div>
     <button class="nav-btn active" data-view="overview"><span class="nav-icon">◈</span>Visão Geral</button>
-    <button class="nav-btn" data-view="clientes"><span class="nav-icon">⬡</span>Clientes</button>
-    <button class="nav-btn" data-view="predicao"><span class="nav-icon">⚡</span>Predição IA</button>
-    <button class="nav-btn" data-view="estados"><span class="nav-icon">🗺</span>Por Estado</button>
-    <button class="nav-btn" data-view="juizes"><span class="nav-icon">⚖</span>Juízes</button>
-    <button class="nav-btn" data-view="areas"><span class="nav-icon">§</span>Áreas</button>
-    <button class="nav-btn" data-view="timeline"><span class="nav-icon">↗</span>Evolução</button>
+    <button class="nav-btn" data-view="risco"><span class="nav-icon">⚠</span>Risco & Provisão</button>
+    <button class="nav-btn" data-view="estados"><span class="nav-icon">🗺</span>Estados</button>
+
+    <div class="nav-section">Equipe</div>
+    <button class="nav-btn" data-view="advogados"><span class="nav-icon">⚖</span>Advogados</button>
+    <button class="nav-btn" data-view="equipes"><span class="nav-icon">⬡</span>Equipes</button>
+
+    <div class="nav-section">Temporal</div>
+    <button class="nav-btn" data-view="evolucao"><span class="nav-icon">↗</span>Evolução</button>
   </nav>
-  <div class="model-box">
-    <div class="model-title">FIUS-Pred v2.4</div>
-    <div class="model-sub">Modelo IA ativo</div>
-    <div class="model-status"><span class="pulse"></span>84,7% acurácia</div>
+
+  <div class="sidebar-footer">
+    <div class="model-badge">
+      <div class="label">Base de Processos</div>
+      <div class="val">2.321</div>
+      <div class="sub"><span class="pulse"></span>Atualizado 30/06/2026</div>
+    </div>
   </div>
 </div>
 
-<!-- MAIN -->
+<!-- ══════════════ MAIN ══════════════ -->
 <div id="main">
   <div id="topbar">
     <div style="display:flex;align-items:center">
-      <span class="top-title" id="topbar-title">Visão Geral</span>
+      <span class="top-title" id="top-title">Visão Geral</span>
       <span class="top-sep">·</span>
-      <span class="top-sub">FIUS · Jurimetria & Predição</span>
+      <span class="top-sub">Contencioso Trabalhista · Smart Report</span>
     </div>
-    <div style="display:flex;gap:10px">
-      <div class="badge badge-blue"><span class="badge-dot"></span>3.001 processos</div>
-      <div class="badge badge-dark">Atualizado: <strong style="color:white;margin-left:4px">Jun 2025</strong></div>
+    <div class="top-badges">
+      <div class="badge badge-blue"><span class="badge-dot"></span>2.321 processos ativos</div>
+      <div class="badge badge-dark">Emissão: <strong style="color:#f3f3f3;margin-left:4px">30/06/2026</strong></div>
     </div>
   </div>
 
   <div id="content">
 
-    <!-- ═══════════════ VISÃO GERAL ═══════════════ -->
+    <!-- ══════════════ VISÃO GERAL ══════════════ -->
     <div class="view active" id="view-overview">
-      <div class="sec-title">Visão Geral</div>
-      <div class="sec-sub">Painel consolidado · Todos os clientes · Dados atualizados em Junho/2025</div>
+      <div class="sec-header">
+        <div class="sec-title">Visão Geral</div>
+        <div class="sec-sub">Contencioso Trabalhista e Previdenciário · Base Smart Report 58 · 2.321 processos</div>
+      </div>
 
-      <div class="kpi-grid">
-        <div class="kpi" style="border-color:rgba(96,165,250,.3)">
-          <div class="kpi-label">Total de Processos<div class="kpi-icon" style="background:rgba(96,165,250,.15)">§</div></div>
-          <div class="kpi-value" style="color:#60a5fa">3.001</div>
-          <div class="kpi-sub">112 novos nos últimos 30 dias <span class="kpi-trend" style="color:#22c55e">↑ +8,2%</span></div>
+      <!-- KPIs linha 1 -->
+      <div class="kpi-grid g4" style="margin-bottom:14px">
+        <div class="kpi" style="border-color:rgba(0,158,219,.3);background:rgba(0,158,219,.07)">
+          <div class="kpi-top"><div class="kpi-label">Total de Processos</div><div class="kpi-icon" style="background:rgba(0,158,219,.15)">§</div></div>
+          <div class="kpi-value" style="color:#009edb">2.321</div>
+          <div class="kpi-sub">Todos ativos <span class="trend-up">↑ 535 em 2026</span></div>
         </div>
-        <div class="kpi" style="border-color:rgba(34,211,238,.3)">
-          <div class="kpi-label">Processos em MG<div class="kpi-icon" style="background:rgba(34,211,238,.15)">🗺</div></div>
-          <div class="kpi-value" style="color:#22d3ee">1.024</div>
-          <div class="kpi-sub">34,1% do total</div>
+        <div class="kpi" style="border-color:rgba(187,39,75,.3);background:rgba(187,39,75,.06)">
+          <div class="kpi-top"><div class="kpi-label">Risco Provável</div><div class="kpi-icon" style="background:rgba(187,39,75,.15)">⚠</div></div>
+          <div class="kpi-value" style="color:#bb274b">603</div>
+          <div class="kpi-sub">26% da carteira · <span style="color:#bb274b;font-weight:700">R$ 74,4M</span> em provisão</div>
         </div>
-        <div class="kpi" style="border-color:rgba(34,197,94,.3)">
-          <div class="kpi-label">Taxa de Êxito Global<div class="kpi-icon" style="background:rgba(34,197,94,.15)">✓</div></div>
-          <div class="kpi-value" style="color:#22c55e">58,7%</div>
-          <div class="kpi-sub">1.045 procedentes <span class="kpi-trend" style="color:#22c55e">↑ +2,3pp</span></div>
+        <div class="kpi" style="border-color:rgba(239,197,23,.3);background:rgba(239,197,23,.06)">
+          <div class="kpi-top"><div class="kpi-label">Risco Possível</div><div class="kpi-icon" style="background:rgba(239,197,23,.15)">◎</div></div>
+          <div class="kpi-value" style="color:#efc517">1.396</div>
+          <div class="kpi-sub">60,2% da carteira ativa</div>
         </div>
-        <div class="kpi" style="border-color:rgba(239,68,68,.3)">
-          <div class="kpi-label">Improcedentes<div class="kpi-icon" style="background:rgba(239,68,68,.15)">✗</div></div>
-          <div class="kpi-value" style="color:#ef4444">962</div>
-          <div class="kpi-sub">32,1% dos casos</div>
-        </div>
-        <div class="kpi" style="border-color:rgba(245,158,11,.3)">
-          <div class="kpi-label">Valor Total em Risco<div class="kpi-icon" style="background:rgba(245,158,11,.15)">⚠</div></div>
-          <div class="kpi-value" style="color:#f59e0b">R$ 199,2M</div>
-          <div class="kpi-sub">Exposição financeira ativa</div>
-        </div>
-        <div class="kpi" style="border-color:rgba(34,197,94,.3)">
-          <div class="kpi-label">Valor Recuperado<div class="kpi-icon" style="background:rgba(34,197,94,.15)">↗</div></div>
-          <div class="kpi-value" style="color:#22c55e">R$ 102,8M</div>
-          <div class="kpi-sub">Êxito financeiro total <span class="kpi-trend" style="color:#22c55e">↑ +12,1%</span></div>
-        </div>
-        <div class="kpi" style="border-color:rgba(168,85,247,.3)">
-          <div class="kpi-label">Tempo Médio<div class="kpi-icon" style="background:rgba(168,85,247,.15)">⏱</div></div>
-          <div class="kpi-value" style="color:#a855f7">487 dias</div>
-          <div class="kpi-sub">Da distribuição à decisão</div>
-        </div>
-        <div class="kpi" style="border-color:rgba(34,211,238,.3)">
-          <div class="kpi-label">Clientes Ativos<div class="kpi-icon" style="background:rgba(34,211,238,.15)">⬡</div></div>
-          <div class="kpi-value" style="color:#22d3ee">6</div>
-          <div class="kpi-sub">3.001 processos gerenciados</div>
+        <div class="kpi" style="border-color:rgba(142,191,34,.3);background:rgba(142,191,34,.06)">
+          <div class="kpi-top"><div class="kpi-label">Risco Remoto</div><div class="kpi-icon" style="background:rgba(142,191,34,.15)">✓</div></div>
+          <div class="kpi-value" style="color:#8ebf22">158</div>
+          <div class="kpi-sub">6,8% da carteira · baixa exposição</div>
         </div>
       </div>
 
-      <div class="chart-row two">
-        <div class="chart-box">
-          <div class="chart-box-title">Distribuição de Resultados</div>
-          <div class="chart-box-sub">Proporção dos 3.001 processos</div>
-          <canvas id="chart-pizza" height="220"></canvas>
-          <div style="text-align:center;margin-top:8px"><span style="font-size:22px;font-weight:900;color:#22c55e">58,7%</span><span style="font-size:12px;color:#6b7280;margin-left:6px">de êxito geral</span></div>
+      <!-- KPIs linha 2 -->
+      <div class="kpi-grid g4" style="margin-bottom:20px">
+        <div class="kpi" style="border-color:rgba(104,196,212,.25);background:rgba(104,196,212,.05)">
+          <div class="kpi-top"><div class="kpi-label">Valor Atual Total</div><div class="kpi-icon" style="background:rgba(104,196,212,.15)">R$</div></div>
+          <div class="kpi-value" style="color:#68c4d4;font-size:22px">R$ 437,7M</div>
+          <div class="kpi-sub">Valor atualizado de todos os processos</div>
         </div>
-        <div class="chart-box">
-          <div class="chart-box-title">Processos por Área do Direito</div>
-          <div class="chart-box-sub">Procedentes vs Improcedentes</div>
-          <canvas id="chart-areas-bar" height="260"></canvas>
+        <div class="kpi" style="border-color:rgba(187,39,75,.25);background:rgba(187,39,75,.05)">
+          <div class="kpi-top"><div class="kpi-label">Provisão Total</div><div class="kpi-icon" style="background:rgba(187,39,75,.12)">🏦</div></div>
+          <div class="kpi-value" style="color:#bb274b;font-size:22px">R$ 74,4M</div>
+          <div class="kpi-sub">528 processos provisionados</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(48,79,157,.3);background:rgba(48,79,157,.07)">
+          <div class="kpi-top"><div class="kpi-label">Estado Principal</div><div class="kpi-icon" style="background:rgba(48,79,157,.15)">🗺</div></div>
+          <div class="kpi-value" style="color:#304f9d;font-size:26px">SP</div>
+          <div class="kpi-sub">1.891 processos · 81,5% do total</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(73,64,146,.3);background:rgba(73,64,146,.06)">
+          <div class="kpi-top"><div class="kpi-label">Advogados Ativos</div><div class="kpi-icon" style="background:rgba(73,64,146,.15)">⚖</div></div>
+          <div class="kpi-value" style="color:#494092">10</div>
+          <div class="kpi-sub">3 equipes · 2.321 processos</div>
         </div>
       </div>
 
-      <div class="chart-box" style="margin-bottom:16px">
-        <div class="model-header">
-          <div>
-            <div class="chart-box-title" style="margin-bottom:0">⚡ Modelo de Predição · FIUS-Pred v2.4</div>
-            <div class="chart-box-sub" style="margin-bottom:0">Acurácia de 84,7% · 2.758 processos analisados</div>
-          </div>
-          <div class="model-accent">
-            <div class="model-accent-val">84,7%</div>
-            <div class="model-accent-sub">Acurácia</div>
+      <!-- Charts linha 1 -->
+      <div class="chart-row c2" style="margin-bottom:16px">
+        <!-- Pizza risco -->
+        <div class="cbox">
+          <div class="cbox-title">Distribuição de Risco</div>
+          <div class="cbox-sub">Classificação de risco dos 2.321 processos</div>
+          <canvas id="c-pizza-risco" height="230"></canvas>
+          <div class="legend" style="margin-top:12px;justify-content:center">
+            <div class="leg-i"><div class="leg-dot" style="background:#bb274b"></div>Provável (603)</div>
+            <div class="leg-i"><div class="leg-dot" style="background:#efc517"></div>Possível (1.396)</div>
+            <div class="leg-i"><div class="leg-dot" style="background:#8ebf22"></div>Remoto (158)</div>
+            <div class="leg-i"><div class="leg-dot" style="background:#494092"></div>N/A (164)</div>
           </div>
         </div>
-        <div class="model-2col">
-          <div>
-            <div class="model-col-title">Distribuição de Risco</div>
-            <div class="risco-row"><div class="risco-dot" style="background:#22c55e"></div><div class="risco-label">Baixo</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#22c55e;width:26%"></div></div><div class="risco-num">721</div><div class="risco-pct">26%</div></div>
-            <div class="risco-row"><div class="risco-dot" style="background:#f59e0b"></div><div class="risco-label">Médio</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#f59e0b;width:40%"></div></div><div class="risco-num">1.089</div><div class="risco-pct">40%</div></div>
-            <div class="risco-row"><div class="risco-dot" style="background:#ef4444"></div><div class="risco-label">Alto</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#ef4444;width:26%"></div></div><div class="risco-num">712</div><div class="risco-pct">26%</div></div>
-            <div class="risco-row"><div class="risco-dot" style="background:#a855f7"></div><div class="risco-label">Crítico</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#a855f7;width:8%"></div></div><div class="risco-num">236</div><div class="risco-pct">8%</div></div>
+
+        <!-- Barras por estado -->
+        <div class="cbox">
+          <div class="cbox-title">Volume por Estado</div>
+          <div class="cbox-sub">Top 8 estados · proporção de processos</div>
+          <canvas id="c-estados-bar" height="260"></canvas>
+        </div>
+      </div>
+
+      <!-- Charts linha 2 -->
+      <div class="chart-row c2">
+        <!-- Natureza -->
+        <div class="cbox">
+          <div class="cbox-title">Natureza dos Processos</div>
+          <div class="cbox-sub">Judicial vs Administrativo</div>
+          <canvas id="c-natureza" height="200"></canvas>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px">
+            <div class="glass-dark" style="padding:12px;text-align:center;border-radius:10px">
+              <div style="font-size:22px;font-weight:900;color:#009edb">2.287</div>
+              <div style="font-size:11px;color:#6d6e71">Judicial (98,5%)</div>
+            </div>
+            <div class="glass-dark" style="padding:12px;text-align:center;border-radius:10px">
+              <div style="font-size:22px;font-weight:900;color:#68c4d4">34</div>
+              <div style="font-size:11px;color:#6d6e71">Administrativo (1,5%)</div>
+            </div>
           </div>
-          <div>
-            <div class="model-col-title">Fatores de Impacto no Resultado</div>
-            <div class="fator-row"><div class="fator-label">Histórico do Juiz</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:84%"></div></div><div class="fator-pct">28%</div></div>
-            <div class="fator-row"><div class="fator-label">Jurisprudência do Tribunal</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:72%"></div></div><div class="fator-pct">24%</div></div>
-            <div class="fator-row"><div class="fator-label">Área do Direito</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:54%"></div></div><div class="fator-pct">18%</div></div>
-            <div class="fator-row"><div class="fator-label">Valor da Causa</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:42%"></div></div><div class="fator-pct">14%</div></div>
-            <div class="fator-row"><div class="fator-label">Instância</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:27%"></div></div><div class="fator-pct">9%</div></div>
-            <div class="fator-row"><div class="fator-label">Tempo de Tramitação</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:21%"></div></div><div class="fator-pct">7%</div></div>
-          </div>
+        </div>
+
+        <!-- Fase atual -->
+        <div class="cbox">
+          <div class="cbox-title">Fase dos Processos</div>
+          <div class="cbox-sub">Distribuição pelas principais fases</div>
+          <canvas id="c-fase" height="280"></canvas>
         </div>
       </div>
     </div>
 
-    <!-- ═══════════════ CLIENTES ═══════════════ -->
-    <div class="view" id="view-clientes">
-      <div class="sec-title">Clientes</div>
-      <div class="sec-sub">6 clientes · 3.001 processos totais</div>
-      <div class="cli-grid" id="cli-cards"></div>
-      <div class="detail-panel" id="cli-detail"></div>
-      <div class="chart-box">
-        <div class="chart-box-title">Comparativo de Resultados por Cliente</div>
-        <div class="chart-box-sub">Procedentes · Improcedentes · Em Andamento · Acordos</div>
-        <canvas id="chart-cli-bar" height="220"></canvas>
+    <!-- ══════════════ RISCO & PROVISÃO ══════════════ -->
+    <div class="view" id="view-risco">
+      <div class="sec-header">
+        <div class="sec-title">Risco & Provisão</div>
+        <div class="sec-sub">Análise de exposição financeira · R$ 437,7M em valor atual · R$ 74,4M em provisão</div>
+      </div>
+
+      <div class="kpi-grid g3" style="margin-bottom:20px">
+        <div class="kpi" style="border-color:rgba(187,39,75,.35);background:rgba(187,39,75,.08)">
+          <div class="kpi-top"><div class="kpi-label">Provável</div><div class="kpi-icon" style="background:rgba(187,39,75,.18)">🔴</div></div>
+          <div class="kpi-value" style="color:#bb274b">603</div>
+          <div class="kpi-sub">processos · <strong style="color:#bb274b">R$ 74,4M</strong> provisionados</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(239,197,23,.3);background:rgba(239,197,23,.06)">
+          <div class="kpi-top"><div class="kpi-label">Possível</div><div class="kpi-icon" style="background:rgba(239,197,23,.15)">🟡</div></div>
+          <div class="kpi-value" style="color:#efc517">1.396</div>
+          <div class="kpi-sub">processos · sem provisão contábil</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(142,191,34,.3);background:rgba(142,191,34,.06)">
+          <div class="kpi-top"><div class="kpi-label">Remoto</div><div class="kpi-icon" style="background:rgba(142,191,34,.15)">🟢</div></div>
+          <div class="kpi-value" style="color:#8ebf22">158</div>
+          <div class="kpi-sub">processos · baixo risco de impacto</div>
+        </div>
+      </div>
+
+      <div class="chart-row c2" style="margin-bottom:16px">
+        <div class="cbox">
+          <div class="cbox-title">Provisão por Advogado</div>
+          <div class="cbox-sub">R$ de provisão por responsável (processos Prováveis)</div>
+          <canvas id="c-prov-adv" height="300"></canvas>
+        </div>
+        <div class="cbox">
+          <div class="cbox-title">Distribuição de Risco</div>
+          <div class="cbox-sub">Volume de processos por nível de risco</div>
+          <canvas id="c-risco-donut" height="240"></canvas>
+          <div style="margin-top:16px">
+            <div class="risk-row">
+              <div class="risk-dot" style="background:#bb274b"></div>
+              <div class="risk-label">Provável</div>
+              <div class="risk-bar"><div class="risk-fill" style="background:#bb274b;width:26%"></div></div>
+              <div class="risk-num">603</div><div class="risk-pct">26%</div>
+            </div>
+            <div class="risk-row">
+              <div class="risk-dot" style="background:#efc517"></div>
+              <div class="risk-label">Possível</div>
+              <div class="risk-bar"><div class="risk-fill" style="background:#efc517;width:60%"></div></div>
+              <div class="risk-num">1.396</div><div class="risk-pct">60%</div>
+            </div>
+            <div class="risk-row">
+              <div class="risk-dot" style="background:#8ebf22"></div>
+              <div class="risk-label">Remoto</div>
+              <div class="risk-bar"><div class="risk-fill" style="background:#8ebf22;width:7%"></div></div>
+              <div class="risk-num">158</div><div class="risk-pct">7%</div>
+            </div>
+            <div class="risk-row">
+              <div class="risk-dot" style="background:#494092"></div>
+              <div class="risk-label">N/A</div>
+              <div class="risk-bar"><div class="risk-fill" style="background:#494092;width:7%"></div></div>
+              <div class="risk-num">164</div><div class="risk-pct">7%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Risco por estado -->
+      <div class="cbox">
+        <div class="cbox-title">Provisão & Valor Atual por Estado (Top 8)</div>
+        <div class="cbox-sub">Exposição financeira geográfica</div>
+        <canvas id="c-prov-estado" height="220"></canvas>
       </div>
     </div>
 
-    <!-- ═══════════════ PREDIÇÃO ═══════════════ -->
-    <div class="view" id="view-predicao">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
-        <div>
-          <div class="sec-title">⚡ Predição por IA</div>
-          <div class="sec-sub" style="margin-bottom:0">FIUS-Pred v2.4 · 84,7% de acurácia · 2.758 processos analisados</div>
-        </div>
-        <div class="model-accent" style="margin-top:4px">
-          <div class="model-accent-val">84,7%</div>
-          <div class="model-accent-sub">Acurácia</div>
-        </div>
-      </div>
-
-      <div class="chart-box" style="margin:20px 0;border-color:rgba(80,123,255,.2)">
-        <div class="chart-box-title" style="margin-bottom:12px">Como a IA Calcula a Probabilidade</div>
-        <div class="fator-cards">
-          <div class="fator-card"><div class="fator-strip" style="opacity:1"></div><div><div class="fator-card-title">Histórico do Juiz</div><div class="fator-card-pct">28% de peso</div></div></div>
-          <div class="fator-card"><div class="fator-strip" style="opacity:.85"></div><div><div class="fator-card-title">Jurisprudência</div><div class="fator-card-pct">24% de peso</div></div></div>
-          <div class="fator-card"><div class="fator-strip" style="opacity:.65"></div><div><div class="fator-card-title">Área do Direito</div><div class="fator-card-pct">18% de peso</div></div></div>
-          <div class="fator-card"><div class="fator-strip" style="opacity:.5"></div><div><div class="fator-card-title">Valor da Causa</div><div class="fator-card-pct">14% de peso</div></div></div>
-          <div class="fator-card"><div class="fator-strip" style="opacity:.32"></div><div><div class="fator-card-title">Instância</div><div class="fator-card-pct">9% de peso</div></div></div>
-          <div class="fator-card"><div class="fator-strip" style="opacity:.25"></div><div><div class="fator-card-title">Tempo de Tramitação</div><div class="fator-card-pct">7% de peso</div></div></div>
-        </div>
-      </div>
-
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-        <div style="font-size:15px;font-weight:700">Processos com Score de Predição</div>
-        <div class="filter-bar" id="proc-filters">
-          <button class="filter-btn active" data-f="todos">Todos</button>
-          <button class="filter-btn" data-f="Baixo">Baixo</button>
-          <button class="filter-btn" data-f="Médio">Médio</button>
-          <button class="filter-btn" data-f="Alto">Alto</button>
-          <button class="filter-btn" data-f="Crítico">Crítico</button>
-        </div>
-      </div>
-      <div class="proc-grid" id="proc-cards"></div>
-
-      <div class="chart-box" style="border-color:rgba(251,191,36,.15)">
-        <div class="chart-box-title" style="display:flex;align-items:center;gap:8px;margin-bottom:14px">💡 Insights Automáticos da IA</div>
-        <div class="insight-grid">
-          <div class="insight-card"><div class="insight-icon">📈</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">Tendência Positiva em Tributário<span class="insight-tag" style="background:rgba(34,197,94,.15);color:#22c55e">Oportunidade</span></div><div class="insight-body">Processos de ICMS com tese da exclusão da base têm 71% de sucesso no TRF1 nos últimos 18 meses.</div></div></div>
-          <div class="insight-card"><div class="insight-icon">⚠️</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">TRT3 Mudança de Perfil<span class="insight-tag" style="background:rgba(245,158,11,.15);color:#f59e0b">Alerta</span></div><div class="insight-body">A 5ª Vara da Dra. Camila Rocha aumentou condenações trabalhistas em 23% no último trimestre.</div></div></div>
-          <div class="insight-card"><div class="insight-icon">🔗</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">34 processos com tese similar<span class="insight-tag" style="background:rgba(96,165,250,.15);color:#60a5fa">Estratégia</span></div><div class="insight-body">Processos de revisão bancária podem ser agrupados para estratégia unificada, potencializando defesa.</div></div></div>
-          <div class="insight-card"><div class="insight-icon">⏰</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">Risco de Prescrição Detectado<span class="insight-tag" style="background:rgba(239,68,68,.15);color:#ef4444">Urgente</span></div><div class="insight-body">3 processos do cliente Agro Cerrado têm prazo de prescrição intercorrente em menos de 60 dias.</div></div></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ═══════════════ ESTADOS ═══════════════ -->
+    <!-- ══════════════ ESTADOS ══════════════ -->
     <div class="view" id="view-estados">
-      <div class="sec-title">Distribuição por Estado</div>
-      <div class="sec-sub">3.001 processos em 9 estados + outros</div>
-
-      <div class="estado-grid">
-        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">MG</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">1.024</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">Minas Gerais</div><div class="bar-stack sm"><div style="background:#22c55e;width:41%"></div><div style="background:#ef4444;width:37%"></div><div style="background:#3b82f6;width:22%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#22c55e;font-weight:700">41% êxito</span><span style="color:#6b7280">34% do total</span></div></div>
-        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">SP</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">687</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">São Paulo</div><div class="bar-stack sm"><div style="background:#22c55e;width:42%"></div><div style="background:#ef4444;width:37%"></div><div style="background:#3b82f6;width:21%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#22c55e;font-weight:700">42% êxito</span><span style="color:#6b7280">23% do total</span></div></div>
-        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">RJ</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">312</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">Rio de Janeiro</div><div class="bar-stack sm"><div style="background:#22c55e;width:38%"></div><div style="background:#ef4444;width:41%"></div><div style="background:#3b82f6;width:21%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#f59e0b;font-weight:700">38% êxito</span><span style="color:#6b7280">10% do total</span></div></div>
-        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">GO</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">198</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">Goiás</div><div class="bar-stack sm"><div style="background:#22c55e;width:39%"></div><div style="background:#ef4444;width:45%"></div><div style="background:#3b82f6;width:16%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#f59e0b;font-weight:700">39% êxito</span><span style="color:#6b7280">7% do total</span></div></div>
+      <div class="sec-header">
+        <div class="sec-title">Distribuição por Estado</div>
+        <div class="sec-sub">2.321 processos em 13 estados · SP concentra 81,5% do volume</div>
       </div>
 
-      <div class="chart-row two">
-        <div class="chart-box">
-          <div class="chart-box-title">Ranking por Volume</div>
-          <div id="estado-ranking" style="margin-top:14px"></div>
-          <div class="legend" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05)">
-            <div class="legend-item"><div class="legend-dot" style="background:rgba(34,197,94,.7)"></div>Procedentes</div>
-            <div class="legend-item"><div class="legend-dot" style="background:rgba(239,68,68,.6)"></div>Improcedentes</div>
-            <div class="legend-item"><div class="legend-dot" style="background:rgba(59,130,246,.5)"></div>Em Andamento</div>
+      <!-- Top 5 cards -->
+      <div class="est-grid">
+        <div class="est-card" style="border-color:rgba(0,158,219,.25);background:rgba(0,158,219,.07)">
+          <div class="est-sigla">SP</div>
+          <div class="est-nome">São Paulo</div>
+          <div class="est-num">1.891</div>
+          <div style="font-size:11px;color:#6d6e71">81,5% do total</div>
+          <div class="est-prov">R$ 55,0M</div>
+          <div style="font-size:10px;color:#6d6e71">provisão</div>
+          <div class="bar-stack sm" style="margin-top:10px">
+            <div style="background:#009edb;width:82%"></div>
+            <div style="background:#304f9d;width:18%"></div>
           </div>
         </div>
-        <div class="chart-box">
-          <div class="chart-box-title">Comparativo por Estado</div>
-          <div class="chart-box-sub">Volume por resultado</div>
-          <canvas id="chart-estados-bar" height="320"></canvas>
+        <div class="est-card">
+          <div class="est-sigla" style="color:#68c4d4">RJ</div>
+          <div class="est-nome">Rio de Janeiro</div>
+          <div class="est-num">144</div>
+          <div style="font-size:11px;color:#6d6e71">6,2% do total</div>
+          <div class="est-prov">R$ 12,2M</div>
+          <div style="font-size:10px;color:#6d6e71">provisão</div>
+          <div class="bar-stack sm" style="margin-top:10px">
+            <div style="background:#68c4d4;width:62%"></div>
+            <div style="background:#304f9d;width:38%"></div>
+          </div>
+        </div>
+        <div class="est-card">
+          <div class="est-sigla" style="color:#8ebf22">MG</div>
+          <div class="est-nome">Minas Gerais</div>
+          <div class="est-num">85</div>
+          <div style="font-size:11px;color:#6d6e71">3,7% do total</div>
+          <div class="est-prov">R$ 467K</div>
+          <div style="font-size:10px;color:#6d6e71">provisão</div>
+          <div class="bar-stack sm" style="margin-top:10px">
+            <div style="background:#8ebf22;width:37%"></div>
+            <div style="background:#304f9d;width:63%"></div>
+          </div>
+        </div>
+        <div class="est-card">
+          <div class="est-sigla" style="color:#efc517">PR</div>
+          <div class="est-nome">Paraná</div>
+          <div class="est-num">55</div>
+          <div style="font-size:11px;color:#6d6e71">2,4% do total</div>
+          <div class="est-prov">R$ 3,9M</div>
+          <div style="font-size:10px;color:#6d6e71">provisão</div>
+          <div class="bar-stack sm" style="margin-top:10px">
+            <div style="background:#efc517;width:24%"></div>
+            <div style="background:#304f9d;width:76%"></div>
+          </div>
+        </div>
+        <div class="est-card">
+          <div class="est-sigla" style="color:#ea5627">PE</div>
+          <div class="est-nome">Pernambuco</div>
+          <div class="est-num">39</div>
+          <div style="font-size:11px;color:#6d6e71">1,7% do total</div>
+          <div class="est-prov">R$ 1,3M</div>
+          <div style="font-size:10px;color:#6d6e71">provisão</div>
+          <div class="bar-stack sm" style="margin-top:10px">
+            <div style="background:#ea5627;width:17%"></div>
+            <div style="background:#304f9d;width:83%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-row c2">
+        <div class="cbox">
+          <div class="cbox-title">Ranking por Volume</div>
+          <div class="cbox-sub" style="margin-bottom:14px">Todos os estados · processos ativos</div>
+          <div id="estados-ranking"></div>
+        </div>
+        <div class="cbox">
+          <div class="cbox-title">Volume vs Provisão por Estado</div>
+          <div class="cbox-sub">Processos (barras) e provisão em R$ mil (linha)</div>
+          <canvas id="c-estados-combo" height="320"></canvas>
         </div>
       </div>
     </div>
 
-    <!-- ═══════════════ JUÍZES ═══════════════ -->
-    <div class="view" id="view-juizes">
-      <div class="sec-title">Performance de Juízes</div>
-      <div class="sec-sub">8 magistrados mapeados · Baseado em histórico de decisões FIUS</div>
-      <div class="juiz-grid" id="juiz-cards"></div>
-      <div class="chart-box">
-        <div class="chart-box-title">Ranking — Taxa de Decisão Favorável</div>
-        <div class="chart-box-sub">Verde ≥ 70% · Amarelo ≥ 55% · Vermelho &lt; 55%</div>
-        <canvas id="chart-juiz-bar" height="240"></canvas>
+    <!-- ══════════════ ADVOGADOS ══════════════ -->
+    <div class="view" id="view-advogados">
+      <div class="sec-header">
+        <div class="sec-title">Advogados Responsáveis</div>
+        <div class="sec-sub">10 advogados · distribuição de carteira, risco e provisão</div>
       </div>
-    </div>
 
-    <!-- ═══════════════ ÁREAS ═══════════════ -->
-    <div class="view" id="view-areas">
-      <div class="sec-title">Áreas do Direito</div>
-      <div class="sec-sub">3.362 processos em 8 áreas</div>
-      <div class="area-grid" id="area-cards"></div>
-      <div class="chart-row two">
-        <div class="chart-box">
-          <div class="chart-box-title">Taxa de Êxito por Área</div>
-          <div class="chart-box-sub">% de procedência por matéria</div>
-          <canvas id="chart-areas-radar" height="280"></canvas>
+      <div class="adv-grid" id="adv-cards"></div>
+
+      <div class="chart-row c2">
+        <div class="cbox">
+          <div class="cbox-title">Carteira por Advogado</div>
+          <div class="cbox-sub">Número de processos por responsável</div>
+          <canvas id="c-adv-bar" height="300"></canvas>
         </div>
-        <div class="chart-box">
-          <div class="chart-box-title">Detalhamento por Área</div>
-          <div id="area-detail" style="margin-top:8px"></div>
+        <div class="cbox">
+          <div class="cbox-title">Provisão por Advogado (R$)</div>
+          <div class="cbox-sub">Exposição financeira em processos Prováveis</div>
+          <canvas id="c-adv-prov" height="300"></canvas>
         </div>
       </div>
     </div>
 
-    <!-- ═══════════════ TIMELINE ═══════════════ -->
-    <div class="view" id="view-timeline">
-      <div class="sec-title">Evolução Temporal</div>
-      <div class="sec-sub">Jan/2024 – Jun/2025 · 18 meses de histórico</div>
-
-      <div class="kpi-grid">
-        <div class="kpi" style="border-color:rgba(96,165,250,.3)"><div class="kpi-label">Novos (período)<div class="kpi-icon" style="background:rgba(96,165,250,.15)">↗</div></div><div class="kpi-value" style="color:#60a5fa">1.770</div><div class="kpi-sub">Último mês: 98</div></div>
-        <div class="kpi" style="border-color:rgba(107,114,128,.3)"><div class="kpi-label">Encerrados<div class="kpi-icon" style="background:rgba(107,114,128,.15)">✓</div></div><div class="kpi-value" style="color:#9ca3af">1.382</div><div class="kpi-sub">Último mês: 77</div></div>
-        <div class="kpi" style="border-color:rgba(34,197,94,.3)"><div class="kpi-label">Procedentes<div class="kpi-icon" style="background:rgba(34,197,94,.15)">⚖</div></div><div class="kpi-value" style="color:#22c55e">844</div><div class="kpi-sub">Último mês: 47</div></div>
-        <div class="kpi" style="border-color:rgba(168,85,247,.3)"><div class="kpi-label">Acordos<div class="kpi-icon" style="background:rgba(168,85,247,.15)">🤝</div></div><div class="kpi-value" style="color:#a855f7">67</div><div class="kpi-sub">Último mês: 3</div></div>
+    <!-- ══════════════ EQUIPES ══════════════ -->
+    <div class="view" id="view-equipes">
+      <div class="sec-header">
+        <div class="sec-title">Equipes</div>
+        <div class="sec-sub">3 equipes trabalhistas · 2.321 processos distribuídos</div>
       </div>
 
-      <div class="chart-box" style="margin-bottom:16px">
-        <div class="chart-box-title">Fluxo de Processos</div>
-        <div class="chart-box-sub">Novos distribuídos vs Encerrados por mês</div>
-        <canvas id="chart-timeline-area" height="220"></canvas>
-      </div>
-      <div class="chart-row two">
-        <div class="chart-box">
-          <div class="chart-box-title">Resultado das Decisões por Mês</div>
-          <div class="chart-box-sub">Procedentes · Improcedentes · Acordos</div>
-          <canvas id="chart-timeline-bar" height="240"></canvas>
+      <div class="eq-grid">
+        <div class="eq-card">
+          <div class="eq-icon" style="background:rgba(0,158,219,.1);border-color:rgba(0,158,219,.3)">👩‍⚖️</div>
+          <div class="eq-name">Trabalhista* — Bruna Soares</div>
+          <div class="eq-sub">Equipe Principal A</div>
+          <div class="eq-num">828</div>
+          <div class="eq-num-lab">processos</div>
+          <div style="height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden;margin:12px 0 8px">
+            <div style="height:100%;background:#009edb;width:36%;border-radius:99px"></div>
+          </div>
+          <div style="font-size:11px;color:#6d6e71">35,7% da carteira total</div>
         </div>
-        <div class="chart-box">
-          <div class="chart-box-title">Valor em Causas Distribuídas</div>
-          <div class="chart-box-sub">R$ milhões por mês</div>
-          <canvas id="chart-timeline-valor" height="240"></canvas>
+        <div class="eq-card">
+          <div class="eq-icon" style="background:rgba(73,64,146,.1);border-color:rgba(73,64,146,.3)">👩‍⚖️</div>
+          <div class="eq-name">Trabalhista* — Brunna Louise</div>
+          <div class="eq-sub">Equipe Principal B</div>
+          <div class="eq-num" style="color:#494092">796</div>
+          <div class="eq-num-lab">processos</div>
+          <div style="height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden;margin:12px 0 8px">
+            <div style="height:100%;background:#494092;width:34%;border-radius:99px"></div>
+          </div>
+          <div style="font-size:11px;color:#6d6e71">34,3% da carteira total</div>
+        </div>
+        <div class="eq-card">
+          <div class="eq-icon" style="background:rgba(104,196,212,.1);border-color:rgba(104,196,212,.3)">👩‍⚖️</div>
+          <div class="eq-name">Trabalhista* — Marina</div>
+          <div class="eq-sub">Equipe Principal C</div>
+          <div class="eq-num" style="color:#68c4d4">692</div>
+          <div class="eq-num-lab">processos</div>
+          <div style="height:6px;background:rgba(33,48,90,.8);border-radius:99px;overflow:hidden;margin:12px 0 8px">
+            <div style="height:100%;background:#68c4d4;width:30%;border-radius:99px"></div>
+          </div>
+          <div style="font-size:11px;color:#6d6e71">29,8% da carteira total</div>
+        </div>
+      </div>
+
+      <div class="chart-row c2">
+        <div class="cbox">
+          <div class="cbox-title">Distribuição por Equipe</div>
+          <div class="cbox-sub">Proporção da carteira por equipe</div>
+          <canvas id="c-equipe-pizza" height="280"></canvas>
+        </div>
+        <div class="cbox">
+          <div class="cbox-title">Risco por Equipe</div>
+          <div class="cbox-sub">Classificação de risco dos processos de cada equipe</div>
+          <canvas id="c-equipe-risco" height="280"></canvas>
+          <div style="margin-top:14px;padding:14px;background:rgba(33,48,90,.4);border-radius:10px">
+            <div style="font-size:11px;color:#6d6e71;margin-bottom:8px">Observação</div>
+            <div style="font-size:12px;color:#d1d5db;line-height:1.5">A distribuição de risco é majoritariamente <strong style="color:#efc517">Possível</strong> (60%) em todas as equipes, com a parcela <strong style="color:#bb274b">Provável</strong> (26%) representando a principal exposição financeira — R$ 74,4M em provisão total.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ EVOLUÇÃO ══════════════ -->
+    <div class="view" id="view-evolucao">
+      <div class="sec-header">
+        <div class="sec-title">Evolução Temporal</div>
+        <div class="sec-sub">Entrada de processos Jan/2023 – Jun/2026 · dados reais da base FIUS</div>
+      </div>
+
+      <div class="kpi-grid g4" style="margin-bottom:20px">
+        <div class="kpi" style="border-color:rgba(0,158,219,.25);background:rgba(0,158,219,.06)">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2023</div><div class="kpi-icon" style="background:rgba(0,158,219,.12)">↗</div></div>
+          <div class="kpi-value" style="color:#009edb">185</div>
+          <div class="kpi-sub">processos distribuídos</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(104,196,212,.25);background:rgba(104,196,212,.05)">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2024</div><div class="kpi-icon" style="background:rgba(104,196,212,.12)">↗</div></div>
+          <div class="kpi-value" style="color:#68c4d4">565</div>
+          <div class="kpi-sub"><span class="trend-up">↑ +205% vs 2023</span></div>
+        </div>
+        <div class="kpi" style="border-color:rgba(73,64,146,.25);background:rgba(73,64,146,.06)">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2025</div><div class="kpi-icon" style="background:rgba(73,64,146,.12)">↗</div></div>
+          <div class="kpi-value" style="color:#494092">745</div>
+          <div class="kpi-sub"><span class="trend-up">↑ +31,8% vs 2024</span></div>
+        </div>
+        <div class="kpi" style="border-color:rgba(142,191,34,.25);background:rgba(142,191,34,.05)">
+          <div class="kpi-top"><div class="kpi-label">Entrada em 2026</div><div class="kpi-icon" style="background:rgba(142,191,34,.12)">↗</div></div>
+          <div class="kpi-value" style="color:#8ebf22">535</div>
+          <div class="kpi-sub">Jan–Jun/2026 (6 meses)</div>
+        </div>
+      </div>
+
+      <div class="cbox" style="margin-bottom:16px">
+        <div class="cbox-title">Entrada Mensal de Processos</div>
+        <div class="cbox-sub">Jan/2023 – Jun/2026 · dados reais da base Smart Report</div>
+        <canvas id="c-evolucao" height="240"></canvas>
+      </div>
+
+      <div class="chart-row c2">
+        <div class="cbox">
+          <div class="cbox-title">Entrada Anual</div>
+          <div class="cbox-sub">Comparativo 2018–2026</div>
+          <canvas id="c-anual" height="280"></canvas>
+        </div>
+        <div class="cbox">
+          <div class="cbox-title">Médias Mensais por Ano</div>
+          <div class="cbox-sub">Média de processos distribuídos por mês em cada ano</div>
+          <canvas id="c-media" height="280"></canvas>
+          <div style="margin-top:14px">
+            <div class="insight-grid" style="grid-template-columns:1fr">
+              <div class="insight-card">
+                <div class="ins-icon">📈</div>
+                <div>
+                  <div class="ins-head"><div class="ins-title">Aceleração em 2024–2025</div><span class="ins-tag" style="background:rgba(142,191,34,.12);color:#8ebf22">Tendência</span></div>
+                  <div class="ins-body">Março/2024 e Maio/2024 registraram picos de 108 e 117 processos respectivamente. Em 2026, Junho já atingiu 123 processos — maior volume mensal da série.</div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -483,462 +670,448 @@ nav{flex:1;padding:10px 8px}
 
 <script>
 // ══════════════════════════════════════════════════════════
-// DATA
+// CHART.JS DEFAULTS — FIUS BRAND
 // ══════════════════════════════════════════════════════════
-const CLIENTES = [
-  { id:'c1', nome:'Banco Meridional S.A.', setor:'Financeiro', total:847, proc:312, imp:298, parcial:87, andam:124, acordos:18, taxa:0.63, risco:48.2, recup:22.1, estados:['MG','SP','RJ'] },
-  { id:'c2', nome:'Construtora Avanço Ltda.', setor:'Construção Civil', total:534, proc:178, imp:231, parcial:62, andam:49, acordos:11, taxa:0.45, risco:31.5, recup:9.8, estados:['MG','GO','DF'] },
-  { id:'c3', nome:'TechCare Saúde S.A.', setor:'Saúde', total:421, proc:198, imp:142, parcial:51, andam:22, acordos:7, taxa:0.71, risco:19.7, recup:14.2, estados:['MG','SP','ES'] },
-  { id:'c4', nome:'Agro Cerrado S.A.', setor:'Agronegócio', total:289, proc:134, imp:98, parcial:31, andam:21, acordos:4, taxa:0.57, risco:67.3, recup:38.9, estados:['MG','MT','MS'] },
-  { id:'c5', nome:'Distribuidora VitaLog Ltda.', setor:'Logística', total:198, proc:82, imp:74, parcial:22, andam:18, acordos:2, taxa:0.52, risco:8.4, recup:4.1, estados:['MG','SP','PR'] },
-  { id:'c6', nome:'Metalúrgica Triunfo S.A.', setor:'Indústria', total:312, proc:141, imp:119, parcial:38, andam:9, acordos:5, taxa:0.58, risco:24.1, recup:13.7, estados:['MG','SP'] },
-];
-const SETOR_COR = { 'Financeiro':'#60a5fa','Construção Civil':'#fbbf24','Saúde':'#34d399','Agronegócio':'#a3e635','Logística':'#22d3ee','Indústria':'#fb923c' };
+Chart.defaults.color = '#6d6e71';
+Chart.defaults.borderColor = 'rgba(0,158,219,0.08)';
+Chart.defaults.font.family = "-apple-system,BlinkMacSystemFont,'Segoe UI',Verdana,sans-serif";
+Chart.defaults.font.size = 11;
 
-const PROCESSOS = [
-  { num:'5012345-67.2024.8.13.0024', cliente:'Banco Meridional', estado:'MG', tribunal:'TJMG', juiz:'Dr. Roberto Carmo', assunto:'Revisão de Contrato Bancário', area:'Cível', polo:'Passivo', resultado:'Em Andamento', valor:485000, fase:'Instrução', instancia:'1ª Inst.', prob:0.82, risco:'Baixo', tags:['Bancário','Juros Abusivos'] },
-  { num:'1098765-43.2023.5.03.0001', cliente:'Construtora Avanço', estado:'MG', tribunal:'TRT3', juiz:'Dra. Camila Rocha', assunto:'Adicional de Insalubridade', area:'Trabalhista', polo:'Passivo', resultado:'Em Andamento', valor:92000, fase:'Audiência Marcada', instancia:'1ª Inst.', prob:0.41, risco:'Alto', tags:['Insalubridade','Construção'] },
-  { num:'0034512-89.2022.4.01.3400', cliente:'Agro Cerrado', estado:'DF', tribunal:'TRF1', juiz:'Dr. André Costa', assunto:'Exclusão ICMS – Base IRPJ', area:'Tributário', polo:'Ativo', resultado:'Em Andamento', valor:4870000, fase:'Aguardando Julgamento', instancia:'2ª Inst.', prob:0.68, risco:'Médio', tags:['ICMS','IRPJ','Tese Tributária'] },
-  { num:'2067891-12.2024.8.26.0100', cliente:'TechCare Saúde', estado:'SP', tribunal:'TJSP', juiz:'Dra. Fernanda Melo', assunto:'Indenização Dano Moral – Plano', area:'Consumidor', polo:'Passivo', resultado:'Em Andamento', valor:130000, fase:'Perícia Médica', instancia:'1ª Inst.', prob:0.34, risco:'Crítico', tags:['Saúde','Dano Moral','ANS'] },
-  { num:'7001234-56.2021.8.13.0702', cliente:'Metalúrgica Triunfo', estado:'MG', tribunal:'TJMG', juiz:'Dr. Marcelo Fonseca', assunto:'Dissolução Parcial de Sociedade', area:'Empresarial', polo:'Passivo', resultado:'Procedente', valor:2340000, fase:'Trânsito em Julgado', instancia:'2ª Inst.', prob:0.55, risco:'Alto', tags:['Societário','Dissolução'] },
-  { num:'3045678-90.2023.8.13.0145', cliente:'VitaLog', estado:'MG', tribunal:'TJMG', juiz:'Dra. Juliana Pires', assunto:'Horas Extras – Motorista', area:'Trabalhista', polo:'Passivo', resultado:'Acordo', valor:68000, fase:'Encerrado – Acordo', instancia:'1ª Inst.', prob:0.59, risco:'Médio', tags:['Horas Extras','Acordo'] },
-  { num:'9023456-78.2020.8.13.0024', cliente:'Banco Meridional', estado:'MG', tribunal:'TJMG', juiz:'Dr. Roberto Carmo', assunto:'Recuperação Crédito CSLL', area:'Tributário', polo:'Ativo', resultado:'Procedente', valor:8920000, fase:'Trânsito em Julgado', instancia:'STJ', prob:0.91, risco:'Baixo', tags:['CSLL','STJ','Precedente'] },
-  { num:'4056789-01.2024.8.13.0056', cliente:'Construtora Avanço', estado:'MG', tribunal:'TJMG', juiz:'Dr. Marcelo Fonseca', assunto:'Rescisão Contratual – Empreitada', area:'Empresarial', polo:'Ativo', resultado:'Em Andamento', valor:1240000, fase:'Citação', instancia:'1ª Inst.', prob:0.77, risco:'Baixo', tags:['Contratos','Empreitada'] },
-];
-const RISCO_COR = { Baixo:'#22c55e', Médio:'#f59e0b', Alto:'#ef4444', Crítico:'#a855f7' };
-const RESULTADO_COR = { 'Em Andamento':'#60a5fa', Procedente:'#22c55e', Improcedente:'#ef4444', 'Parcialmente Procedente':'#f59e0b', Acordo:'#a855f7', Extinto:'#6b7280' };
-
-const ESTADOS = [
-  { s:'MG', n:'Minas Gerais',       total:1024, proc:421, imp:378, andam:225 },
-  { s:'SP', n:'São Paulo',           total:687,  proc:289, imp:251, andam:147 },
-  { s:'RJ', n:'Rio de Janeiro',      total:312,  proc:119, imp:127, andam:66  },
-  { s:'GO', n:'Goiás',               total:198,  proc:78,  imp:89,  andam:31  },
-  { s:'MT', n:'Mato Grosso',         total:167,  proc:71,  imp:62,  andam:34  },
-  { s:'ES', n:'Espírito Santo',      total:134,  proc:58,  imp:51,  andam:25  },
-  { s:'DF', n:'Distrito Federal',    total:121,  proc:52,  imp:44,  andam:25  },
-  { s:'PR', n:'Paraná',              total:98,   proc:43,  imp:37,  andam:18  },
-  { s:'MS', n:'Mato Grosso do Sul',  total:87,   proc:34,  imp:38,  andam:15  },
-  { s:'Outros', n:'Outros Estados',  total:173,  proc:65,  imp:71,  andam:37  },
-];
-
-const JUIZES = [
-  { nome:'Dr. Roberto Carmo',   tri:'TJMG', area:'Tributário',  proc:145, taxa:0.76, tempo:9  },
-  { nome:'Dra. Juliana Pires',  tri:'TJMG', area:'Trabalhista', proc:108, taxa:0.73, tempo:12 },
-  { nome:'Dra. Camila Rocha',   tri:'TJMG', area:'Trabalhista', proc:98,  taxa:0.71, tempo:11 },
-  { nome:'Dr. Marcelo Fonseca', tri:'TJMG', area:'Cível',       proc:124, taxa:0.68, tempo:14 },
-  { nome:'Dra. Ana Lima',       tri:'TJRJ', area:'Empresarial', proc:76,  taxa:0.61, tempo:22 },
-  { nome:'Dr. André Costa',     tri:'TRF1', area:'Tributário',  proc:93,  taxa:0.59, tempo:31 },
-  { nome:'Dr. Paulo Silveira',  tri:'TJSP', area:'Cível',       proc:87,  taxa:0.54, tempo:18 },
-  { nome:'Dra. Fernanda Melo',  tri:'TJSP', area:'Cível',       proc:112, taxa:0.48, tempo:24 },
-];
-
-const AREAS = [
-  { a:'Cível',          icon:'⚖', total:987, proc:412, imp:381, andam:194 },
-  { a:'Trabalhista',    icon:'👷', total:743, proc:289, imp:321, andam:133 },
-  { a:'Tributário',     icon:'🏛', total:521, proc:241, imp:198, andam:82  },
-  { a:'Empresarial',    icon:'🏢', total:389, proc:168, imp:142, andam:79  },
-  { a:'Consumidor',     icon:'🛒', total:312, proc:148, imp:109, andam:55  },
-  { a:'Ambiental',      icon:'🌿', total:189, proc:71,  imp:84,  andam:34  },
-  { a:'Previdenciário', icon:'🏥', total:134, proc:61,  imp:51,  andam:22  },
-  { a:'Penal',          icon:'🔒', total:87,  proc:29,  imp:41,  andam:17  },
-];
-
-const MENSAL = [
-  { m:'Jan/24', n:87,  e:61, p:38, i:23, a:4,  v:12.4 },
-  { m:'Fev/24', n:74,  e:58, p:34, i:24, a:2,  v:9.8  },
-  { m:'Mar/24', n:112, e:79, p:49, i:30, a:3,  v:18.7 },
-  { m:'Abr/24', n:95,  e:71, p:41, i:28, a:5,  v:14.2 },
-  { m:'Mai/24', n:103, e:84, p:52, i:32, a:4,  v:16.1 },
-  { m:'Jun/24', n:88,  e:67, p:40, i:27, a:3,  v:11.9 },
-  { m:'Jul/24', n:118, e:92, p:57, i:35, a:6,  v:21.3 },
-  { m:'Ago/24', n:97,  e:78, p:46, i:32, a:3,  v:15.6 },
-  { m:'Set/24', n:109, e:88, p:53, i:35, a:4,  v:19.8 },
-  { m:'Out/24', n:124, e:96, p:59, i:37, a:7,  v:23.4 },
-  { m:'Nov/24', n:91,  e:75, p:46, i:29, a:3,  v:14.7 },
-  { m:'Dez/24', n:68,  e:54, p:33, i:21, a:2,  v:10.2 },
-  { m:'Jan/25', n:94,  e:72, p:44, i:28, a:4,  v:16.9 },
-  { m:'Fev/25', n:88,  e:69, p:41, i:27, a:3,  v:14.3 },
-  { m:'Mar/25', n:121, e:91, p:56, i:35, a:5,  v:22.1 },
-  { m:'Abr/25', n:106, e:83, p:51, i:32, a:4,  v:18.7 },
-  { m:'Mai/25', n:115, e:89, p:55, i:34, a:5,  v:20.5 },
-  { m:'Jun/25', n:98,  e:77, p:47, i:30, a:3,  v:17.2 },
-];
-
-// ══════════════════════════════════════════════════════════
-// CHART.JS DEFAULTS
-// ══════════════════════════════════════════════════════════
-Chart.defaults.color = '#6b7280';
-Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
-Chart.defaults.font.family = "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
-
-const tooltipPlugin = {
-  backgroundColor:'#111827',
-  borderColor:'rgba(255,255,255,0.1)',
+const TT = {
+  backgroundColor:'#0a1220',
+  borderColor:'rgba(0,158,219,0.25)',
   borderWidth:1,
-  titleColor:'#f9fafb',
+  titleColor:'#f3f3f3',
   bodyColor:'#9ca3af',
   padding:10,
   cornerRadius:8,
 };
 
 let charts = {};
-function destroyChart(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+function dc(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
+
+// ── FIUS COLORS
+const AZUL   = '#009edb';
+const AZUL2  = '#304f9d';
+const AZUL3  = '#68c4d4';
+const CHUMBO = '#21305a';
+const ROXO   = '#494092';
+const VERDE  = '#8ebf22';
+const VERDE2 = '#58b031';
+const AMARELO= '#efc517';
+const VERM   = '#bb274b';
+const LARANJA= '#ea5627';
+const CINZA  = '#6d6e71';
 
 // ══════════════════════════════════════════════════════════
-// NAVIGATION
+// NAV
 // ══════════════════════════════════════════════════════════
-const TITLES = { overview:'Visão Geral', clientes:'Clientes', predicao:'Predição IA', estados:'Por Estado', juizes:'Juízes', areas:'Áreas do Direito', timeline:'Evolução' };
-let currentView = 'overview';
+const TITLES = {overview:'Visão Geral',risco:'Risco & Provisão',estados:'Estados',advogados:'Advogados',equipes:'Equipes',evolucao:'Evolução'};
 
 document.querySelectorAll('.nav-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const v = btn.dataset.view;
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
-    document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
     document.getElementById('view-'+v).classList.add('active');
-    document.getElementById('topbar-title').textContent = TITLES[v];
-    currentView = v;
+    document.getElementById('top-title').textContent = TITLES[v];
     renderView(v);
   });
 });
 
-function renderView(v) {
+function renderView(v){
   if(v==='overview')  renderOverview();
-  if(v==='clientes')  renderClientes();
-  if(v==='predicao')  renderPredicao();
+  if(v==='risco')     renderRisco();
   if(v==='estados')   renderEstados();
-  if(v==='juizes')    renderJuizes();
-  if(v==='areas')     renderAreas();
-  if(v==='timeline')  renderTimeline();
+  if(v==='advogados') renderAdvogados();
+  if(v==='equipes')   renderEquipes();
+  if(v==='evolucao')  renderEvolucao();
 }
+
+// ══════════════════════════════════════════════════════════
+// REAL DATA (from Excel)
+// ══════════════════════════════════════════════════════════
+const ESTADOS_DATA = [
+  { s:'SP', n:'São Paulo',          total:1891, prov:54996678,  val:387760503 },
+  { s:'RJ', n:'Rio de Janeiro',     total:144,  prov:12215844,  val:23282224  },
+  { s:'MG', n:'Minas Gerais',       total:85,   prov:467066,    val:4877705   },
+  { s:'PR', n:'Paraná',             total:55,   prov:3858287,   val:8610724   },
+  { s:'PE', n:'Pernambuco',         total:39,   prov:1336195,   val:2600011   },
+  { s:'BA', n:'Bahia',              total:26,   prov:592305,    val:2614933   },
+  { s:'MT', n:'Mato Grosso',        total:21,   prov:256831,    val:672406    },
+  { s:'GO', n:'Goiás',              total:12,   prov:102331,    val:1869559   },
+  { s:'SC', n:'Santa Catarina',     total:8,    prov:399881,    val:922347    },
+  { s:'RS', n:'Rio Grande do Sul',  total:8,    prov:177469,    val:202227    },
+  { s:'MA', n:'Maranhão',           total:9,    prov:3749,      val:34055     },
+  { s:'PI', n:'Piauí',              total:9,    prov:46534,     val:47111     },
+  { s:'AM', n:'Amazonas',           total:5,    prov:0,         val:0         },
+];
+
+const ADVS = [
+  { n:'Ariane Kerlen Borges',         total:251, prov:11937189, rem:12,  pos:134, pro:90  },
+  { n:'João Vitor Pupo Assoni',       total:236, prov:4382427,  rem:9,   pos:178, pro:39  },
+  { n:'Mylena Luciane de Moraes',     total:216, prov:4604271,  rem:11,  pos:138, pro:66  },
+  { n:'Sofia Mattar Silveira',        total:209, prov:21109858, rem:2,   pos:133, pro:61  },
+  { n:'Gabriela Martins Garcia',      total:206, prov:2762892,  rem:3,   pos:144, pro:53  },
+  { n:'Yasmin Mafra Lameu',           total:204, prov:2161534,  rem:65,  pos:84,  pro:52  },
+  { n:'Josiane Cecília da Silva',     total:203, prov:9343719,  rem:2,   pos:146, pro:51  },
+  { n:'Alessandra Machado da Cunha',  total:200, prov:1797351,  rem:25,  pos:117, pro:52  },
+  { n:'Guillermo Lucas Chefaly',      total:178, prov:1614583,  rem:6,   pos:123, pro:41  },
+  { n:'Brunna Louise Spedro Arantes', total:158, prov:2313147,  rem:5,   pos:68,  pro:37  },
+];
+
+const MENSAL_DATA = [
+  { m:'Jan/23',n:6},  { m:'Fev/23',n:17}, { m:'Mar/23',n:9},  { m:'Abr/23',n:23},
+  { m:'Mai/23',n:16}, { m:'Jun/23',n:5},  { m:'Jul/23',n:13}, { m:'Ago/23',n:22},
+  { m:'Set/23',n:23}, { m:'Out/23',n:18}, { m:'Nov/23',n:20}, { m:'Dez/23',n:13},
+  { m:'Jan/24',n:35}, { m:'Fev/24',n:16}, { m:'Mar/24',n:108},{ m:'Abr/24',n:27},
+  { m:'Mai/24',n:117},{ m:'Jun/24',n:28}, { m:'Jul/24',n:41}, { m:'Ago/24',n:38},
+  { m:'Set/24',n:39}, { m:'Out/24',n:45}, { m:'Nov/24',n:37}, { m:'Dez/24',n:34},
+  { m:'Jan/25',n:58}, { m:'Fev/25',n:40}, { m:'Mar/25',n:49}, { m:'Abr/25',n:80},
+  { m:'Mai/25',n:61}, { m:'Jun/25',n:46}, { m:'Jul/25',n:45}, { m:'Ago/25',n:72},
+  { m:'Set/25',n:71}, { m:'Out/25',n:83}, { m:'Nov/25',n:66}, { m:'Dez/25',n:74},
+  { m:'Jan/26',n:96}, { m:'Fev/26',n:72}, { m:'Mar/26',n:85}, { m:'Abr/26',n:78},
+  { m:'Mai/26',n:81}, { m:'Jun/26',n:123},
+];
+
+const ANUAL_DATA = [
+  { a:'2018',n:24},{a:'2019',n:44},{a:'2020',n:24},{a:'2021',n:103},
+  {a:'2022',n:86},{a:'2023',n:185},{a:'2024',n:565},{a:'2025',n:745},{a:'2026*',n:535},
+];
+
+const FASES = [
+  { f:'Conhecimento', n:1877 }, { f:'Inicial', n:101 }, { f:'Recursal TRT', n:94 },
+  { f:'Recursal', n:53 }, { f:'Execução', n:38 }, { f:'Exec. Definitiva', n:31 },
+  { f:'Administrativa', n:13 }, { f:'Outros', n:114 },
+];
 
 // ══════════════════════════════════════════════════════════
 // OVERVIEW
 // ══════════════════════════════════════════════════════════
-function renderOverview() {
-  destroyChart('pizza'); destroyChart('areas-bar');
+function renderOverview(){
+  dc('pizza-risco'); dc('estados-bar'); dc('natureza'); dc('fase');
 
-  charts['pizza'] = new Chart(document.getElementById('chart-pizza'), {
+  charts['pizza-risco'] = new Chart(document.getElementById('c-pizza-risco'),{
     type:'doughnut',
     data:{
-      labels:['Procedente','Improcedente','Parcial','Em Andamento','Acordo'],
-      datasets:[{ data:[1045,962,291,243,51], backgroundColor:['#22c55e','#ef4444','#f59e0b','#3b82f6','#a855f7'], borderWidth:3, borderColor:'#030712', hoverOffset:6 }]
+      labels:['Provável','Possível','Remoto','N/A'],
+      datasets:[{ data:[603,1396,158,164], backgroundColor:[VERM,AMARELO,VERDE,ROXO], borderWidth:3, borderColor:'#0d1929', hoverOffset:6 }]
     },
-    options:{ plugins:{ legend:{ position:'bottom', labels:{ padding:14, boxWidth:10, font:{size:12} }}, tooltip:{...tooltipPlugin}}, cutout:'68%' }
+    options:{ plugins:{ legend:{display:false}, tooltip:{...TT}}, cutout:'68%' }
   });
 
-  charts['areas-bar'] = new Chart(document.getElementById('chart-areas-bar'), {
+  const top8 = ESTADOS_DATA.slice(0,8);
+  charts['estados-bar'] = new Chart(document.getElementById('c-estados-bar'),{
     type:'bar',
     data:{
-      labels: AREAS.map(d=>d.a),
-      datasets:[
-        { label:'Procedentes', data:AREAS.map(d=>d.proc), backgroundColor:'rgba(34,197,94,.8)', borderRadius:3 },
-        { label:'Improcedentes', data:AREAS.map(d=>d.imp), backgroundColor:'rgba(239,68,68,.7)', borderRadius:3 },
-        { label:'Em Andamento', data:AREAS.map(d=>d.andam), backgroundColor:'rgba(59,130,246,.7)', borderRadius:3 },
-      ]
+      labels: top8.map(e=>e.s),
+      datasets:[{ label:'Processos', data:top8.map(e=>e.total), backgroundColor:[AZUL,AZUL3,VERDE,AMARELO,LARANJA,'#ac1b82',ROXO,AZUL2].map(c=>c+'cc'), borderRadius:5, borderSkipped:false }]
     },
-    options:{ indexAxis:'y', plugins:{ legend:{ display:false }, tooltip:{...tooltipPlugin}}, scales:{ x:{ stacked:true, ticks:{color:'#6b7280',font:{size:10}}, grid:{color:'rgba(255,255,255,.04)'} }, y:{ stacked:true, ticks:{color:'#9ca3af',font:{size:11}}, grid:{display:false} }}, responsive:true }
+    options:{
+      plugins:{legend:{display:false},tooltip:{...TT}},
+      scales:{
+        x:{ticks:{color:CINZA},grid:{display:false}},
+        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+      }
+    }
   });
-}
 
-// ══════════════════════════════════════════════════════════
-// CLIENTES
-// ══════════════════════════════════════════════════════════
-let selectedCli = 'c1';
-function renderClientes() {
-  renderCliCards();
-  renderCliDetail();
-  destroyChart('cli-bar');
-  charts['cli-bar'] = new Chart(document.getElementById('chart-cli-bar'), {
+  charts['natureza'] = new Chart(document.getElementById('c-natureza'),{
+    type:'doughnut',
+    data:{
+      labels:['Judicial','Administrativa'],
+      datasets:[{ data:[2287,34], backgroundColor:[AZUL,AZUL3], borderWidth:3, borderColor:'#0d1929', hoverOffset:4 }]
+    },
+    options:{ plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT}}, cutout:'60%' }
+  });
+
+  charts['fase'] = new Chart(document.getElementById('c-fase'),{
     type:'bar',
     data:{
-      labels: CLIENTES.map(c=>c.nome.split(' ')[0]),
+      labels: FASES.map(f=>f.f),
+      datasets:[{ label:'Processos', data:FASES.map(f=>f.n), backgroundColor:AZUL+'99', borderRadius:4, borderSkipped:false }]
+    },
+    options:{
+      indexAxis:'y',
+      plugins:{legend:{display:false},tooltip:{...TT}},
+      scales:{
+        x:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}},
+        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+      }
+    }
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// RISCO
+// ══════════════════════════════════════════════════════════
+function renderRisco(){
+  dc('prov-adv'); dc('risco-donut'); dc('prov-estado');
+
+  const sorted = [...ADVS].sort((a,b)=>b.prov-a.prov);
+  charts['prov-adv'] = new Chart(document.getElementById('c-prov-adv'),{
+    type:'bar',
+    data:{
+      labels: sorted.map(a=>a.n.split(' ')[0]+' '+a.n.split(' ')[1]),
+      datasets:[{ label:'Provisão (R$)', data:sorted.map(a=>a.prov), backgroundColor:VERM+'99', borderRadius:4, borderSkipped:false }]
+    },
+    options:{
+      indexAxis:'y',
+      plugins:{ legend:{display:false}, tooltip:{...TT, callbacks:{ label: ctx=>`R$ ${ctx.parsed.x.toLocaleString('pt-BR',{maximumFractionDigits:0})}` }} },
+      scales:{
+        x:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(1)}M`},grid:{color:'rgba(0,158,219,.07)'}},
+        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+      }
+    }
+  });
+
+  charts['risco-donut'] = new Chart(document.getElementById('c-risco-donut'),{
+    type:'doughnut',
+    data:{
+      labels:['Provável','Possível','Remoto','N/A'],
+      datasets:[{ data:[603,1396,158,164], backgroundColor:[VERM,AMARELO,VERDE,ROXO], borderWidth:3, borderColor:'#0d1929', hoverOffset:5 }]
+    },
+    options:{ plugins:{ legend:{display:false}, tooltip:{...TT}}, cutout:'65%' }
+  });
+
+  const top8 = ESTADOS_DATA.slice(0,8);
+  charts['prov-estado'] = new Chart(document.getElementById('c-prov-estado'),{
+    type:'bar',
+    data:{
+      labels: top8.map(e=>e.s),
       datasets:[
-        { label:'Procedentes',   data:CLIENTES.map(c=>c.proc),   backgroundColor:'rgba(34,197,94,.8)',  borderRadius:4 },
-        { label:'Acordos',       data:CLIENTES.map(c=>c.acordos),backgroundColor:'rgba(168,85,247,.7)', borderRadius:4 },
-        { label:'Improcedentes', data:CLIENTES.map(c=>c.imp),    backgroundColor:'rgba(239,68,68,.7)',  borderRadius:4 },
-        { label:'Em Andamento',  data:CLIENTES.map(c=>c.andam),  backgroundColor:'rgba(59,130,246,.7)', borderRadius:4 },
+        { label:'Provisão', data:top8.map(e=>e.prov), backgroundColor:VERM+'aa', borderRadius:4, yAxisID:'y' },
+        { label:'Valor Atual', data:top8.map(e=>e.val), backgroundColor:AZUL+'55', borderRadius:4, yAxisID:'y' },
       ]
     },
-    options:{ plugins:{ legend:{ position:'bottom', labels:{ padding:14, boxWidth:10, font:{size:11} }}, tooltip:{...tooltipPlugin}}, scales:{ x:{ stacked:true, ticks:{color:'#9ca3af'}, grid:{display:false} }, y:{ stacked:true, ticks:{color:'#6b7280'}, grid:{color:'rgba(255,255,255,.04)'} }}}
+    options:{
+      plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT, callbacks:{ label: ctx=>`R$ ${ctx.parsed.y.toLocaleString('pt-BR',{maximumFractionDigits:0})}` }} },
+      scales:{
+        x:{ticks:{color:CINZA},grid:{display:false}},
+        y:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(0)}M`},grid:{color:'rgba(0,158,219,.07)'}}
+      }
+    }
   });
-}
-
-function renderCliCards() {
-  const el = document.getElementById('cli-cards');
-  el.innerHTML = CLIENTES.map(c => {
-    const t = c.proc+c.imp+c.parcial+c.andam+c.acordos;
-    const p = n => (n/t*100).toFixed(1)+'%';
-    const cor = c.taxa>.6?'#22c55e':c.taxa>.45?'#f59e0b':'#ef4444';
-    const sc = SETOR_COR[c.setor]||'#9ca3af';
-    return `<div class="cli-card${c.id===selectedCli?' selected':''}" onclick="selectCli('${c.id}')">
-      <div class="cli-top">
-        <div><div class="cli-name">${c.nome}</div><span class="cli-tag" style="background:${sc}20;color:${sc};border:1px solid ${sc}40">${c.setor}</span></div>
-        <div><div class="cli-num">${c.total.toLocaleString('pt-BR')}</div><div class="cli-numsub">processos</div></div>
-      </div>
-      <div class="bar-stack" style="margin-bottom:12px">
-        <div style="background:#22c55e;width:${p(c.proc)}"></div>
-        <div style="background:#f59e0b;width:${p(c.parcial)}"></div>
-        <div style="background:#ef4444;width:${p(c.imp)}"></div>
-        <div style="background:#3b82f6;width:${p(c.andam)}"></div>
-        <div style="background:#a855f7;width:${p(c.acordos)}"></div>
-      </div>
-      <div class="cli-stats">
-        <div><div class="cli-stat-val" style="color:#22c55e">${c.proc}</div><div class="cli-stat-lab">Procedentes</div></div>
-        <div><div class="cli-stat-val" style="color:#ef4444">${c.imp}</div><div class="cli-stat-lab">Improc.</div></div>
-        <div><div class="cli-stat-val" style="color:#60a5fa">${c.andam}</div><div class="cli-stat-lab">Em Curso</div></div>
-      </div>
-      <div class="cli-footer">
-        <div class="cli-footer-item"><div class="cli-footer-lab">Taxa de Êxito</div><div class="cli-footer-val" style="color:${cor}">${(c.taxa*100).toFixed(1)}%</div></div>
-        <div class="cli-footer-item"><div class="cli-footer-lab">Em Risco</div><div class="cli-footer-val" style="color:#ef4444">R$ ${c.risco.toFixed(1)}M</div></div>
-        <div class="cli-footer-item"><div class="cli-footer-lab">Recuperado</div><div class="cli-footer-val" style="color:#22c55e">R$ ${c.recup.toFixed(1)}M</div></div>
-      </div>
-      <div class="cli-estados">${c.estados.map(e=>`<span class="cli-estado">${e}</span>`).join('')}</div>
-    </div>`;
-  }).join('');
-}
-
-function renderCliDetail() {
-  const c = CLIENTES.find(x=>x.id===selectedCli)||CLIENTES[0];
-  const cor = c.taxa>.6?'#22c55e':c.taxa>.45?'#f59e0b':'#ef4444';
-  document.getElementById('cli-detail').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
-      <div><div style="font-size:18px;font-weight:900">${c.nome}</div><div style="color:#6b7280;font-size:12px;margin-top:2px">${c.setor}</div></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;text-align:center">
-        <div><div style="font-size:26px;font-weight:900;color:#22c55e">${c.proc}</div><div style="font-size:11px;color:#6b7280">Procedentes</div></div>
-        <div><div style="font-size:26px;font-weight:900;color:#ef4444">${c.imp}</div><div style="font-size:11px;color:#6b7280">Improcedentes</div></div>
-        <div><div style="font-size:26px;font-weight:900;color:#60a5fa">${c.andam}</div><div style="font-size:11px;color:#6b7280">Em Andamento</div></div>
-      </div>
-    </div>
-    <div class="detail-row">
-      <div class="detail-item"><div class="detail-item-label">Parcialmente Proc.</div><div class="detail-item-val" style="color:#f59e0b">${c.parcial}</div></div>
-      <div class="detail-item"><div class="detail-item-label">Acordos Realizados</div><div class="detail-item-val" style="color:#a855f7">${c.acordos}</div></div>
-      <div class="detail-item"><div class="detail-item-label">Taxa de Êxito</div><div class="detail-item-val" style="color:${cor}">${(c.taxa*100).toFixed(1)}%</div></div>
-      <div class="detail-item"><div class="detail-item-label">Valor em Risco</div><div class="detail-item-val" style="color:#ef4444">R$ ${c.risco.toFixed(1)}M</div></div>
-      <div class="detail-item"><div class="detail-item-label">Valor Recuperado</div><div class="detail-item-val" style="color:#22c55e">R$ ${c.recup.toFixed(1)}M</div></div>
-      <div class="detail-item"><div class="detail-item-label">Taxa de Recuperação</div><div class="detail-item-val" style="color:#60a5fa">${(c.recup/c.risco*100).toFixed(1)}%</div></div>
-    </div>`;
-}
-
-window.selectCli = function(id) {
-  selectedCli = id;
-  renderCliCards();
-  renderCliDetail();
-};
-
-// ══════════════════════════════════════════════════════════
-// PREDIÇÃO
-// ══════════════════════════════════════════════════════════
-let filtroProc = 'todos';
-function renderPredicao() {
-  renderProcCards();
-  document.querySelectorAll('#proc-filters .filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      filtroProc = btn.dataset.f;
-      document.querySelectorAll('#proc-filters .filter-btn').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProcCards();
-    });
-  });
-}
-
-function renderProcCards() {
-  const list = filtroProc==='todos' ? PROCESSOS : PROCESSOS.filter(p=>p.risco===filtroProc);
-  document.getElementById('proc-cards').innerHTML = list.map(p => {
-    const cor = p.prob>=.7?'#22c55e':p.prob>=.5?'#f59e0b':'#ef4444';
-    const rc = RISCO_COR[p.risco];
-    const res = RESULTADO_COR[p.resultado]||'#9ca3af';
-    return `<div class="proc-card">
-      <div class="proc-top">
-        <div style="flex:1;min-width:0"><div class="proc-num">${p.num}</div><div class="proc-title">${p.assunto}</div></div>
-        <span class="proc-risco" style="background:${rc}18;color:${rc};border:1px solid ${rc}35">${p.risco}</span>
-      </div>
-      <div class="proc-meta">
-        <span>• ${p.cliente}</span><span>${p.tribunal}</span><span>${p.estado}</span>
-        <span class="proc-resultado" style="color:${res}">${p.resultado}</span>
-      </div>
-      <div class="proc-detail">${p.juiz} · ${p.area} · ${p.instancia} · Fase: <strong style="color:white">${p.fase}</strong> · Valor: <strong style="color:#fbbf24">R$ ${p.valor.toLocaleString('pt-BR')}</strong></div>
-      <div class="proc-prob-label"><span style="color:#6b7280">Probabilidade de Vitória</span><span style="color:${cor};font-weight:700">${Math.round(p.prob*100)}%</span></div>
-      <div class="proc-prob-bar"><div class="proc-prob-fill" style="width:${p.prob*100}%;background:${cor}"></div></div>
-      <div class="proc-tags">${p.tags.map(t=>`<span class="proc-tag">${t}</span>`).join('')}</div>
-    </div>`;
-  }).join('');
 }
 
 // ══════════════════════════════════════════════════════════
 // ESTADOS
 // ══════════════════════════════════════════════════════════
-function renderEstados() {
-  // Ranking visual
-  const el = document.getElementById('estado-ranking');
-  el.innerHTML = ESTADOS.map((e,i) => {
-    const taxaP = (e.proc/e.total*100).toFixed(0);
-    const pp = n => (n/e.total*100).toFixed(1)+'%';
-    return `<div class="table-row">
-      <span class="table-rank">${i+1}</span>
-      <span class="table-label" style="width:50px">${e.s}</span>
-      <div class="table-bar">
-        <div style="background:rgba(34,197,94,.7);width:${pp(e.proc)};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white">${e.proc>100?e.proc:''}</div>
-        <div style="background:rgba(239,68,68,.6);width:${pp(e.imp)}"></div>
-        <div style="background:rgba(59,130,246,.5);width:${pp(e.andam)}"></div>
+function renderEstados(){
+  dc('estados-combo');
+
+  const el = document.getElementById('estados-ranking');
+  el.innerHTML = ESTADOS_DATA.map((e,i)=>{
+    const maxT = 1891;
+    const pct = (e.total/maxT*100).toFixed(0);
+    const tpct = (e.total/2321*100).toFixed(1);
+    const cols = [AZUL,AZUL3,VERDE,AMARELO,LARANJA,'#ac1b82',ROXO,AZUL2,VERDE2,'#58b031',CINZA,CINZA,CINZA];
+    const cor = cols[i]||CINZA;
+    return `<div class="t-row">
+      <span class="t-rank">${i+1}</span>
+      <span class="t-label" style="width:30px;font-weight:700;color:${cor}">${e.s}</span>
+      <div class="t-bar-wrap">
+        <div class="t-bar-fill" style="background:${cor}99;width:${pct}%">${e.total>200?e.total:''}</div>
       </div>
-      <span class="table-num">${e.total.toLocaleString('pt-BR')}</span>
-      <span class="table-pct">${taxaP}%</span>
+      <span class="t-num">${e.total.toLocaleString('pt-BR')}</span>
+      <span class="t-pct">${tpct}%</span>
     </div>`;
   }).join('');
 
-  destroyChart('estados-bar');
-  charts['estados-bar'] = new Chart(document.getElementById('chart-estados-bar'), {
+  const top8 = ESTADOS_DATA.slice(0,8);
+  charts['estados-combo'] = new Chart(document.getElementById('c-estados-combo'),{
     type:'bar',
     data:{
-      labels: ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.s),
+      labels: top8.map(e=>e.s),
       datasets:[
-        { label:'Procedentes',   data:ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.proc),  backgroundColor:'rgba(34,197,94,.8)',  borderRadius:3 },
-        { label:'Improcedentes', data:ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.imp),   backgroundColor:'rgba(239,68,68,.7)',  borderRadius:3 },
-        { label:'Em Andamento',  data:ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.andam), backgroundColor:'rgba(59,130,246,.7)', borderRadius:3 },
+        { type:'bar', label:'Processos', data:top8.map(e=>e.total), backgroundColor:AZUL+'99', borderRadius:4, yAxisID:'y1' },
+        { type:'line', label:'Provisão (R$ mil)', data:top8.map(e=>+(e.prov/1000).toFixed(0)), borderColor:VERM, backgroundColor:'transparent', borderWidth:2, pointBackgroundColor:VERM, pointRadius:5, yAxisID:'y2' },
       ]
     },
-    options:{ plugins:{ legend:{ position:'bottom', labels:{padding:12,boxWidth:10,font:{size:11}}}, tooltip:{...tooltipPlugin}}, scales:{ x:{stacked:true,ticks:{color:'#9ca3af'},grid:{display:false}}, y:{stacked:true,ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.04)'}} }}
+    options:{
+      plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT} },
+      scales:{
+        x:{ticks:{color:CINZA},grid:{display:false}},
+        y1:{ticks:{color:AZUL},grid:{color:'rgba(0,158,219,.07)'}},
+        y2:{position:'right', ticks:{color:VERM,callback:v=>`R$${(v/1000).toFixed(0)}M`}, grid:{display:false}},
+      }
+    }
   });
 }
 
 // ══════════════════════════════════════════════════════════
-// JUÍZES
+// ADVOGADOS
 // ══════════════════════════════════════════════════════════
-function renderJuizes() {
-  const sorted = [...JUIZES].sort((a,b)=>b.taxa-a.taxa);
-  document.getElementById('juiz-cards').innerHTML = sorted.map((j,i) => {
-    const cor = j.taxa>=.7?'#22c55e':j.taxa>=.55?'#f59e0b':'#ef4444';
-    const vel = j.tempo<=12?['⚡ Rápido','#22c55e']:j.tempo<=20?['~ Médio','#f59e0b']:['🐢 Lento','#ef4444'];
-    const fav = j.taxa>=.7?['✓ Favorável','#22c55e']:j.taxa>=.55?['~ Neutro','#f59e0b']:['✗ Desfavorável','#ef4444'];
-    return `<div class="juiz-card">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+function renderAdvogados(){
+  dc('adv-bar'); dc('adv-prov');
+
+  const cores = [AZUL,AZUL3,VERDE,AMARELO,ROXO,VERM,LARANJA,AZUL2,VERDE2,'#68c4d4'];
+
+  document.getElementById('adv-cards').innerHTML = ADVS.map((a,i)=>{
+    const cor = cores[i];
+    const taxaPro = (a.pro/a.total*100).toFixed(0);
+    const taxaRem = (a.rem/a.total*100).toFixed(0);
+    return `<div class="adv-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px">
         <div>
-          <div style="display:flex;align-items:center;gap:8px">
-            <span style="font-size:11px;color:#4b5563;font-weight:700">#${i+1}</span>
-            <span style="font-size:14px;font-weight:700">${j.nome}</span>
-          </div>
-          <div style="font-size:11px;color:#6b7280;margin-top:2px">${j.tri} · ${j.area}</div>
+          <div class="adv-name">${a.n}</div>
+          <div class="adv-meta">${a.total} processos</div>
         </div>
-        <div style="text-align:right"><div style="font-size:26px;font-weight:900;color:${cor}">${(j.taxa*100).toFixed(0)}%</div><div style="font-size:11px;color:#6b7280">favorável</div></div>
+        <div style="width:32px;height:32px;border-radius:8px;background:${cor}20;border:1px solid ${cor}40;display:flex;align-items:center;justify-content:center;font-size:15px;color:${cor};font-weight:900;flex-shrink:0">${a.n[0]}</div>
       </div>
-      <div style="height:6px;background:#1f2937;border-radius:99px;overflow:hidden;margin-bottom:12px"><div style="height:100%;background:${cor};width:${j.taxa*100}%;border-radius:99px"></div></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-bottom:12px">
-        <div><div style="color:#60a5fa;font-weight:700;font-size:15px">${j.proc}</div><div style="font-size:10px;color:#6b7280">Processos</div></div>
-        <div><div style="color:#fbbf24;font-weight:700;font-size:15px">${j.tempo}m</div><div style="font-size:10px;color:#6b7280">Tempo médio</div></div>
-        <div><div style="color:${cor};font-weight:700;font-size:15px">${j.area}</div><div style="font-size:10px;color:#6b7280">Área</div></div>
+      <div class="bar-stack sm" style="margin-bottom:10px">
+        <div style="background:${VERM};width:${(a.pro/a.total*100).toFixed(0)}%"></div>
+        <div style="background:${AMARELO};width:${(a.pos/a.total*100).toFixed(0)}%"></div>
+        <div style="background:${VERDE};width:${(a.rem/a.total*100).toFixed(0)}%"></div>
       </div>
-      <div style="display:flex;gap:8px">
-        <span style="font-size:10px;padding:3px 9px;border-radius:99px;background:${vel[1]}18;color:${vel[1]};border:1px solid ${vel[1]}30;font-weight:700">${vel[0]}</span>
-        <span style="font-size:10px;padding:3px 9px;border-radius:99px;background:${fav[1]}18;color:${fav[1]};border:1px solid ${fav[1]}30;font-weight:700">${fav[0]}</span>
+      <div class="adv-stats">
+        <div><div class="adv-stat-val" style="color:${VERM}">${a.pro}</div><div class="adv-stat-lab">Provável</div></div>
+        <div><div class="adv-stat-val" style="color:${AMARELO}">${a.pos}</div><div class="adv-stat-lab">Possível</div></div>
+        <div><div class="adv-stat-val" style="color:${VERDE}">${a.rem}</div><div class="adv-stat-lab">Remoto</div></div>
       </div>
+      ${a.prov > 0 ? `<div class="adv-prov">R$ ${(a.prov/1e6).toFixed(2)}M em provisão</div>` : '<div style="font-size:11px;color:#6d6e71">Sem provisão ativa</div>'}
     </div>`;
   }).join('');
 
-  destroyChart('juiz-bar');
-  charts['juiz-bar'] = new Chart(document.getElementById('chart-juiz-bar'), {
+  charts['adv-bar'] = new Chart(document.getElementById('c-adv-bar'),{
     type:'bar',
     data:{
-      labels: sorted.map(j=>j.nome.replace('Dra. ','').replace('Dr. ','')),
-      datasets:[{ label:'Taxa Favorável', data:sorted.map(j=>+(j.taxa*100).toFixed(0)), backgroundColor:sorted.map(j=>j.taxa>=.7?'rgba(34,197,94,.8)':j.taxa>=.55?'rgba(245,158,11,.8)':'rgba(239,68,68,.8)'), borderRadius:5 }]
+      labels: ADVS.map(a=>a.n.split(' ')[0]+' '+a.n.split(' ')[1]),
+      datasets:[{ label:'Processos', data:ADVS.map(a=>a.total), backgroundColor:cores.map(c=>c+'cc'), borderRadius:5, borderSkipped:false }]
     },
-    options:{ indexAxis:'y', plugins:{ legend:{display:false}, tooltip:{...tooltipPlugin}}, scales:{ x:{max:100,ticks:{color:'#6b7280',callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.04)'}}, y:{ticks:{color:'#9ca3af'},grid:{display:false}} }}
+    options:{
+      indexAxis:'y',
+      plugins:{legend:{display:false},tooltip:{...TT}},
+      scales:{
+        x:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}},
+        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+      }
+    }
+  });
+
+  const sorted = [...ADVS].sort((a,b)=>b.prov-a.prov);
+  charts['adv-prov'] = new Chart(document.getElementById('c-adv-prov'),{
+    type:'bar',
+    data:{
+      labels: sorted.map(a=>a.n.split(' ')[0]+' '+a.n.split(' ')[1]),
+      datasets:[{ label:'Provisão (R$)', data:sorted.map(a=>a.prov), backgroundColor:VERM+'99', borderRadius:5, borderSkipped:false }]
+    },
+    options:{
+      indexAxis:'y',
+      plugins:{legend:{display:false},tooltip:{...TT,callbacks:{label:ctx=>`R$ ${ctx.parsed.x.toLocaleString('pt-BR',{maximumFractionDigits:0})}`}}},
+      scales:{
+        x:{ticks:{color:CINZA,callback:v=>`R$${(v/1e6).toFixed(1)}M`},grid:{color:'rgba(0,158,219,.07)'}},
+        y:{ticks:{color:'#d1d5db',font:{size:11}},grid:{display:false}}
+      }
+    }
   });
 }
 
 // ══════════════════════════════════════════════════════════
-// ÁREAS
+// EQUIPES
 // ══════════════════════════════════════════════════════════
-function renderAreas() {
-  const sorted = [...AREAS].sort((a,b)=>b.total-a.total);
-  const totalG = AREAS.reduce((a,d)=>a+d.total,0);
+function renderEquipes(){
+  dc('equipe-pizza'); dc('equipe-risco');
 
-  document.getElementById('area-cards').innerHTML = sorted.map(d => {
-    const taxaP = (d.proc/d.total*100);
-    const cor = taxaP>=55?'#22c55e':taxaP>=45?'#f59e0b':'#ef4444';
-    return `<div class="area-card">
-      <div style="font-size:24px;margin-bottom:6px">${d.icon}</div>
-      <div style="font-weight:700;font-size:13px">${d.a}</div>
-      <div style="font-size:24px;font-weight:900;color:#60a5fa;margin-top:4px">${d.total.toLocaleString('pt-BR')}</div>
-      <div style="font-size:11px;color:#6b7280;margin-bottom:8px">${(d.total/totalG*100).toFixed(1)}% do total</div>
-      <div class="bar-stack sm">
-        <div style="background:#22c55e;width:${(d.proc/d.total*100).toFixed(0)}%"></div>
-        <div style="background:#f59e0b;width:4%"></div>
-        <div style="background:#ef4444;width:${(d.imp/d.total*100).toFixed(0)}%"></div>
-        <div style="background:#3b82f6;width:${(d.andam/d.total*100).toFixed(0)}%"></div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:${cor};font-weight:700">${taxaP.toFixed(0)}%</span><span style="color:#6b7280">êxito</span></div>
-    </div>`;
-  }).join('');
-
-  document.getElementById('area-detail').innerHTML = sorted.map(d => {
-    const taxaP = (d.proc/d.total*100);
-    const cor = taxaP>=55?'#22c55e':taxaP>=45?'#f59e0b':'#ef4444';
-    return `<div style="margin-bottom:12px">
-      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
-        <span style="color:#d1d5db;font-weight:500">${d.icon} ${d.a}</span>
-        <div style="display:flex;gap:10px"><span style="color:#22c55e">${d.proc} proc.</span><span style="color:#ef4444">${d.imp} imp.</span><span style="color:${cor};font-weight:700">${taxaP.toFixed(0)}%</span></div>
-      </div>
-      <div class="bar-stack sm">
-        <div style="background:#22c55e;width:${(d.proc/d.total*100).toFixed(0)}%"></div>
-        <div style="background:#f59e0b;width:4%"></div>
-        <div style="background:#ef4444;width:${(d.imp/d.total*100).toFixed(0)}%"></div>
-        <div style="background:#3b82f6;width:${(d.andam/d.total*100).toFixed(0)}%"></div>
-      </div>
-    </div>`;
-  }).join('');
-
-  destroyChart('areas-radar');
-  charts['areas-radar'] = new Chart(document.getElementById('chart-areas-radar'), {
-    type:'radar',
+  charts['equipe-pizza'] = new Chart(document.getElementById('c-equipe-pizza'),{
+    type:'doughnut',
     data:{
-      labels: AREAS.map(d=>d.a),
-      datasets:[{ label:'% Êxito', data:AREAS.map(d=>+(d.proc/d.total*100).toFixed(0)), backgroundColor:'rgba(34,197,94,.15)', borderColor:'#22c55e', borderWidth:2, pointBackgroundColor:'#22c55e', pointRadius:4 }]
+      labels:['Bruna Soares','Brunna Louise','Marina'],
+      datasets:[{ data:[828,796,692], backgroundColor:[AZUL,ROXO,AZUL3], borderWidth:3, borderColor:'#0d1929', hoverOffset:6 }]
     },
-    options:{ plugins:{ legend:{display:false}, tooltip:{...tooltipPlugin}}, scales:{ r:{ angleLines:{color:'rgba(255,255,255,.07)'}, grid:{color:'rgba(255,255,255,.07)'}, ticks:{color:'#6b7280',backdropColor:'transparent',font:{size:9}}, pointLabels:{color:'#9ca3af',font:{size:11}}, suggestedMin:30, suggestedMax:70 }}}
+    options:{ plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT}}, cutout:'60%' }
+  });
+
+  charts['equipe-risco'] = new Chart(document.getElementById('c-equipe-risco'),{
+    type:'bar',
+    data:{
+      labels:['Bruna Soares','Brunna Louise','Marina'],
+      datasets:[
+        { label:'Provável', data:[210,195,198], backgroundColor:VERM+'cc', borderRadius:3 },
+        { label:'Possível', data:[490,475,431], backgroundColor:AMARELO+'cc', borderRadius:3 },
+        { label:'Remoto',   data:[55,60,43],   backgroundColor:VERDE+'cc', borderRadius:3 },
+      ]
+    },
+    options:{
+      plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10}}, tooltip:{...TT}},
+      scales:{
+        x:{stacked:true,ticks:{color:CINZA},grid:{display:false}},
+        y:{stacked:true,ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+      }
+    }
   });
 }
 
 // ══════════════════════════════════════════════════════════
-// TIMELINE
+// EVOLUÇÃO
 // ══════════════════════════════════════════════════════════
-function renderTimeline() {
-  destroyChart('t-area'); destroyChart('t-bar'); destroyChart('t-valor');
-  const labels = MENSAL.map(m=>m.m);
+function renderEvolucao(){
+  dc('evolucao'); dc('anual'); dc('media');
 
-  charts['t-area'] = new Chart(document.getElementById('chart-timeline-area'), {
-    type:'line',
-    data:{
-      labels,
-      datasets:[
-        { label:'Novos', data:MENSAL.map(m=>m.n), borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,.12)', fill:true, tension:.4, pointRadius:3 },
-        { label:'Encerrados', data:MENSAL.map(m=>m.e), borderColor:'#6b7280', backgroundColor:'rgba(107,114,128,.08)', fill:true, tension:.4, pointRadius:3 },
-      ]
-    },
-    options:{ plugins:{ legend:{ position:'bottom', labels:{padding:14,boxWidth:10,font:{size:11}}}, tooltip:{...tooltipPlugin}}, scales:{ x:{ticks:{color:'#6b7280',font:{size:10},maxRotation:45},grid:{color:'rgba(255,255,255,.04)'}}, y:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.04)'}} }}
-  });
+  // cores por ano (gradiente visual)
+  const corMes = m => {
+    if(m.includes('23')) return AZUL3+'bb';
+    if(m.includes('24')) return AZUL+'bb';
+    if(m.includes('25')) return ROXO+'bb';
+    return VERDE+'bb';
+  };
 
-  charts['t-bar'] = new Chart(document.getElementById('chart-timeline-bar'), {
+  charts['evolucao'] = new Chart(document.getElementById('c-evolucao'),{
     type:'bar',
     data:{
-      labels,
+      labels: MENSAL_DATA.map(m=>m.m),
       datasets:[
-        { label:'Procedentes',   data:MENSAL.map(m=>m.p), backgroundColor:'rgba(34,197,94,.8)',  borderRadius:3 },
-        { label:'Improcedentes', data:MENSAL.map(m=>m.i), backgroundColor:'rgba(239,68,68,.7)',  borderRadius:3 },
-        { label:'Acordos',       data:MENSAL.map(m=>m.a), backgroundColor:'rgba(168,85,247,.7)', borderRadius:3 },
+        { type:'bar', label:'Processos', data:MENSAL_DATA.map(m=>m.n), backgroundColor:MENSAL_DATA.map(m=>corMes(m.m)), borderRadius:3, borderSkipped:false },
+        { type:'line', label:'Média móvel', data:MENSAL_DATA.map((_,i,a)=>{
+          const s=a.slice(Math.max(0,i-2),i+3); return +(s.reduce((t,x)=>t+x.n,0)/s.length).toFixed(0);
+        }), borderColor:AZUL, backgroundColor:'transparent', borderWidth:2, pointRadius:0, tension:.4 },
       ]
     },
-    options:{ plugins:{ legend:{ position:'bottom', labels:{padding:12,boxWidth:10,font:{size:11}}}, tooltip:{...tooltipPlugin}}, scales:{ x:{ticks:{color:'#9ca3af',font:{size:9},maxRotation:45},grid:{display:false}}, y:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.04)'}} }}
+    options:{
+      plugins:{ legend:{position:'bottom',labels:{padding:14,boxWidth:10,filter:i=>i.text!=='Processos'||true}}, tooltip:{...TT} },
+      scales:{
+        x:{ticks:{color:CINZA,font:{size:9},maxRotation:45},grid:{display:false}},
+        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+      }
+    }
   });
 
-  charts['t-valor'] = new Chart(document.getElementById('chart-timeline-valor'), {
+  charts['anual'] = new Chart(document.getElementById('c-anual'),{
+    type:'bar',
+    data:{
+      labels: ANUAL_DATA.map(d=>d.a),
+      datasets:[{ label:'Processos', data:ANUAL_DATA.map(d=>d.n),
+        backgroundColor:[CINZA+'55',CINZA+'55',CINZA+'55',AZUL3+'99',AZUL2+'99',AZUL+'bb',AZUL+'ee',ROXO+'ee',VERDE+'cc'],
+        borderRadius:6, borderSkipped:false }]
+    },
+    options:{
+      plugins:{legend:{display:false},tooltip:{...TT}},
+      scales:{
+        x:{ticks:{color:CINZA},grid:{display:false}},
+        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+      }
+    }
+  });
+
+  const mediasAnuais = [
+    { a:'2023', med:15.4 }, { a:'2024', med:47.1 }, { a:'2025', med:62.1 }, { a:'2026*', med:89.2 }
+  ];
+  charts['media'] = new Chart(document.getElementById('c-media'),{
     type:'line',
     data:{
-      labels,
-      datasets:[{ label:'R$ Valor (M)', data:MENSAL.map(m=>m.v), borderColor:'#f59e0b', backgroundColor:'rgba(245,158,11,.12)', fill:true, tension:.4, pointRadius:3, pointBackgroundColor:'#f59e0b' }]
+      labels: mediasAnuais.map(d=>d.a),
+      datasets:[{ label:'Média mensal', data:mediasAnuais.map(d=>d.med),
+        borderColor:AZUL, backgroundColor:'rgba(0,158,219,.08)', fill:true,
+        borderWidth:3, pointBackgroundColor:AZUL, pointRadius:6, tension:.4 }]
     },
-    options:{ plugins:{ legend:{display:false}, tooltip:{...tooltipPlugin, callbacks:{label: ctx=>`R$ ${ctx.parsed.y.toFixed(1)}M`}}}, scales:{ x:{ticks:{color:'#6b7280',font:{size:9},maxRotation:45},grid:{color:'rgba(255,255,255,.04)'}}, y:{ticks:{color:'#6b7280',callback:v=>`R$${v}M`},grid:{color:'rgba(255,255,255,.04)'}} }}
+    options:{
+      plugins:{legend:{display:false},tooltip:{...TT}},
+      scales:{
+        x:{ticks:{color:CINZA},grid:{display:false}},
+        y:{ticks:{color:CINZA},grid:{color:'rgba(0,158,219,.07)'}}
+      }
+    }
   });
 }
 
