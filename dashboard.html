@@ -1,957 +1,951 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>FIUS · Jurimetria & Predição</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-<script src="https://unpkg.com/recharts@2.10.0/umd/Recharts.js"></script>
-<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
 <style>
-  * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
-  body { background: #030712; color: white; margin: 0; }
-  ::-webkit-scrollbar { width: 5px; height: 5px; }
-  ::-webkit-scrollbar-track { background: #111827; }
-  ::-webkit-scrollbar-thumb { background: #374151; border-radius: 99px; }
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+body{background:#030712;color:#f9fafb;min-height:100vh;display:flex}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-track{background:#111827}::-webkit-scrollbar-thumb{background:#374151;border-radius:99px}
 
-  .glass {
-    background: rgba(255,255,255,0.04);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.08);
-  }
-  .glass-blue {
-    background: rgba(38,81,255,0.12);
-    border: 1px solid rgba(38,81,255,0.25);
-  }
-  .card-hover { transition: all .18s ease; }
-  .card-hover:hover { transform: translateY(-2px); border-color: rgba(80,123,255,.4) !important; }
-  .gradient-text {
-    background: linear-gradient(135deg,#60a5fa,#a78bfa,#34d399);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-  }
-  @keyframes pulse2 { 0%,100%{opacity:1} 50%{opacity:.4} }
-  .pulse-dot { animation: pulse2 1.5s ease-in-out infinite; }
+/* layout */
+#sidebar{width:210px;min-height:100vh;background:rgba(255,255,255,.03);border-right:1px solid rgba(255,255,255,.07);display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:0;height:100vh}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden}
+#topbar{background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.06);padding:10px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+#content{flex:1;overflow-y:auto;padding:24px}
 
-  .nav-btn {
-    display: flex; align-items: center; gap: 10px;
-    padding: 9px 14px; border-radius: 10px;
-    font-size: 13px; font-weight: 500; width: 100%;
-    text-align: left; cursor: pointer; border: none;
-    transition: all .15s ease; color: #9ca3af;
-    background: transparent;
-  }
-  .nav-btn:hover { color: white; background: rgba(255,255,255,0.05); }
-  .nav-btn.active {
-    color: #93c5fd;
-    background: rgba(38,81,255,0.2);
-    border: 1px solid rgba(80,123,255,0.3);
-  }
+/* sidebar */
+.logo{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.logo-name{font-size:22px;font-weight:900;background:linear-gradient(135deg,#60a5fa,#a78bfa,#34d399);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.logo-sub{font-size:11px;color:#6b7280;margin-top:2px}
+nav{flex:1;padding:10px 8px}
+.nav-btn{display:flex;align-items:center;gap:10px;padding:9px 14px;border-radius:10px;font-size:13px;font-weight:500;width:100%;text-align:left;cursor:pointer;border:none;background:transparent;color:#9ca3af;transition:all .15s;margin-bottom:2px}
+.nav-btn:hover{color:white;background:rgba(255,255,255,.06)}
+.nav-btn.active{color:#93c5fd;background:rgba(38,81,255,.2);border:1px solid rgba(80,123,255,.3)}
+.nav-icon{font-size:16px;width:20px;text-align:center}
+.model-box{margin:12px;border-radius:10px;padding:12px;background:rgba(38,81,255,.12);border:1px solid rgba(38,81,255,.25)}
+.model-box .model-title{font-size:11px;font-weight:700;color:#93c5fd;margin-bottom:2px}
+.model-box .model-sub{font-size:11px;color:#6b7280}
+.model-box .model-status{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:11px;color:#22c55e;font-weight:600}
+.pulse{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-  .kpi-card {
-    border-radius: 14px; padding: 20px;
-    transition: all .18s ease;
-  }
-  .kpi-card:hover { transform: translateY(-2px); }
+/* topbar */
+.top-title{font-size:14px;font-weight:600;color:white}
+.top-sep{color:#374151;margin:0 8px}
+.top-sub{font-size:12px;color:#6b7280}
+.badge{border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
+.badge-blue{background:rgba(38,81,255,.15);border:1px solid rgba(80,123,255,.25);color:#93c5fd}
+.badge-dark{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);color:#9ca3af}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse 1.5s ease-in-out infinite;flex-shrink:0}
 
-  .tag {
-    font-size: 11px; padding: 2px 8px; border-radius: 99px;
-    font-weight: 600; display: inline-block;
-  }
+/* cards */
+.glass{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px}
+.card-hover{transition:transform .18s,border-color .18s;cursor:pointer}
+.card-hover:hover{transform:translateY(-2px);border-color:rgba(80,123,255,.4)!important}
 
-  .prob-bar-wrap { height: 6px; background:#1f2937; border-radius:99px; overflow:hidden; }
-  .prob-bar-fill { height:100%; border-radius:99px; transition:width .4s ease; }
+/* kpi grid */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.kpi{border-radius:14px;padding:18px 20px;border:1px solid;transition:transform .18s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:#9ca3af;margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start}
+.kpi-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.kpi-value{font-size:28px;font-weight:900;margin-bottom:4px}
+.kpi-sub{font-size:11px;color:#6b7280}
+.kpi-trend{font-size:11px;font-weight:700;margin-left:6px}
+
+/* section header */
+.sec-title{font-size:24px;font-weight:900;margin-bottom:4px}
+.sec-sub{font-size:13px;color:#6b7280;margin-bottom:22px}
+
+/* chart row */
+.chart-row{display:grid;gap:16px;margin-bottom:16px}
+.chart-row.two{grid-template-columns:1fr 1fr}
+.chart-row.three{grid-template-columns:1fr 1fr 1fr}
+.chart-box{border-radius:14px;padding:20px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.chart-box-title{font-size:15px;font-weight:700;margin-bottom:3px}
+.chart-box-sub{font-size:12px;color:#6b7280;margin-bottom:16px}
+
+/* bar visual */
+.bar-stack{display:flex;height:8px;border-radius:99px;overflow:hidden;gap:2px}
+.bar-stack.sm{height:5px}
+
+/* tables */
+.table-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.table-rank{font-size:11px;color:#4b5563;width:18px;font-weight:700}
+.table-label{font-size:13px;color:#d1d5db;font-weight:500}
+.table-bar{flex:1;height:22px;background:#1f2937;border-radius:7px;overflow:hidden;display:flex}
+.table-num{font-size:13px;font-weight:700;color:white;width:44px;text-align:right}
+.table-pct{font-size:11px;font-weight:700;color:#22c55e;width:32px;text-align:right}
+
+/* cliente cards */
+.cli-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:16px}
+.cli-card{border-radius:14px;padding:18px;cursor:pointer;transition:all .18s;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.cli-card:hover{transform:translateY(-2px)}
+.cli-card.selected{background:rgba(38,81,255,.1);border-color:rgba(80,123,255,.5)}
+.cli-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.cli-name{font-size:14px;font-weight:700;line-height:1.3}
+.cli-tag{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700;margin-top:5px}
+.cli-num{font-size:24px;font-weight:900;text-align:right}
+.cli-numsub{font-size:11px;color:#6b7280;text-align:right}
+.cli-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center;margin:10px 0}
+.cli-stat-val{font-size:15px;font-weight:700}
+.cli-stat-lab{font-size:10px;color:#6b7280}
+.cli-footer{border-top:1px solid rgba(255,255,255,.05);padding-top:10px;display:flex;justify-content:space-between}
+.cli-footer-item{text-align:center}
+.cli-footer-lab{font-size:10px;color:#6b7280;margin-bottom:2px}
+.cli-footer-val{font-size:12px;font-weight:700}
+.cli-estados{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
+.cli-estado{font-size:10px;background:#1f2937;color:#9ca3af;padding:1px 6px;border-radius:4px}
+
+/* processo cards */
+.proc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.proc-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
+.proc-card:hover{transform:translateY(-2px)}
+.proc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}
+.proc-num{font-size:10px;color:#6b7280;font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.proc-title{font-size:13px;font-weight:700;margin-top:3px;line-height:1.3}
+.proc-risco{font-size:10px;padding:3px 10px;border-radius:99px;font-weight:700;flex-shrink:0}
+.proc-meta{display:flex;gap:10px;font-size:11px;color:#9ca3af;flex-wrap:wrap;margin-bottom:6px}
+.proc-resultado{font-weight:700;margin-left:auto}
+.proc-detail{font-size:11px;color:#6b7280;margin-bottom:10px}
+.proc-prob-label{display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px}
+.proc-prob-bar{height:6px;background:#1f2937;border-radius:99px;overflow:hidden}
+.proc-prob-fill{height:100%;border-radius:99px;transition:width .4s}
+.proc-tags{display:flex;gap:5px;margin-top:10px;flex-wrap:wrap}
+.proc-tag{font-size:10px;background:#1f2937;color:#9ca3af;padding:2px 7px;border-radius:5px;border:1px solid rgba(255,255,255,.05)}
+
+/* juiz cards */
+.juiz-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.juiz-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
+.juiz-card:hover{transform:translateY(-2px)}
+
+/* insights */
+.insight-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.insight-card{border-radius:10px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;gap:12px}
+.insight-icon{font-size:22px;flex-shrink:0}
+.insight-tag{font-size:10px;padding:2px 8px;border-radius:99px;font-weight:700;margin-left:6px}
+.insight-body{font-size:12px;color:#9ca3af;margin-top:4px;line-height:1.5}
+
+/* fator bars */
+.fator-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.fator-label{font-size:12px;color:#d1d5db;width:185px}
+.fator-bar-wrap{flex:1;height:6px;background:#1f2937;border-radius:99px;overflow:hidden}
+.fator-bar-fill{height:100%;background:#3b82f6;border-radius:99px}
+.fator-pct{font-size:12px;font-weight:700;color:#60a5fa;width:28px;text-align:right}
+
+/* risco row */
+.risco-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.risco-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.risco-label{font-size:13px;color:#d1d5db;width:65px}
+.risco-bar-wrap{flex:1;height:6px;background:#1f2937;border-radius:99px;overflow:hidden}
+.risco-bar-fill{height:100%;border-radius:99px}
+.risco-num{font-size:12px;font-weight:700;color:white;width:36px;text-align:right}
+.risco-pct{font-size:11px;color:#6b7280;width:28px;text-align:right}
+
+/* filter btns */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap}
+.filter-btn{padding:6px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#9ca3af;transition:all .15s}
+.filter-btn:hover{color:white;background:rgba(255,255,255,.1)}
+.filter-btn.active{background:#2563eb;color:white;border-color:#2563eb}
+
+/* detail panel */
+.detail-panel{border-radius:14px;padding:22px;background:rgba(38,81,255,.07);border:1px solid rgba(80,123,255,.2);margin-bottom:16px}
+.detail-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+.detail-item{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:14px}
+.detail-item-label{font-size:11px;color:#6b7280;margin-bottom:4px}
+.detail-item-val{font-size:20px;font-weight:900}
+
+/* area cards */
+.area-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.area-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
+.area-card:hover{transform:translateY(-2px)}
+
+/* legend */
+.legend{display:flex;gap:14px;font-size:11px;color:#6b7280;margin-top:10px;flex-wrap:wrap}
+.legend-item{display:flex;align-items:center;gap:5px}
+.legend-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+/* estado top cards */
+.estado-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.estado-card{border-radius:12px;padding:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);transition:transform .18s}
+.estado-card:hover{transform:translateY(-2px)}
+
+/* hidden */
+.view{display:none}.view.active{display:block}
+
+/* model header box */
+.model-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px}
+.model-accent{border-radius:12px;padding:12px 20px;text-align:center;background:rgba(38,81,255,.12);border:1px solid rgba(38,81,255,.25)}
+.model-accent-val{font-size:28px;font-weight:900;color:#93c5fd}
+.model-accent-sub{font-size:11px;color:#6b7280}
+.model-2col{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.model-col-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#6b7280;margin-bottom:14px}
+
+/* fatores explainer */
+.fator-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.fator-card{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:12px}
+.fator-strip{height:36px;width:5px;border-radius:99px;background:#3b82f6;flex-shrink:0}
+.fator-card-title{font-size:12px;font-weight:700}
+.fator-card-pct{font-size:12px;color:#60a5fa;font-weight:700}
 </style>
 </head>
 <body>
-<div id="root"></div>
 
-<script type="text/babel">
-const { useState, useMemo } = React;
-const {
-  BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell,
-  PieChart, Pie, Legend, AreaChart, Area, ComposedChart, Line, CartesianGrid,
-  RadarChart, PolarGrid, PolarAngleAxis, Radar, ScatterChart, Scatter, ReferenceLine
-} = Recharts;
+<!-- SIDEBAR -->
+<div id="sidebar">
+  <div class="logo">
+    <div class="logo-name">FIUS</div>
+    <div class="logo-sub">Jurimetria & Predição</div>
+  </div>
+  <nav>
+    <button class="nav-btn active" data-view="overview"><span class="nav-icon">◈</span>Visão Geral</button>
+    <button class="nav-btn" data-view="clientes"><span class="nav-icon">⬡</span>Clientes</button>
+    <button class="nav-btn" data-view="predicao"><span class="nav-icon">⚡</span>Predição IA</button>
+    <button class="nav-btn" data-view="estados"><span class="nav-icon">🗺</span>Por Estado</button>
+    <button class="nav-btn" data-view="juizes"><span class="nav-icon">⚖</span>Juízes</button>
+    <button class="nav-btn" data-view="areas"><span class="nav-icon">§</span>Áreas</button>
+    <button class="nav-btn" data-view="timeline"><span class="nav-icon">↗</span>Evolução</button>
+  </nav>
+  <div class="model-box">
+    <div class="model-title">FIUS-Pred v2.4</div>
+    <div class="model-sub">Modelo IA ativo</div>
+    <div class="model-status"><span class="pulse"></span>84,7% acurácia</div>
+  </div>
+</div>
 
-// ────────────────────────── DATA ──────────────────────────
+<!-- MAIN -->
+<div id="main">
+  <div id="topbar">
+    <div style="display:flex;align-items:center">
+      <span class="top-title" id="topbar-title">Visão Geral</span>
+      <span class="top-sep">·</span>
+      <span class="top-sub">FIUS · Jurimetria & Predição</span>
+    </div>
+    <div style="display:flex;gap:10px">
+      <div class="badge badge-blue"><span class="badge-dot"></span>3.001 processos</div>
+      <div class="badge badge-dark">Atualizado: <strong style="color:white;margin-left:4px">Jun 2025</strong></div>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ═══════════════ VISÃO GERAL ═══════════════ -->
+    <div class="view active" id="view-overview">
+      <div class="sec-title">Visão Geral</div>
+      <div class="sec-sub">Painel consolidado · Todos os clientes · Dados atualizados em Junho/2025</div>
+
+      <div class="kpi-grid">
+        <div class="kpi" style="border-color:rgba(96,165,250,.3)">
+          <div class="kpi-label">Total de Processos<div class="kpi-icon" style="background:rgba(96,165,250,.15)">§</div></div>
+          <div class="kpi-value" style="color:#60a5fa">3.001</div>
+          <div class="kpi-sub">112 novos nos últimos 30 dias <span class="kpi-trend" style="color:#22c55e">↑ +8,2%</span></div>
+        </div>
+        <div class="kpi" style="border-color:rgba(34,211,238,.3)">
+          <div class="kpi-label">Processos em MG<div class="kpi-icon" style="background:rgba(34,211,238,.15)">🗺</div></div>
+          <div class="kpi-value" style="color:#22d3ee">1.024</div>
+          <div class="kpi-sub">34,1% do total</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(34,197,94,.3)">
+          <div class="kpi-label">Taxa de Êxito Global<div class="kpi-icon" style="background:rgba(34,197,94,.15)">✓</div></div>
+          <div class="kpi-value" style="color:#22c55e">58,7%</div>
+          <div class="kpi-sub">1.045 procedentes <span class="kpi-trend" style="color:#22c55e">↑ +2,3pp</span></div>
+        </div>
+        <div class="kpi" style="border-color:rgba(239,68,68,.3)">
+          <div class="kpi-label">Improcedentes<div class="kpi-icon" style="background:rgba(239,68,68,.15)">✗</div></div>
+          <div class="kpi-value" style="color:#ef4444">962</div>
+          <div class="kpi-sub">32,1% dos casos</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(245,158,11,.3)">
+          <div class="kpi-label">Valor Total em Risco<div class="kpi-icon" style="background:rgba(245,158,11,.15)">⚠</div></div>
+          <div class="kpi-value" style="color:#f59e0b">R$ 199,2M</div>
+          <div class="kpi-sub">Exposição financeira ativa</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(34,197,94,.3)">
+          <div class="kpi-label">Valor Recuperado<div class="kpi-icon" style="background:rgba(34,197,94,.15)">↗</div></div>
+          <div class="kpi-value" style="color:#22c55e">R$ 102,8M</div>
+          <div class="kpi-sub">Êxito financeiro total <span class="kpi-trend" style="color:#22c55e">↑ +12,1%</span></div>
+        </div>
+        <div class="kpi" style="border-color:rgba(168,85,247,.3)">
+          <div class="kpi-label">Tempo Médio<div class="kpi-icon" style="background:rgba(168,85,247,.15)">⏱</div></div>
+          <div class="kpi-value" style="color:#a855f7">487 dias</div>
+          <div class="kpi-sub">Da distribuição à decisão</div>
+        </div>
+        <div class="kpi" style="border-color:rgba(34,211,238,.3)">
+          <div class="kpi-label">Clientes Ativos<div class="kpi-icon" style="background:rgba(34,211,238,.15)">⬡</div></div>
+          <div class="kpi-value" style="color:#22d3ee">6</div>
+          <div class="kpi-sub">3.001 processos gerenciados</div>
+        </div>
+      </div>
+
+      <div class="chart-row two">
+        <div class="chart-box">
+          <div class="chart-box-title">Distribuição de Resultados</div>
+          <div class="chart-box-sub">Proporção dos 3.001 processos</div>
+          <canvas id="chart-pizza" height="220"></canvas>
+          <div style="text-align:center;margin-top:8px"><span style="font-size:22px;font-weight:900;color:#22c55e">58,7%</span><span style="font-size:12px;color:#6b7280;margin-left:6px">de êxito geral</span></div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-box-title">Processos por Área do Direito</div>
+          <div class="chart-box-sub">Procedentes vs Improcedentes</div>
+          <canvas id="chart-areas-bar" height="260"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-box" style="margin-bottom:16px">
+        <div class="model-header">
+          <div>
+            <div class="chart-box-title" style="margin-bottom:0">⚡ Modelo de Predição · FIUS-Pred v2.4</div>
+            <div class="chart-box-sub" style="margin-bottom:0">Acurácia de 84,7% · 2.758 processos analisados</div>
+          </div>
+          <div class="model-accent">
+            <div class="model-accent-val">84,7%</div>
+            <div class="model-accent-sub">Acurácia</div>
+          </div>
+        </div>
+        <div class="model-2col">
+          <div>
+            <div class="model-col-title">Distribuição de Risco</div>
+            <div class="risco-row"><div class="risco-dot" style="background:#22c55e"></div><div class="risco-label">Baixo</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#22c55e;width:26%"></div></div><div class="risco-num">721</div><div class="risco-pct">26%</div></div>
+            <div class="risco-row"><div class="risco-dot" style="background:#f59e0b"></div><div class="risco-label">Médio</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#f59e0b;width:40%"></div></div><div class="risco-num">1.089</div><div class="risco-pct">40%</div></div>
+            <div class="risco-row"><div class="risco-dot" style="background:#ef4444"></div><div class="risco-label">Alto</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#ef4444;width:26%"></div></div><div class="risco-num">712</div><div class="risco-pct">26%</div></div>
+            <div class="risco-row"><div class="risco-dot" style="background:#a855f7"></div><div class="risco-label">Crítico</div><div class="risco-bar-wrap"><div class="risco-bar-fill" style="background:#a855f7;width:8%"></div></div><div class="risco-num">236</div><div class="risco-pct">8%</div></div>
+          </div>
+          <div>
+            <div class="model-col-title">Fatores de Impacto no Resultado</div>
+            <div class="fator-row"><div class="fator-label">Histórico do Juiz</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:84%"></div></div><div class="fator-pct">28%</div></div>
+            <div class="fator-row"><div class="fator-label">Jurisprudência do Tribunal</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:72%"></div></div><div class="fator-pct">24%</div></div>
+            <div class="fator-row"><div class="fator-label">Área do Direito</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:54%"></div></div><div class="fator-pct">18%</div></div>
+            <div class="fator-row"><div class="fator-label">Valor da Causa</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:42%"></div></div><div class="fator-pct">14%</div></div>
+            <div class="fator-row"><div class="fator-label">Instância</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:27%"></div></div><div class="fator-pct">9%</div></div>
+            <div class="fator-row"><div class="fator-label">Tempo de Tramitação</div><div class="fator-bar-wrap"><div class="fator-bar-fill" style="width:21%"></div></div><div class="fator-pct">7%</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ CLIENTES ═══════════════ -->
+    <div class="view" id="view-clientes">
+      <div class="sec-title">Clientes</div>
+      <div class="sec-sub">6 clientes · 3.001 processos totais</div>
+      <div class="cli-grid" id="cli-cards"></div>
+      <div class="detail-panel" id="cli-detail"></div>
+      <div class="chart-box">
+        <div class="chart-box-title">Comparativo de Resultados por Cliente</div>
+        <div class="chart-box-sub">Procedentes · Improcedentes · Em Andamento · Acordos</div>
+        <canvas id="chart-cli-bar" height="220"></canvas>
+      </div>
+    </div>
+
+    <!-- ═══════════════ PREDIÇÃO ═══════════════ -->
+    <div class="view" id="view-predicao">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+        <div>
+          <div class="sec-title">⚡ Predição por IA</div>
+          <div class="sec-sub" style="margin-bottom:0">FIUS-Pred v2.4 · 84,7% de acurácia · 2.758 processos analisados</div>
+        </div>
+        <div class="model-accent" style="margin-top:4px">
+          <div class="model-accent-val">84,7%</div>
+          <div class="model-accent-sub">Acurácia</div>
+        </div>
+      </div>
+
+      <div class="chart-box" style="margin:20px 0;border-color:rgba(80,123,255,.2)">
+        <div class="chart-box-title" style="margin-bottom:12px">Como a IA Calcula a Probabilidade</div>
+        <div class="fator-cards">
+          <div class="fator-card"><div class="fator-strip" style="opacity:1"></div><div><div class="fator-card-title">Histórico do Juiz</div><div class="fator-card-pct">28% de peso</div></div></div>
+          <div class="fator-card"><div class="fator-strip" style="opacity:.85"></div><div><div class="fator-card-title">Jurisprudência</div><div class="fator-card-pct">24% de peso</div></div></div>
+          <div class="fator-card"><div class="fator-strip" style="opacity:.65"></div><div><div class="fator-card-title">Área do Direito</div><div class="fator-card-pct">18% de peso</div></div></div>
+          <div class="fator-card"><div class="fator-strip" style="opacity:.5"></div><div><div class="fator-card-title">Valor da Causa</div><div class="fator-card-pct">14% de peso</div></div></div>
+          <div class="fator-card"><div class="fator-strip" style="opacity:.32"></div><div><div class="fator-card-title">Instância</div><div class="fator-card-pct">9% de peso</div></div></div>
+          <div class="fator-card"><div class="fator-strip" style="opacity:.25"></div><div><div class="fator-card-title">Tempo de Tramitação</div><div class="fator-card-pct">7% de peso</div></div></div>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <div style="font-size:15px;font-weight:700">Processos com Score de Predição</div>
+        <div class="filter-bar" id="proc-filters">
+          <button class="filter-btn active" data-f="todos">Todos</button>
+          <button class="filter-btn" data-f="Baixo">Baixo</button>
+          <button class="filter-btn" data-f="Médio">Médio</button>
+          <button class="filter-btn" data-f="Alto">Alto</button>
+          <button class="filter-btn" data-f="Crítico">Crítico</button>
+        </div>
+      </div>
+      <div class="proc-grid" id="proc-cards"></div>
+
+      <div class="chart-box" style="border-color:rgba(251,191,36,.15)">
+        <div class="chart-box-title" style="display:flex;align-items:center;gap:8px;margin-bottom:14px">💡 Insights Automáticos da IA</div>
+        <div class="insight-grid">
+          <div class="insight-card"><div class="insight-icon">📈</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">Tendência Positiva em Tributário<span class="insight-tag" style="background:rgba(34,197,94,.15);color:#22c55e">Oportunidade</span></div><div class="insight-body">Processos de ICMS com tese da exclusão da base têm 71% de sucesso no TRF1 nos últimos 18 meses.</div></div></div>
+          <div class="insight-card"><div class="insight-icon">⚠️</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">TRT3 Mudança de Perfil<span class="insight-tag" style="background:rgba(245,158,11,.15);color:#f59e0b">Alerta</span></div><div class="insight-body">A 5ª Vara da Dra. Camila Rocha aumentou condenações trabalhistas em 23% no último trimestre.</div></div></div>
+          <div class="insight-card"><div class="insight-icon">🔗</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">34 processos com tese similar<span class="insight-tag" style="background:rgba(96,165,250,.15);color:#60a5fa">Estratégia</span></div><div class="insight-body">Processos de revisão bancária podem ser agrupados para estratégia unificada, potencializando defesa.</div></div></div>
+          <div class="insight-card"><div class="insight-icon">⏰</div><div><div style="display:flex;align-items:center;font-size:13px;font-weight:700">Risco de Prescrição Detectado<span class="insight-tag" style="background:rgba(239,68,68,.15);color:#ef4444">Urgente</span></div><div class="insight-body">3 processos do cliente Agro Cerrado têm prazo de prescrição intercorrente em menos de 60 dias.</div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ ESTADOS ═══════════════ -->
+    <div class="view" id="view-estados">
+      <div class="sec-title">Distribuição por Estado</div>
+      <div class="sec-sub">3.001 processos em 9 estados + outros</div>
+
+      <div class="estado-grid">
+        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">MG</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">1.024</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">Minas Gerais</div><div class="bar-stack sm"><div style="background:#22c55e;width:41%"></div><div style="background:#ef4444;width:37%"></div><div style="background:#3b82f6;width:22%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#22c55e;font-weight:700">41% êxito</span><span style="color:#6b7280">34% do total</span></div></div>
+        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">SP</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">687</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">São Paulo</div><div class="bar-stack sm"><div style="background:#22c55e;width:42%"></div><div style="background:#ef4444;width:37%"></div><div style="background:#3b82f6;width:21%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#22c55e;font-weight:700">42% êxito</span><span style="color:#6b7280">23% do total</span></div></div>
+        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">RJ</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">312</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">Rio de Janeiro</div><div class="bar-stack sm"><div style="background:#22c55e;width:38%"></div><div style="background:#ef4444;width:41%"></div><div style="background:#3b82f6;width:21%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#f59e0b;font-weight:700">38% êxito</span><span style="color:#6b7280">10% do total</span></div></div>
+        <div class="estado-card"><div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="font-size:24px;font-weight:900">GO</span><div style="text-align:right"><div style="font-size:22px;font-weight:900;color:#60a5fa">198</div><div style="font-size:11px;color:#6b7280">processos</div></div></div><div style="font-size:11px;color:#6b7280;margin-bottom:8px">Goiás</div><div class="bar-stack sm"><div style="background:#22c55e;width:39%"></div><div style="background:#ef4444;width:45%"></div><div style="background:#3b82f6;width:16%"></div></div><div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:#f59e0b;font-weight:700">39% êxito</span><span style="color:#6b7280">7% do total</span></div></div>
+      </div>
+
+      <div class="chart-row two">
+        <div class="chart-box">
+          <div class="chart-box-title">Ranking por Volume</div>
+          <div id="estado-ranking" style="margin-top:14px"></div>
+          <div class="legend" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.05)">
+            <div class="legend-item"><div class="legend-dot" style="background:rgba(34,197,94,.7)"></div>Procedentes</div>
+            <div class="legend-item"><div class="legend-dot" style="background:rgba(239,68,68,.6)"></div>Improcedentes</div>
+            <div class="legend-item"><div class="legend-dot" style="background:rgba(59,130,246,.5)"></div>Em Andamento</div>
+          </div>
+        </div>
+        <div class="chart-box">
+          <div class="chart-box-title">Comparativo por Estado</div>
+          <div class="chart-box-sub">Volume por resultado</div>
+          <canvas id="chart-estados-bar" height="320"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ JUÍZES ═══════════════ -->
+    <div class="view" id="view-juizes">
+      <div class="sec-title">Performance de Juízes</div>
+      <div class="sec-sub">8 magistrados mapeados · Baseado em histórico de decisões FIUS</div>
+      <div class="juiz-grid" id="juiz-cards"></div>
+      <div class="chart-box">
+        <div class="chart-box-title">Ranking — Taxa de Decisão Favorável</div>
+        <div class="chart-box-sub">Verde ≥ 70% · Amarelo ≥ 55% · Vermelho &lt; 55%</div>
+        <canvas id="chart-juiz-bar" height="240"></canvas>
+      </div>
+    </div>
+
+    <!-- ═══════════════ ÁREAS ═══════════════ -->
+    <div class="view" id="view-areas">
+      <div class="sec-title">Áreas do Direito</div>
+      <div class="sec-sub">3.362 processos em 8 áreas</div>
+      <div class="area-grid" id="area-cards"></div>
+      <div class="chart-row two">
+        <div class="chart-box">
+          <div class="chart-box-title">Taxa de Êxito por Área</div>
+          <div class="chart-box-sub">% de procedência por matéria</div>
+          <canvas id="chart-areas-radar" height="280"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-box-title">Detalhamento por Área</div>
+          <div id="area-detail" style="margin-top:8px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════ TIMELINE ═══════════════ -->
+    <div class="view" id="view-timeline">
+      <div class="sec-title">Evolução Temporal</div>
+      <div class="sec-sub">Jan/2024 – Jun/2025 · 18 meses de histórico</div>
+
+      <div class="kpi-grid">
+        <div class="kpi" style="border-color:rgba(96,165,250,.3)"><div class="kpi-label">Novos (período)<div class="kpi-icon" style="background:rgba(96,165,250,.15)">↗</div></div><div class="kpi-value" style="color:#60a5fa">1.770</div><div class="kpi-sub">Último mês: 98</div></div>
+        <div class="kpi" style="border-color:rgba(107,114,128,.3)"><div class="kpi-label">Encerrados<div class="kpi-icon" style="background:rgba(107,114,128,.15)">✓</div></div><div class="kpi-value" style="color:#9ca3af">1.382</div><div class="kpi-sub">Último mês: 77</div></div>
+        <div class="kpi" style="border-color:rgba(34,197,94,.3)"><div class="kpi-label">Procedentes<div class="kpi-icon" style="background:rgba(34,197,94,.15)">⚖</div></div><div class="kpi-value" style="color:#22c55e">844</div><div class="kpi-sub">Último mês: 47</div></div>
+        <div class="kpi" style="border-color:rgba(168,85,247,.3)"><div class="kpi-label">Acordos<div class="kpi-icon" style="background:rgba(168,85,247,.15)">🤝</div></div><div class="kpi-value" style="color:#a855f7">67</div><div class="kpi-sub">Último mês: 3</div></div>
+      </div>
+
+      <div class="chart-box" style="margin-bottom:16px">
+        <div class="chart-box-title">Fluxo de Processos</div>
+        <div class="chart-box-sub">Novos distribuídos vs Encerrados por mês</div>
+        <canvas id="chart-timeline-area" height="220"></canvas>
+      </div>
+      <div class="chart-row two">
+        <div class="chart-box">
+          <div class="chart-box-title">Resultado das Decisões por Mês</div>
+          <div class="chart-box-sub">Procedentes · Improcedentes · Acordos</div>
+          <canvas id="chart-timeline-bar" height="240"></canvas>
+        </div>
+        <div class="chart-box">
+          <div class="chart-box-title">Valor em Causas Distribuídas</div>
+          <div class="chart-box-sub">R$ milhões por mês</div>
+          <canvas id="chart-timeline-valor" height="240"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- #content -->
+</div><!-- #main -->
+
+<script>
+// ══════════════════════════════════════════════════════════
+// DATA
+// ══════════════════════════════════════════════════════════
 const CLIENTES = [
-  { id:'c1', nome:'Banco Meridional S.A.', setor:'Financeiro', totalProcessos:847, procedentes:312, improcedentes:298, parciais:87, emAndamento:124, acordos:18, extintos:8, taxaExito:0.63, valorEmRisco:48200000, valorRecuperado:22100000, estados:['MG','SP','RJ'] },
-  { id:'c2', nome:'Construtora Avanço Ltda.', setor:'Construção Civil', totalProcessos:534, procedentes:178, improcedentes:231, parciais:62, emAndamento:49, acordos:11, extintos:3, taxaExito:0.45, valorEmRisco:31500000, valorRecuperado:9800000, estados:['MG','GO','DF'] },
-  { id:'c3', nome:'TechCare Saúde S.A.', setor:'Saúde', totalProcessos:421, procedentes:198, improcedentes:142, parciais:51, emAndamento:22, acordos:7, extintos:1, taxaExito:0.71, valorEmRisco:19700000, valorRecuperado:14200000, estados:['MG','SP','ES'] },
-  { id:'c4', nome:'Agro Cerrado S.A.', setor:'Agronegócio', totalProcessos:289, procedentes:134, improcedentes:98, parciais:31, emAndamento:21, acordos:4, extintos:1, taxaExito:0.57, valorEmRisco:67300000, valorRecuperado:38900000, estados:['MG','MT','MS'] },
-  { id:'c5', nome:'Distribuidora VitaLog Ltda.', setor:'Logística', totalProcessos:198, procedentes:82, improcedentes:74, parciais:22, emAndamento:18, acordos:2, extintos:0, taxaExito:0.52, valorEmRisco:8400000, valorRecuperado:4100000, estados:['MG','SP','PR'] },
-  { id:'c6', nome:'Metalúrgica Triunfo S.A.', setor:'Indústria', totalProcessos:312, procedentes:141, improcedentes:119, parciais:38, emAndamento:9, acordos:5, extintos:0, taxaExito:0.58, valorEmRisco:24100000, valorRecuperado:13700000, estados:['MG','SP'] },
+  { id:'c1', nome:'Banco Meridional S.A.', setor:'Financeiro', total:847, proc:312, imp:298, parcial:87, andam:124, acordos:18, taxa:0.63, risco:48.2, recup:22.1, estados:['MG','SP','RJ'] },
+  { id:'c2', nome:'Construtora Avanço Ltda.', setor:'Construção Civil', total:534, proc:178, imp:231, parcial:62, andam:49, acordos:11, taxa:0.45, risco:31.5, recup:9.8, estados:['MG','GO','DF'] },
+  { id:'c3', nome:'TechCare Saúde S.A.', setor:'Saúde', total:421, proc:198, imp:142, parcial:51, andam:22, acordos:7, taxa:0.71, risco:19.7, recup:14.2, estados:['MG','SP','ES'] },
+  { id:'c4', nome:'Agro Cerrado S.A.', setor:'Agronegócio', total:289, proc:134, imp:98, parcial:31, andam:21, acordos:4, taxa:0.57, risco:67.3, recup:38.9, estados:['MG','MT','MS'] },
+  { id:'c5', nome:'Distribuidora VitaLog Ltda.', setor:'Logística', total:198, proc:82, imp:74, parcial:22, andam:18, acordos:2, taxa:0.52, risco:8.4, recup:4.1, estados:['MG','SP','PR'] },
+  { id:'c6', nome:'Metalúrgica Triunfo S.A.', setor:'Indústria', total:312, proc:141, imp:119, parcial:38, andam:9, acordos:5, taxa:0.58, risco:24.1, recup:13.7, estados:['MG','SP'] },
 ];
+const SETOR_COR = { 'Financeiro':'#60a5fa','Construção Civil':'#fbbf24','Saúde':'#34d399','Agronegócio':'#a3e635','Logística':'#22d3ee','Indústria':'#fb923c' };
+
+const PROCESSOS = [
+  { num:'5012345-67.2024.8.13.0024', cliente:'Banco Meridional', estado:'MG', tribunal:'TJMG', juiz:'Dr. Roberto Carmo', assunto:'Revisão de Contrato Bancário', area:'Cível', polo:'Passivo', resultado:'Em Andamento', valor:485000, fase:'Instrução', instancia:'1ª Inst.', prob:0.82, risco:'Baixo', tags:['Bancário','Juros Abusivos'] },
+  { num:'1098765-43.2023.5.03.0001', cliente:'Construtora Avanço', estado:'MG', tribunal:'TRT3', juiz:'Dra. Camila Rocha', assunto:'Adicional de Insalubridade', area:'Trabalhista', polo:'Passivo', resultado:'Em Andamento', valor:92000, fase:'Audiência Marcada', instancia:'1ª Inst.', prob:0.41, risco:'Alto', tags:['Insalubridade','Construção'] },
+  { num:'0034512-89.2022.4.01.3400', cliente:'Agro Cerrado', estado:'DF', tribunal:'TRF1', juiz:'Dr. André Costa', assunto:'Exclusão ICMS – Base IRPJ', area:'Tributário', polo:'Ativo', resultado:'Em Andamento', valor:4870000, fase:'Aguardando Julgamento', instancia:'2ª Inst.', prob:0.68, risco:'Médio', tags:['ICMS','IRPJ','Tese Tributária'] },
+  { num:'2067891-12.2024.8.26.0100', cliente:'TechCare Saúde', estado:'SP', tribunal:'TJSP', juiz:'Dra. Fernanda Melo', assunto:'Indenização Dano Moral – Plano', area:'Consumidor', polo:'Passivo', resultado:'Em Andamento', valor:130000, fase:'Perícia Médica', instancia:'1ª Inst.', prob:0.34, risco:'Crítico', tags:['Saúde','Dano Moral','ANS'] },
+  { num:'7001234-56.2021.8.13.0702', cliente:'Metalúrgica Triunfo', estado:'MG', tribunal:'TJMG', juiz:'Dr. Marcelo Fonseca', assunto:'Dissolução Parcial de Sociedade', area:'Empresarial', polo:'Passivo', resultado:'Procedente', valor:2340000, fase:'Trânsito em Julgado', instancia:'2ª Inst.', prob:0.55, risco:'Alto', tags:['Societário','Dissolução'] },
+  { num:'3045678-90.2023.8.13.0145', cliente:'VitaLog', estado:'MG', tribunal:'TJMG', juiz:'Dra. Juliana Pires', assunto:'Horas Extras – Motorista', area:'Trabalhista', polo:'Passivo', resultado:'Acordo', valor:68000, fase:'Encerrado – Acordo', instancia:'1ª Inst.', prob:0.59, risco:'Médio', tags:['Horas Extras','Acordo'] },
+  { num:'9023456-78.2020.8.13.0024', cliente:'Banco Meridional', estado:'MG', tribunal:'TJMG', juiz:'Dr. Roberto Carmo', assunto:'Recuperação Crédito CSLL', area:'Tributário', polo:'Ativo', resultado:'Procedente', valor:8920000, fase:'Trânsito em Julgado', instancia:'STJ', prob:0.91, risco:'Baixo', tags:['CSLL','STJ','Precedente'] },
+  { num:'4056789-01.2024.8.13.0056', cliente:'Construtora Avanço', estado:'MG', tribunal:'TJMG', juiz:'Dr. Marcelo Fonseca', assunto:'Rescisão Contratual – Empreitada', area:'Empresarial', polo:'Ativo', resultado:'Em Andamento', valor:1240000, fase:'Citação', instancia:'1ª Inst.', prob:0.77, risco:'Baixo', tags:['Contratos','Empreitada'] },
+];
+const RISCO_COR = { Baixo:'#22c55e', Médio:'#f59e0b', Alto:'#ef4444', Crítico:'#a855f7' };
+const RESULTADO_COR = { 'Em Andamento':'#60a5fa', Procedente:'#22c55e', Improcedente:'#ef4444', 'Parcialmente Procedente':'#f59e0b', Acordo:'#a855f7', Extinto:'#6b7280' };
 
 const ESTADOS = [
-  { sigla:'MG', estado:'Minas Gerais', total:1024, procedentes:421, improcedentes:378, emAndamento:225 },
-  { sigla:'SP', estado:'São Paulo',    total:687,  procedentes:289, improcedentes:251, emAndamento:147 },
-  { sigla:'RJ', estado:'Rio de Janeiro', total:312, procedentes:119, improcedentes:127, emAndamento:66 },
-  { sigla:'GO', estado:'Goiás',        total:198,  procedentes:78,  improcedentes:89,  emAndamento:31 },
-  { sigla:'MT', estado:'Mato Grosso',  total:167,  procedentes:71,  improcedentes:62,  emAndamento:34 },
-  { sigla:'ES', estado:'Espírito Santo', total:134, procedentes:58, improcedentes:51,  emAndamento:25 },
-  { sigla:'DF', estado:'Distrito Federal', total:121, procedentes:52, improcedentes:44, emAndamento:25 },
-  { sigla:'PR', estado:'Paraná',       total:98,   procedentes:43,  improcedentes:37,  emAndamento:18 },
-  { sigla:'MS', estado:'Mato Grosso do Sul', total:87, procedentes:34, improcedentes:38, emAndamento:15 },
-  { sigla:'Outros', estado:'Outros',   total:173,  procedentes:65,  improcedentes:71,  emAndamento:37 },
-];
-
-const MENSAL = [
-  { mes:'Jan/24', novos:87,  encerrados:61, procedentes:38, improcedentes:23, acordos:4, valor:12.4 },
-  { mes:'Fev/24', novos:74,  encerrados:58, procedentes:34, improcedentes:24, acordos:2, valor:9.8 },
-  { mes:'Mar/24', novos:112, encerrados:79, procedentes:49, improcedentes:30, acordos:3, valor:18.7 },
-  { mes:'Abr/24', novos:95,  encerrados:71, procedentes:41, improcedentes:28, acordos:5, valor:14.2 },
-  { mes:'Mai/24', novos:103, encerrados:84, procedentes:52, improcedentes:32, acordos:4, valor:16.1 },
-  { mes:'Jun/24', novos:88,  encerrados:67, procedentes:40, improcedentes:27, acordos:3, valor:11.9 },
-  { mes:'Jul/24', novos:118, encerrados:92, procedentes:57, improcedentes:35, acordos:6, valor:21.3 },
-  { mes:'Ago/24', novos:97,  encerrados:78, procedentes:46, improcedentes:32, acordos:3, valor:15.6 },
-  { mes:'Set/24', novos:109, encerrados:88, procedentes:53, improcedentes:35, acordos:4, valor:19.8 },
-  { mes:'Out/24', novos:124, encerrados:96, procedentes:59, improcedentes:37, acordos:7, valor:23.4 },
-  { mes:'Nov/24', novos:91,  encerrados:75, procedentes:46, improcedentes:29, acordos:3, valor:14.7 },
-  { mes:'Dez/24', novos:68,  encerrados:54, procedentes:33, improcedentes:21, acordos:2, valor:10.2 },
-  { mes:'Jan/25', novos:94,  encerrados:72, procedentes:44, improcedentes:28, acordos:4, valor:16.9 },
-  { mes:'Fev/25', novos:88,  encerrados:69, procedentes:41, improcedentes:27, acordos:3, valor:14.3 },
-  { mes:'Mar/25', novos:121, encerrados:91, procedentes:56, improcedentes:35, acordos:5, valor:22.1 },
-  { mes:'Abr/25', novos:106, encerrados:83, procedentes:51, improcedentes:32, acordos:4, valor:18.7 },
-  { mes:'Mai/25', novos:115, encerrados:89, procedentes:55, improcedentes:34, acordos:5, valor:20.5 },
-  { mes:'Jun/25', novos:98,  encerrados:77, procedentes:47, improcedentes:30, acordos:3, valor:17.2 },
+  { s:'MG', n:'Minas Gerais',       total:1024, proc:421, imp:378, andam:225 },
+  { s:'SP', n:'São Paulo',           total:687,  proc:289, imp:251, andam:147 },
+  { s:'RJ', n:'Rio de Janeiro',      total:312,  proc:119, imp:127, andam:66  },
+  { s:'GO', n:'Goiás',               total:198,  proc:78,  imp:89,  andam:31  },
+  { s:'MT', n:'Mato Grosso',         total:167,  proc:71,  imp:62,  andam:34  },
+  { s:'ES', n:'Espírito Santo',      total:134,  proc:58,  imp:51,  andam:25  },
+  { s:'DF', n:'Distrito Federal',    total:121,  proc:52,  imp:44,  andam:25  },
+  { s:'PR', n:'Paraná',              total:98,   proc:43,  imp:37,  andam:18  },
+  { s:'MS', n:'Mato Grosso do Sul',  total:87,   proc:34,  imp:38,  andam:15  },
+  { s:'Outros', n:'Outros Estados',  total:173,  proc:65,  imp:71,  andam:37  },
 ];
 
 const JUIZES = [
-  { juiz:'Dr. Roberto Carmo',    tribunal:'TJMG', area:'Tributário',  processos:145, taxa:0.76, tempo:9  },
-  { juiz:'Dra. Juliana Pires',   tribunal:'TJMG', area:'Trabalhista', processos:108, taxa:0.73, tempo:12 },
-  { juiz:'Dra. Camila Rocha',    tribunal:'TJMG', area:'Trabalhista', processos:98,  taxa:0.71, tempo:11 },
-  { juiz:'Dr. Marcelo Fonseca',  tribunal:'TJMG', area:'Cível',       processos:124, taxa:0.68, tempo:14 },
-  { juiz:'Dra. Ana Lima',        tribunal:'TJRJ', area:'Empresarial', processos:76,  taxa:0.61, tempo:22 },
-  { juiz:'Dr. André Costa',      tribunal:'TRF1', area:'Tributário',  processos:93,  taxa:0.59, tempo:31 },
-  { juiz:'Dr. Paulo Silveira',   tribunal:'TJSP', area:'Cível',       processos:87,  taxa:0.54, tempo:18 },
-  { juiz:'Dra. Fernanda Melo',   tribunal:'TJSP', area:'Cível',       processos:112, taxa:0.48, tempo:24 },
+  { nome:'Dr. Roberto Carmo',   tri:'TJMG', area:'Tributário',  proc:145, taxa:0.76, tempo:9  },
+  { nome:'Dra. Juliana Pires',  tri:'TJMG', area:'Trabalhista', proc:108, taxa:0.73, tempo:12 },
+  { nome:'Dra. Camila Rocha',   tri:'TJMG', area:'Trabalhista', proc:98,  taxa:0.71, tempo:11 },
+  { nome:'Dr. Marcelo Fonseca', tri:'TJMG', area:'Cível',       proc:124, taxa:0.68, tempo:14 },
+  { nome:'Dra. Ana Lima',       tri:'TJRJ', area:'Empresarial', proc:76,  taxa:0.61, tempo:22 },
+  { nome:'Dr. André Costa',     tri:'TRF1', area:'Tributário',  proc:93,  taxa:0.59, tempo:31 },
+  { nome:'Dr. Paulo Silveira',  tri:'TJSP', area:'Cível',       proc:87,  taxa:0.54, tempo:18 },
+  { nome:'Dra. Fernanda Melo',  tri:'TJSP', area:'Cível',       proc:112, taxa:0.48, tempo:24 },
 ];
 
 const AREAS = [
-  { area:'Cível',          icon:'⚖', total:987, proc:412, imp:381, andam:194 },
-  { area:'Trabalhista',    icon:'👷', total:743, proc:289, imp:321, andam:133 },
-  { area:'Tributário',     icon:'🏛', total:521, proc:241, imp:198, andam:82  },
-  { area:'Empresarial',    icon:'🏢', total:389, proc:168, imp:142, andam:79  },
-  { area:'Consumidor',     icon:'🛒', total:312, proc:148, imp:109, andam:55  },
-  { area:'Ambiental',      icon:'🌿', total:189, proc:71,  imp:84,  andam:34  },
-  { area:'Previdenciário', icon:'🏥', total:134, proc:61,  imp:51,  andam:22  },
-  { area:'Penal',          icon:'🔒', total:87,  proc:29,  imp:41,  andam:17  },
+  { a:'Cível',          icon:'⚖', total:987, proc:412, imp:381, andam:194 },
+  { a:'Trabalhista',    icon:'👷', total:743, proc:289, imp:321, andam:133 },
+  { a:'Tributário',     icon:'🏛', total:521, proc:241, imp:198, andam:82  },
+  { a:'Empresarial',    icon:'🏢', total:389, proc:168, imp:142, andam:79  },
+  { a:'Consumidor',     icon:'🛒', total:312, proc:148, imp:109, andam:55  },
+  { a:'Ambiental',      icon:'🌿', total:189, proc:71,  imp:84,  andam:34  },
+  { a:'Previdenciário', icon:'🏥', total:134, proc:61,  imp:51,  andam:22  },
+  { a:'Penal',          icon:'🔒', total:87,  proc:29,  imp:41,  andam:17  },
 ];
 
-const PROCESSOS = [
-  { id:'p001', num:'5012345-67.2024.8.13.0024', cliente:'Banco Meridional', estado:'MG', tribunal:'TJMG', juiz:'Dr. Roberto Carmo', assunto:'Revisão de Contrato Bancário', area:'Cível', polo:'Passivo', resultado:'Em Andamento', valor:485000, fase:'Instrução', instancia:'1ª Inst.', prob:0.82, risco:'Baixo', tags:['Bancário','Juros Abusivos'] },
-  { id:'p002', num:'1098765-43.2023.5.03.0001', cliente:'Construtora Avanço', estado:'MG', tribunal:'TRT3', juiz:'Dra. Camila Rocha', assunto:'Adicional de Insalubridade', area:'Trabalhista', polo:'Passivo', resultado:'Em Andamento', valor:92000, fase:'Audiência Marcada', instancia:'1ª Inst.', prob:0.41, risco:'Alto', tags:['Insalubridade','Construção'] },
-  { id:'p003', num:'0034512-89.2022.4.01.3400', cliente:'Agro Cerrado', estado:'DF', tribunal:'TRF1', juiz:'Dr. André Costa', assunto:'Exclusão ICMS – Base IRPJ', area:'Tributário', polo:'Ativo', resultado:'Em Andamento', valor:4870000, fase:'Aguardando Julgamento', instancia:'2ª Inst.', prob:0.68, risco:'Médio', tags:['ICMS','IRPJ','Tese Tributária'] },
-  { id:'p004', num:'2067891-12.2024.8.26.0100', cliente:'TechCare Saúde', estado:'SP', tribunal:'TJSP', juiz:'Dra. Fernanda Melo', assunto:'Indenização Dano Moral – Plano', area:'Consumidor', polo:'Passivo', resultado:'Em Andamento', valor:130000, fase:'Perícia Médica', instancia:'1ª Inst.', prob:0.34, risco:'Crítico', tags:['Saúde','Dano Moral','ANS'] },
-  { id:'p005', num:'7001234-56.2021.8.13.0702', cliente:'Metalúrgica Triunfo', estado:'MG', tribunal:'TJMG', juiz:'Dr. Marcelo Fonseca', assunto:'Dissolução Parcial de Sociedade', area:'Empresarial', polo:'Passivo', resultado:'Procedente', valor:2340000, fase:'Trânsito em Julgado', instancia:'2ª Inst.', prob:0.55, risco:'Alto', tags:['Societário','Dissolução'] },
-  { id:'p006', num:'3045678-90.2023.8.13.0145', cliente:'VitaLog', estado:'MG', tribunal:'TJMG', juiz:'Dra. Juliana Pires', assunto:'Horas Extras – Motorista', area:'Trabalhista', polo:'Passivo', resultado:'Acordo', valor:68000, fase:'Encerrado – Acordo', instancia:'1ª Inst.', prob:0.59, risco:'Médio', tags:['Horas Extras','Acordo'] },
-  { id:'p007', num:'9023456-78.2020.8.13.0024', cliente:'Banco Meridional', estado:'MG', tribunal:'TJMG', juiz:'Dr. Roberto Carmo', assunto:'Recuperação Crédito CSLL', area:'Tributário', polo:'Ativo', resultado:'Procedente', valor:8920000, fase:'Trânsito em Julgado', instancia:'STJ', prob:0.91, risco:'Baixo', tags:['CSLL','STJ','Precedente'] },
-  { id:'p008', num:'4056789-01.2024.8.13.0056', cliente:'Construtora Avanço', estado:'MG', tribunal:'TJMG', juiz:'Dr. Marcelo Fonseca', assunto:'Rescisão Contratual – Empreitada', area:'Empresarial', polo:'Ativo', resultado:'Em Andamento', valor:1240000, fase:'Citação', instancia:'1ª Inst.', prob:0.77, risco:'Baixo', tags:['Contratos','Empreitada'] },
+const MENSAL = [
+  { m:'Jan/24', n:87,  e:61, p:38, i:23, a:4,  v:12.4 },
+  { m:'Fev/24', n:74,  e:58, p:34, i:24, a:2,  v:9.8  },
+  { m:'Mar/24', n:112, e:79, p:49, i:30, a:3,  v:18.7 },
+  { m:'Abr/24', n:95,  e:71, p:41, i:28, a:5,  v:14.2 },
+  { m:'Mai/24', n:103, e:84, p:52, i:32, a:4,  v:16.1 },
+  { m:'Jun/24', n:88,  e:67, p:40, i:27, a:3,  v:11.9 },
+  { m:'Jul/24', n:118, e:92, p:57, i:35, a:6,  v:21.3 },
+  { m:'Ago/24', n:97,  e:78, p:46, i:32, a:3,  v:15.6 },
+  { m:'Set/24', n:109, e:88, p:53, i:35, a:4,  v:19.8 },
+  { m:'Out/24', n:124, e:96, p:59, i:37, a:7,  v:23.4 },
+  { m:'Nov/24', n:91,  e:75, p:46, i:29, a:3,  v:14.7 },
+  { m:'Dez/24', n:68,  e:54, p:33, i:21, a:2,  v:10.2 },
+  { m:'Jan/25', n:94,  e:72, p:44, i:28, a:4,  v:16.9 },
+  { m:'Fev/25', n:88,  e:69, p:41, i:27, a:3,  v:14.3 },
+  { m:'Mar/25', n:121, e:91, p:56, i:35, a:5,  v:22.1 },
+  { m:'Abr/25', n:106, e:83, p:51, i:32, a:4,  v:18.7 },
+  { m:'Mai/25', n:115, e:89, p:55, i:34, a:5,  v:20.5 },
+  { m:'Jun/25', n:98,  e:77, p:47, i:30, a:3,  v:17.2 },
 ];
 
-const RISCO_COLORS = { Baixo:'#22c55e', Médio:'#f59e0b', Alto:'#ef4444', Crítico:'#a855f7' };
-const RESULTADO_COLORS = { 'Em Andamento':'#60a5fa', Procedente:'#22c55e', Improcedente:'#ef4444', 'Parcialmente Procedente':'#f59e0b', Acordo:'#a855f7', Extinto:'#6b7280' };
+// ══════════════════════════════════════════════════════════
+// CHART.JS DEFAULTS
+// ══════════════════════════════════════════════════════════
+Chart.defaults.color = '#6b7280';
+Chart.defaults.borderColor = 'rgba(255,255,255,0.06)';
+Chart.defaults.font.family = "-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
 
-const fmt = n => n.toLocaleString('pt-BR');
-const fmtM = n => `R$ ${(n/1e6).toFixed(1)}M`;
-const pct = (a,b) => ((a/b)*100).toFixed(1)+'%';
-
-// ────────────────────────── TOOLTIP PADRÃO ──────────────────────────
-function CustomTooltip({ active, payload, label }) {
-  if (!active || !payload?.length) return null;
-  return (
-    <div style={{ background:'#111827', border:'1px solid rgba(255,255,255,0.1)', borderRadius:10, padding:'10px 14px', fontSize:12 }}>
-      {label && <div style={{ fontWeight:700, color:'white', marginBottom:4 }}>{label}</div>}
-      {payload.map((p,i) => (
-        <div key={i} style={{ color: p.fill || p.stroke || p.color, display:'flex', gap:8 }}>
-          <span>{p.name}:</span>
-          <span style={{ fontWeight:700 }}>
-            {typeof p.value === 'number' && p.name?.includes('R$') ? `R$ ${p.value.toFixed(1)}M` : (p.value?.toLocaleString?.('pt-BR') ?? p.value)}
-          </span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ────────────────────────── KPI CARD ──────────────────────────
-function KPICard({ title, value, sub, icon, color, trend }) {
-  const colors = {
-    blue:   { border:'rgba(96,165,250,.3)',  icon:'rgba(96,165,250,.15)',  text:'#60a5fa' },
-    green:  { border:'rgba(34,197,94,.3)',   icon:'rgba(34,197,94,.15)',   text:'#22c55e' },
-    red:    { border:'rgba(239,68,68,.3)',   icon:'rgba(239,68,68,.15)',   text:'#ef4444' },
-    purple: { border:'rgba(168,85,247,.3)',  icon:'rgba(168,85,247,.15)',  text:'#a855f7' },
-    amber:  { border:'rgba(245,158,11,.3)',  icon:'rgba(245,158,11,.15)',  text:'#f59e0b' },
-    cyan:   { border:'rgba(34,211,238,.3)',  icon:'rgba(34,211,238,.15)',  text:'#22d3ee' },
-  }[color || 'blue'];
-
-  return (
-    <div className="kpi-card glass" style={{ border:`1px solid ${colors.border}` }}>
-      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:10 }}>
-        <span style={{ fontSize:11, fontWeight:600, color:'#9ca3af', textTransform:'uppercase', letterSpacing:'0.08em' }}>{title}</span>
-        <div style={{ width:36, height:36, borderRadius:9, display:'flex', alignItems:'center', justifyContent:'center', background:colors.icon, flexShrink:0, fontSize:18 }}>{icon}</div>
-      </div>
-      <div style={{ fontSize:28, fontWeight:900, color:colors.text, marginBottom:4 }}>{value}</div>
-      <div style={{ display:'flex', gap:8, alignItems:'center' }}>
-        {sub && <span style={{ fontSize:11, color:'#6b7280' }}>{sub}</span>}
-        {trend && <span style={{ fontSize:11, fontWeight:700, color: trend.pos ? '#22c55e' : '#ef4444' }}>{trend.pos ? '↑' : '↓'} {trend.v}</span>}
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── OVERVIEW ──────────────────────────
-function Overview() {
-  const totalProc = 3001, totalP = 1045, totalI = 962, emAnd = 243, acordos = 51, parciais = 291;
-  const pieData = [
-    { name:'Procedente', value:totalP, fill:'#22c55e' },
-    { name:'Improcedente', value:totalI, fill:'#ef4444' },
-    { name:'Parcial', value:parciais, fill:'#f59e0b' },
-    { name:'Em Andamento', value:emAnd, fill:'#3b82f6' },
-    { name:'Acordo', value:acordos, fill:'#a855f7' },
-  ];
-  const fatores = [
-    { f:'Histórico do Juiz', w:28 }, { f:'Jurisprudência do Tribunal', w:24 },
-    { f:'Área do Direito', w:18 },    { f:'Valor da Causa', w:14 },
-    { f:'Instância', w:9 },           { f:'Tempo de Tramitação', w:7 },
-  ];
-  const riscos = [
-    { r:'Baixo', c:721, col:'#22c55e' }, { r:'Médio', c:1089, col:'#f59e0b' },
-    { r:'Alto', c:712, col:'#ef4444' },  { r:'Crítico', c:236, col:'#a855f7' },
-  ];
-
-  return (
-    <div>
-      <div style={{ marginBottom:6 }}><h2 style={{ fontSize:24, fontWeight:900, margin:0 }}>Visão Geral</h2></div>
-      <p style={{ color:'#6b7280', fontSize:13, marginTop:4, marginBottom:24 }}>Painel consolidado · Todos os clientes · Dados atualizados em Junho/2025</p>
-
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:14, marginBottom:24 }}>
-        <KPICard title="Total de Processos" value={fmt(totalProc)} sub="112 novos nos últimos 30 dias" icon="§" color="blue" trend={{ v:'+8.2%', pos:true }} />
-        <KPICard title="Processos em MG"    value="1.024"  sub="34,1% do total"                icon="🗺" color="cyan" />
-        <KPICard title="Taxa de Êxito"      value="58,7%"  sub="1.045 procedentes"             icon="✓" color="green" trend={{ v:'+2,3pp', pos:true }} />
-        <KPICard title="Improcedentes"      value={fmt(totalI)} sub="32,1% dos casos"          icon="✗" color="red" />
-        <KPICard title="Valor em Risco"     value="R$ 199,2M" sub="Exposição financeira ativa" icon="⚠" color="amber" />
-        <KPICard title="Valor Recuperado"   value="R$ 102,8M" sub="Êxito financeiro total"     icon="↗" color="green" trend={{ v:'+12,1%', pos:true }} />
-        <KPICard title="Tempo Médio"        value="487 dias"   sub="Da distribuição à decisão" icon="⏱" color="purple" />
-        <KPICard title="Clientes Ativos"    value="6"          sub="3.001 processos gerenciados" icon="⬡" color="cyan" />
-      </div>
-
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16, marginBottom:16 }}>
-        {/* Pizza */}
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Distribuição de Resultados</h3>
-          <p style={{ margin:'0 0 16px', fontSize:12, color:'#6b7280' }}>Proporção dos {fmt(totalProc)} processos</p>
-          <ResponsiveContainer width="100%" height={260}>
-            <PieChart>
-              <Pie data={pieData} cx="50%" cy="50%" innerRadius={65} outerRadius={105} paddingAngle={3} dataKey="value">
-                {pieData.map((e,i) => <Cell key={i} fill={e.fill} />)}
-              </Pie>
-              <Tooltip content={<CustomTooltip />} />
-              <Legend iconType="circle" iconSize={8} formatter={v => <span style={{ fontSize:11, color:'#d1d5db' }}>{v}</span>} />
-            </PieChart>
-          </ResponsiveContainer>
-          <div style={{ textAlign:'center', marginTop:-8 }}>
-            <div style={{ fontSize:24, fontWeight:900, color:'#22c55e' }}>58,7%</div>
-            <div style={{ fontSize:11, color:'#6b7280' }}>de êxito geral</div>
-          </div>
-        </div>
-
-        {/* Barra por área */}
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Processos por Área do Direito</h3>
-          <p style={{ margin:'0 0 16px', fontSize:12, color:'#6b7280' }}>Procedentes vs Improcedentes</p>
-          <ResponsiveContainer width="100%" height={280}>
-            <BarChart data={AREAS} layout="vertical" margin={{ left:70, right:10 }}>
-              <XAxis type="number" tick={{ fill:'#6b7280', fontSize:10 }} tickLine={false} axisLine={false} />
-              <YAxis type="category" dataKey="area" tick={{ fill:'#9ca3af', fontSize:11 }} tickLine={false} axisLine={false} width={75} />
-              <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="proc"  name="Procedentes"   stackId="a" fill="#22c55e" />
-              <Bar dataKey="imp"   name="Improcedentes" stackId="a" fill="#ef4444" />
-              <Bar dataKey="andam" name="Em Andamento"  stackId="a" fill="#3b82f6" radius={[0,4,4,0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Modelo de predição */}
-      <div className="glass" style={{ borderRadius:14, padding:20 }}>
-        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:20 }}>
-          <div>
-            <h3 style={{ margin:0, fontWeight:700, display:'flex', alignItems:'center', gap:8 }}>
-              <span style={{ color:'#fbbf24' }}>⚡</span> Modelo de Predição · FIUS-Pred v2.4
-            </h3>
-            <p style={{ margin:'4px 0 0', fontSize:12, color:'#6b7280' }}>Acurácia de 84,7% · 2.758 processos analisados</p>
-          </div>
-          <div className="glass-blue" style={{ borderRadius:12, padding:'12px 20px', textAlign:'center' }}>
-            <div style={{ fontSize:28, fontWeight:900, color:'#93c5fd' }}>84,7%</div>
-            <div style={{ fontSize:11, color:'#6b7280' }}>Acurácia</div>
-          </div>
-        </div>
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:32 }}>
-          <div>
-            <div style={{ fontSize:11, fontWeight:700, color:'#6b7280', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>Distribuição de Risco</div>
-            {riscos.map(d => (
-              <div key={d.r} style={{ display:'flex', alignItems:'center', gap:10, marginBottom:10 }}>
-                <div style={{ width:8, height:8, borderRadius:'50%', background:d.col, flexShrink:0 }} />
-                <span style={{ fontSize:13, color:'#d1d5db', width:60 }}>{d.r}</span>
-                <div style={{ flex:1, height:6, background:'#1f2937', borderRadius:99, overflow:'hidden' }}>
-                  <div style={{ height:'100%', background:d.col, width:`${(d.c/2758)*100}%`, borderRadius:99 }} />
-                </div>
-                <span style={{ fontSize:12, fontWeight:700, color:'white', width:36, textAlign:'right' }}>{fmt(d.c)}</span>
-                <span style={{ fontSize:11, color:'#6b7280', width:30, textAlign:'right' }}>{((d.c/2758)*100).toFixed(0)}%</span>
-              </div>
-            ))}
-          </div>
-          <div>
-            <div style={{ fontSize:11, fontWeight:700, color:'#6b7280', textTransform:'uppercase', letterSpacing:'0.1em', marginBottom:12 }}>Fatores de Impacto no Resultado</div>
-            {fatores.map(f => (
-              <div key={f.f} style={{ display:'flex', alignItems:'center', gap:10, marginBottom:10 }}>
-                <span style={{ fontSize:12, color:'#d1d5db', width:180 }}>{f.f}</span>
-                <div style={{ flex:1, height:6, background:'#1f2937', borderRadius:99, overflow:'hidden' }}>
-                  <div style={{ height:'100%', background:'#3b82f6', width:`${f.w*3}%`, borderRadius:99 }} />
-                </div>
-                <span style={{ fontSize:12, fontWeight:700, color:'#60a5fa', width:28, textAlign:'right' }}>{f.w}%</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── CLIENTES ──────────────────────────
-function Clientes() {
-  const [sel, setSel] = useState('c1');
-  const c = CLIENTES.find(x => x.id === sel) || CLIENTES[0];
-
-  const setorColors = {
-    'Financeiro':     '#60a5fa', 'Construção Civil':'#fbbf24',
-    'Saúde':          '#34d399', 'Agronegócio':     '#a3e635',
-    'Logística':      '#22d3ee', 'Indústria':        '#fb923c',
-  };
-
-  const barData = CLIENTES.map(x => ({
-    name: x.nome.split(' ')[0],
-    Procedentes: x.procedentes, Improcedentes: x.improcedentes, 'Em Andamento': x.emAndamento, Acordos: x.acordos,
-  }));
-
-  return (
-    <div>
-      <h2 style={{ fontSize:24, fontWeight:900, margin:'0 0 4px' }}>Clientes</h2>
-      <p style={{ color:'#6b7280', fontSize:13, marginBottom:24 }}>
-        {CLIENTES.length} clientes · {CLIENTES.reduce((a,c)=>a+c.totalProcessos,0).toLocaleString('pt-BR')} processos totais
-      </p>
-
-      {/* Cards */}
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:14, marginBottom:20 }}>
-        {CLIENTES.map(x => {
-          const total = x.procedentes + x.improcedentes + x.parciais + x.emAndamento + x.acordos;
-          const p = n => (n/total*100).toFixed(1)+'%';
-          const cor = x.taxaExito > .6 ? '#22c55e' : x.taxaExito > .45 ? '#f59e0b' : '#ef4444';
-          return (
-            <div key={x.id} onClick={() => setSel(x.id)} className="card-hover"
-              style={{
-                background: sel===x.id ? 'rgba(38,81,255,.1)' : 'rgba(255,255,255,.03)',
-                border: `1px solid ${sel===x.id ? 'rgba(80,123,255,.5)' : 'rgba(255,255,255,.07)'}`,
-                borderRadius:14, padding:18, cursor:'pointer', transition:'all .18s'
-              }}>
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:10 }}>
-                <div>
-                  <div style={{ fontWeight:700, fontSize:14, lineHeight:1.3 }}>{x.nome}</div>
-                  <span style={{ fontSize:11, padding:'2px 8px', borderRadius:99, background:`${setorColors[x.setor]}20`, color:setorColors[x.setor], fontWeight:600, marginTop:4, display:'inline-block', border:`1px solid ${setorColors[x.setor]}40` }}>{x.setor}</span>
-                </div>
-                <div style={{ textAlign:'right' }}>
-                  <div style={{ fontSize:24, fontWeight:900, color:'white' }}>{fmt(x.totalProcessos)}</div>
-                  <div style={{ fontSize:11, color:'#6b7280' }}>processos</div>
-                </div>
-              </div>
-
-              {/* barra */}
-              <div style={{ display:'flex', height:7, borderRadius:99, overflow:'hidden', gap:2, marginBottom:12 }}>
-                <div style={{ background:'#22c55e', width:p(x.procedentes) }} />
-                <div style={{ background:'#f59e0b', width:p(x.parciais) }} />
-                <div style={{ background:'#ef4444', width:p(x.improcedentes) }} />
-                <div style={{ background:'#3b82f6', width:p(x.emAndamento) }} />
-                <div style={{ background:'#a855f7', width:p(x.acordos) }} />
-              </div>
-
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:8, textAlign:'center', marginBottom:12 }}>
-                {[['#22c55e', x.procedentes, 'Procedentes'],['#ef4444', x.improcedentes, 'Improc.'],['#60a5fa', x.emAndamento, 'Em Curso']].map(([c,v,l]) => (
-                  <div key={l}><div style={{ color:c, fontWeight:700, fontSize:15 }}>{v}</div><div style={{ fontSize:10, color:'#6b7280' }}>{l}</div></div>
-                ))}
-              </div>
-
-              <div style={{ borderTop:'1px solid rgba(255,255,255,.05)', paddingTop:10, display:'flex', justifyContent:'space-between' }}>
-                <div><div style={{ fontSize:10, color:'#6b7280' }}>Taxa de Êxito</div><div style={{ color:cor, fontWeight:700, fontSize:13 }}>{(x.taxaExito*100).toFixed(1)}%</div></div>
-                <div style={{ textAlign:'center' }}><div style={{ fontSize:10, color:'#6b7280' }}>Em Risco</div><div style={{ color:'#ef4444', fontWeight:700, fontSize:13 }}>{fmtM(x.valorEmRisco)}</div></div>
-                <div style={{ textAlign:'right' }}><div style={{ fontSize:10, color:'#6b7280' }}>Recuperado</div><div style={{ color:'#22c55e', fontWeight:700, fontSize:13 }}>{fmtM(x.valorRecuperado)}</div></div>
-              </div>
-              <div style={{ display:'flex', gap:4, marginTop:8, flexWrap:'wrap' }}>
-                {x.estados.map(e => <span key={e} style={{ fontSize:10, background:'#1f2937', color:'#9ca3af', padding:'1px 6px', borderRadius:4 }}>{e}</span>)}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Detalhe selecionado */}
-      <div className="glass" style={{ borderRadius:14, padding:24, border:'1px solid rgba(80,123,255,.2)', marginBottom:16 }}>
-        <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:20 }}>
-          <div>
-            <h3 style={{ margin:'0 0 4px', fontSize:18, fontWeight:900 }}>{c.nome}</h3>
-            <div style={{ color:'#6b7280', fontSize:12 }}>{c.setor}</div>
-          </div>
-          <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:20, textAlign:'center' }}>
-            {[['#22c55e', c.procedentes, 'Procedentes'],['#ef4444', c.improcedentes, 'Improcedentes'],['#60a5fa', c.emAndamento, 'Em Andamento']].map(([col,v,l]) => (
-              <div key={l}><div style={{ fontSize:26, fontWeight:900, color:col }}>{v}</div><div style={{ fontSize:11, color:'#6b7280' }}>{l}</div></div>
-            ))}
-          </div>
-        </div>
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:12 }}>
-          {[
-            ['Parcialmente Procedentes', c.parciais, '#f59e0b'],
-            ['Acordos Realizados', c.acordos, '#a855f7'],
-            ['Extintos', c.extintos, '#6b7280'],
-            ['Taxa de Êxito', (c.taxaExito*100).toFixed(1)+'%', c.taxaExito>.6?'#22c55e':'#f59e0b'],
-            ['Valor em Risco', fmtM(c.valorEmRisco), '#ef4444'],
-            ['Valor Recuperado', fmtM(c.valorRecuperado), '#22c55e'],
-          ].map(([l,v,col]) => (
-            <div key={l} className="glass" style={{ borderRadius:10, padding:14 }}>
-              <div style={{ fontSize:11, color:'#6b7280', marginBottom:4 }}>{l}</div>
-              <div style={{ fontSize:20, fontWeight:900, color:col }}>{v}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Comparativo */}
-      <div className="glass" style={{ borderRadius:14, padding:20 }}>
-        <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Comparativo de Resultados por Cliente</h3>
-        <ResponsiveContainer width="100%" height={260}>
-          <BarChart data={barData}>
-            <XAxis dataKey="name" tick={{ fill:'#9ca3af', fontSize:11 }} tickLine={false} axisLine={false} />
-            <YAxis tick={{ fill:'#6b7280', fontSize:10 }} tickLine={false} axisLine={false} />
-            <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="Procedentes"  stackId="a" fill="#22c55e" />
-            <Bar dataKey="Acordos"      stackId="a" fill="#a855f7" />
-            <Bar dataKey="Improcedentes" stackId="a" fill="#ef4444" />
-            <Bar dataKey="Em Andamento" stackId="a" fill="#3b82f6" radius={[4,4,0,0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── PREDIÇÃO ──────────────────────────
-function Predicao() {
-  const [filtro, setFiltro] = useState('todos');
-  const filtrados = filtro === 'todos' ? PROCESSOS : PROCESSOS.filter(p => p.risco === filtro);
-
-  const insights = [
-    { icon:'📈', tag:'Oportunidade', tagCol:'#22c55e', title:'Tendência Positiva em Tributário', body:'Processos de ICMS com tese da exclusão da base têm 71% de sucesso no TRF1 nos últimos 18 meses.' },
-    { icon:'⚠️', tag:'Alerta',       tagCol:'#f59e0b', title:'TRT3 Mudança de Perfil', body:'A 5ª Vara da Dra. Camila Rocha aumentou condenações trabalhistas em 23% no último trimestre.' },
-    { icon:'🔗', tag:'Estratégia',   tagCol:'#60a5fa', title:'34 processos com tese similar', body:'Processos de revisão bancária podem ser agrupados para estratégia unificada, potencializando defesa.' },
-    { icon:'⏰', tag:'Urgente',      tagCol:'#ef4444', title:'Risco de Prescrição Detectado', body:'3 processos do cliente Agro Cerrado têm prazo de prescrição intercorrente em menos de 60 dias.' },
-  ];
-
-  return (
-    <div>
-      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:4 }}>
-        <div>
-          <h2 style={{ fontSize:24, fontWeight:900, margin:0, display:'flex', alignItems:'center', gap:8 }}>
-            <span style={{ color:'#fbbf24' }}>⚡</span> Predição por IA
-          </h2>
-          <p style={{ color:'#6b7280', fontSize:13, marginTop:4, marginBottom:0 }}>
-            Modelo FIUS-Pred v2.4 · 84,7% de acurácia · 2.758 processos analisados
-          </p>
-        </div>
-        <div className="glass-blue" style={{ borderRadius:12, padding:'12px 20px', textAlign:'center' }}>
-          <div style={{ fontSize:28, fontWeight:900, color:'#93c5fd' }}>84,7%</div>
-          <div style={{ fontSize:11, color:'#6b7280' }}>Acurácia</div>
-        </div>
-      </div>
-
-      {/* Como funciona */}
-      <div className="glass" style={{ borderRadius:14, padding:20, margin:'20px 0', border:'1px solid rgba(80,123,255,.15)' }}>
-        <h3 style={{ margin:'0 0 14px', fontSize:14, fontWeight:600 }}>Como a IA Calcula a Probabilidade</h3>
-        <div style={{ display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:10 }}>
-          {[['Histórico do Juiz',28],['Jurisprudência do Tribunal',24],['Área do Direito',18],['Valor da Causa',14],['Instância',9],['Tempo de Tramitação',7]].map(([f,w]) => (
-            <div key={f} className="glass" style={{ borderRadius:10, padding:'12px 14px', display:'flex', alignItems:'center', gap:12 }}>
-              <div style={{ height:36, width:5, borderRadius:99, background:'#3b82f6', opacity:w/28, flexShrink:0 }} />
-              <div>
-                <div style={{ fontSize:12, fontWeight:600 }}>{f}</div>
-                <div style={{ fontSize:12, color:'#60a5fa', fontWeight:700 }}>{w}% de peso</div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Filtro + cards */}
-      <div style={{ display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:14 }}>
-        <h3 style={{ margin:0, fontWeight:700 }}>Processos com Score de Predição</h3>
-        <div style={{ display:'flex', gap:8 }}>
-          {['todos','Baixo','Médio','Alto','Crítico'].map(f => (
-            <button key={f} onClick={() => setFiltro(f)} style={{
-              padding:'6px 14px', borderRadius:8, fontSize:12, fontWeight:600, cursor:'pointer',
-              background: filtro===f ? '#2563eb' : 'rgba(255,255,255,.05)',
-              color: filtro===f ? 'white' : '#9ca3af',
-              border: filtro===f ? 'none' : '1px solid rgba(255,255,255,.1)',
-            }}>{f === 'todos' ? 'Todos' : f}</button>
-          ))}
-        </div>
-      </div>
-
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:14, marginBottom:20 }}>
-        {filtrados.map(p => {
-          const cor = p.prob >= .7 ? '#22c55e' : p.prob >= .5 ? '#f59e0b' : '#ef4444';
-          const rcol = RISCO_COLORS[p.risco];
-          return (
-            <div key={p.id} className="glass card-hover" style={{ borderRadius:14, padding:16 }}>
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:8 }}>
-                <div style={{ flex:1, minWidth:0 }}>
-                  <div style={{ fontSize:11, color:'#6b7280', fontFamily:'monospace', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap' }}>{p.num}</div>
-                  <div style={{ fontSize:14, fontWeight:700, marginTop:2, lineHeight:1.3 }}>{p.assunto}</div>
-                </div>
-                <span style={{ fontSize:11, padding:'3px 10px', borderRadius:99, background:`${rcol}18`, color:rcol, border:`1px solid ${rcol}40`, fontWeight:700, marginLeft:10, flexShrink:0 }}>{p.risco}</span>
-              </div>
-              <div style={{ display:'flex', gap:12, fontSize:11, color:'#9ca3af', marginBottom:6 }}>
-                <span>• {p.cliente}</span><span>{p.tribunal}</span><span>{p.estado}</span>
-                <span style={{ marginLeft:'auto', color:RESULTADO_COLORS[p.resultado], fontWeight:700 }}>{p.resultado}</span>
-              </div>
-              <div style={{ fontSize:11, color:'#9ca3af', marginBottom:10 }}>
-                <span>{p.juiz}</span> · <span>{p.area}</span> · <span>{p.instancia}</span> · Fase: <span style={{ color:'white', fontWeight:600 }}>{p.fase}</span> · Valor: <span style={{ color:'#fbbf24', fontWeight:700 }}>R$ {p.valor.toLocaleString('pt-BR')}</span>
-              </div>
-              {/* prob bar */}
-              <div style={{ display:'flex', justifyContent:'space-between', fontSize:11, marginBottom:4 }}>
-                <span style={{ color:'#6b7280' }}>Probabilidade de Vitória</span>
-                <span style={{ color:cor, fontWeight:700 }}>{Math.round(p.prob*100)}%</span>
-              </div>
-              <div style={{ height:6, background:'#1f2937', borderRadius:99, overflow:'hidden' }}>
-                <div style={{ height:'100%', background:cor, width:`${p.prob*100}%`, borderRadius:99 }} />
-              </div>
-              <div style={{ display:'flex', gap:5, marginTop:10, flexWrap:'wrap' }}>
-                {p.tags.map(t => <span key={t} style={{ fontSize:10, background:'#1f2937', color:'#9ca3af', padding:'2px 7px', borderRadius:5, border:'1px solid rgba(255,255,255,.05)' }}>{t}</span>)}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Insights */}
-      <div className="glass" style={{ borderRadius:14, padding:20, border:'1px solid rgba(251,191,36,.15)' }}>
-        <h3 style={{ margin:'0 0 14px', fontWeight:700, display:'flex', alignItems:'center', gap:8 }}>
-          <span>💡</span> Insights Automáticos da IA
-        </h3>
-        <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:12 }}>
-          {insights.map(ins => (
-            <div key={ins.title} className="glass" style={{ borderRadius:10, padding:16 }}>
-              <div style={{ display:'flex', gap:12, alignItems:'flex-start' }}>
-                <span style={{ fontSize:22 }}>{ins.icon}</span>
-                <div>
-                  <div style={{ display:'flex', alignItems:'center', gap:8, marginBottom:4 }}>
-                    <span style={{ fontSize:13, fontWeight:700 }}>{ins.title}</span>
-                    <span style={{ fontSize:10, padding:'2px 8px', borderRadius:99, background:`${ins.tagCol}20`, color:ins.tagCol, fontWeight:700 }}>{ins.tag}</span>
-                  </div>
-                  <p style={{ fontSize:12, color:'#9ca3af', margin:0, lineHeight:1.5 }}>{ins.body}</p>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── ESTADOS ──────────────────────────
-function Estados() {
-  const total = ESTADOS.reduce((a,e)=>a+e.total,0);
-  return (
-    <div>
-      <h2 style={{ fontSize:24, fontWeight:900, margin:'0 0 4px' }}>Distribuição por Estado</h2>
-      <p style={{ color:'#6b7280', fontSize:13, marginBottom:24 }}>{fmt(total)} processos em {ESTADOS.length-1} estados + outros</p>
-
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:14, marginBottom:20 }}>
-        {ESTADOS.slice(0,4).map(e => {
-          const taxaP = ((e.procedentes/e.total)*100).toFixed(1);
-          return (
-            <div key={e.sigla} className="glass card-hover" style={{ borderRadius:14, padding:18 }}>
-              <div style={{ display:'flex', justifyContent:'space-between', marginBottom:6 }}>
-                <span style={{ fontSize:24, fontWeight:900 }}>{e.sigla}</span>
-                <div style={{ textAlign:'right' }}>
-                  <div style={{ fontSize:22, fontWeight:900, color:'#60a5fa' }}>{fmt(e.total)}</div>
-                  <div style={{ fontSize:11, color:'#6b7280' }}>processos</div>
-                </div>
-              </div>
-              <div style={{ fontSize:11, color:'#6b7280', marginBottom:8 }}>{e.estado}</div>
-              <div style={{ display:'flex', height:6, borderRadius:99, overflow:'hidden', gap:2, marginBottom:8 }}>
-                <div style={{ background:'#22c55e', width:`${(e.procedentes/e.total)*100}%` }} />
-                <div style={{ background:'#ef4444', width:`${(e.improcedentes/e.total)*100}%` }} />
-                <div style={{ background:'#3b82f6', width:`${(e.emAndamento/e.total)*100}%` }} />
-              </div>
-              <div style={{ display:'flex', justifyContent:'space-between', fontSize:11 }}>
-                <span style={{ color:'#22c55e', fontWeight:700 }}>{taxaP}% êxito</span>
-                <span style={{ color:'#6b7280' }}>{((e.total/total)*100).toFixed(0)}% do total</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16, marginBottom:16 }}>
-        {/* Ranking visual */}
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 16px', fontWeight:700 }}>Ranking por Volume</h3>
-          {ESTADOS.map((e,i) => {
-            const taxaP = ((e.procedentes/e.total)*100).toFixed(0);
-            return (
-              <div key={e.sigla} style={{ display:'flex', alignItems:'center', gap:10, marginBottom:10 }}>
-                <span style={{ fontSize:11, color:'#4b5563', width:16 }}>{i+1}</span>
-                <span style={{ fontSize:13, fontWeight:700, color:'#d1d5db', width:32 }}>{e.sigla}</span>
-                <div style={{ flex:1, height:22, background:'#1f2937', borderRadius:7, overflow:'hidden', display:'flex' }}>
-                  <div style={{ background:'rgba(34,197,94,.7)', width:`${(e.procedentes/e.total)*100}%`, display:'flex', alignItems:'center', justifyContent:'center', fontSize:10, fontWeight:700, color:'white' }}>
-                    {e.procedentes > 80 ? e.procedentes : ''}
-                  </div>
-                  <div style={{ background:'rgba(239,68,68,.6)', width:`${(e.improcedentes/e.total)*100}%` }} />
-                  <div style={{ background:'rgba(59,130,246,.5)', width:`${(e.emAndamento/e.total)*100}%` }} />
-                </div>
-                <span style={{ fontSize:13, fontWeight:700, width:40, textAlign:'right' }}>{fmt(e.total)}</span>
-                <span style={{ fontSize:11, fontWeight:700, color:'#22c55e', width:28, textAlign:'right' }}>{taxaP}%</span>
-              </div>
-            );
-          })}
-          <div style={{ display:'flex', gap:14, marginTop:12, paddingTop:12, borderTop:'1px solid rgba(255,255,255,.05)', fontSize:11, color:'#6b7280' }}>
-            {[['#22c55e','Procedentes'],['#ef4444','Improcedentes'],['#3b82f6','Em Andamento']].map(([c,l]) => (
-              <span key={l} style={{ display:'flex', alignItems:'center', gap:5 }}>
-                <span style={{ width:10, height:10, borderRadius:3, background:c, display:'inline-block' }} />{l}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Barras */}
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Comparativo por Estado</h3>
-          <p style={{ fontSize:12, color:'#6b7280', margin:'0 0 12px' }}>Volume por resultado</p>
-          <ResponsiveContainer width="100%" height={340}>
-            <BarChart data={ESTADOS.filter(e=>e.sigla!=='Outros')} margin={{ bottom:10 }}>
-              <XAxis dataKey="sigla" tick={{ fill:'#9ca3af', fontSize:11 }} tickLine={false} axisLine={false} />
-              <YAxis tick={{ fill:'#6b7280', fontSize:10 }} tickLine={false} axisLine={false} />
-              <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="procedentes"  name="Procedentes"   stackId="a" fill="#22c55e" />
-              <Bar dataKey="improcedentes" name="Improcedentes" stackId="a" fill="#ef4444" />
-              <Bar dataKey="emAndamento"  name="Em Andamento"  stackId="a" fill="#3b82f6" radius={[4,4,0,0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── JUÍZES ──────────────────────────
-function Juizes() {
-  const sorted = [...JUIZES].sort((a,b)=>b.taxa-a.taxa);
-  return (
-    <div>
-      <h2 style={{ fontSize:24, fontWeight:900, margin:'0 0 4px' }}>Performance de Juízes</h2>
-      <p style={{ color:'#6b7280', fontSize:13, marginBottom:24 }}>{JUIZES.length} magistrados mapeados · Baseado em histórico de decisões FIUS</p>
-
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(2,1fr)', gap:14, marginBottom:20 }}>
-        {sorted.map((j,i) => {
-          const cor = j.taxa>=.7?'#22c55e':j.taxa>=.55?'#f59e0b':'#ef4444';
-          const velLabel = j.tempo<=12?'⚡ Rápido':j.tempo<=20?'~ Médio':'🐢 Lento';
-          const favLabel = j.taxa>=.7?'✓ Favorável ao cliente':j.taxa>=.55?'~ Neutro':'✗ Desfavorável';
-          const tagCor = col => `${col}18`;
-          return (
-            <div key={j.juiz} className="glass card-hover" style={{ borderRadius:14, padding:18 }}>
-              <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', marginBottom:10 }}>
-                <div>
-                  <div style={{ display:'flex', alignItems:'center', gap:8 }}>
-                    <span style={{ fontSize:11, color:'#4b5563', fontWeight:700 }}>#{i+1}</span>
-                    <span style={{ fontSize:15, fontWeight:700 }}>{j.juiz}</span>
-                  </div>
-                  <div style={{ fontSize:11, color:'#6b7280', marginTop:2 }}>{j.tribunal} · {j.area}</div>
-                </div>
-                <div style={{ textAlign:'right' }}>
-                  <div style={{ fontSize:26, fontWeight:900, color:cor }}>{(j.taxa*100).toFixed(0)}%</div>
-                  <div style={{ fontSize:11, color:'#6b7280' }}>favorável</div>
-                </div>
-              </div>
-              <div style={{ height:6, background:'#1f2937', borderRadius:99, overflow:'hidden', marginBottom:12 }}>
-                <div style={{ height:'100%', background:cor, width:`${j.taxa*100}%`, borderRadius:99 }} />
-              </div>
-              <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr 1fr', gap:10, textAlign:'center', marginBottom:12 }}>
-                <div><div style={{ color:'#60a5fa', fontWeight:700 }}>{j.processos}</div><div style={{ fontSize:10, color:'#6b7280' }}>Processos</div></div>
-                <div><div style={{ color:'#fbbf24', fontWeight:700 }}>{j.tempo}m</div><div style={{ fontSize:10, color:'#6b7280' }}>Tempo médio</div></div>
-                <div><div style={{ color:cor, fontWeight:700 }}>{j.area}</div><div style={{ fontSize:10, color:'#6b7280' }}>Área</div></div>
-              </div>
-              <div style={{ display:'flex', gap:8 }}>
-                {[[velLabel, j.tempo<=12?'#22c55e':j.tempo<=20?'#f59e0b':'#ef4444'], [favLabel, cor]].map(([l,c]) => (
-                  <span key={l} style={{ fontSize:10, padding:'3px 9px', borderRadius:99, background:tagCor(c), color:c, fontWeight:700, border:`1px solid ${c}30` }}>{l}</span>
-                ))}
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      {/* Ranking barra */}
-      <div className="glass" style={{ borderRadius:14, padding:20 }}>
-        <h3 style={{ margin:'0 0 16px', fontWeight:700 }}>Ranking — Taxa de Decisão Favorável</h3>
-        <ResponsiveContainer width="100%" height={260}>
-          <BarChart data={sorted} layout="vertical" margin={{ left:110 }}>
-            <XAxis type="number" domain={[0,1]} tickFormatter={v=>`${Math.round(v*100)}%`} tick={{ fill:'#6b7280', fontSize:10 }} tickLine={false} axisLine={false} />
-            <YAxis type="category" dataKey="juiz" tick={{ fill:'#9ca3af', fontSize:10 }} tickLine={false} axisLine={false} width={115} />
-            <Tooltip content={<CustomTooltip />} />
-            <Bar dataKey="taxa" name="Taxa Favorável" radius={[0,4,4,0]}>
-              {sorted.map((j,i)=><Cell key={i} fill={j.taxa>=.7?'#22c55e':j.taxa>=.55?'#f59e0b':'#ef4444'} />)}
-            </Bar>
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── ÁREAS ──────────────────────────
-function Areas() {
-  const sorted = [...AREAS].sort((a,b)=>b.total-a.total);
-  const totalG = AREAS.reduce((a,d)=>a+d.total,0);
-  const radarData = AREAS.map(d=>({ subject:d.area, Êxito: Math.round((d.proc/d.total)*100) }));
-
-  return (
-    <div>
-      <h2 style={{ fontSize:24, fontWeight:900, margin:'0 0 4px' }}>Áreas do Direito</h2>
-      <p style={{ color:'#6b7280', fontSize:13, marginBottom:24 }}>{fmt(totalG)} processos em {AREAS.length} áreas</p>
-
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:12, marginBottom:20 }}>
-        {sorted.map(d => {
-          const taxaP = (d.proc/d.total)*100;
-          const cor = taxaP>=55?'#22c55e':taxaP>=45?'#f59e0b':'#ef4444';
-          return (
-            <div key={d.area} className="glass card-hover" style={{ borderRadius:14, padding:16 }}>
-              <div style={{ fontSize:24, marginBottom:6 }}>{d.icon}</div>
-              <div style={{ fontWeight:700, fontSize:13 }}>{d.area}</div>
-              <div style={{ fontSize:24, fontWeight:900, color:'#60a5fa', marginTop:4 }}>{fmt(d.total)}</div>
-              <div style={{ fontSize:11, color:'#6b7280', marginBottom:8 }}>{((d.total/totalG)*100).toFixed(1)}% do total</div>
-              <div style={{ display:'flex', height:5, borderRadius:99, overflow:'hidden', gap:1 }}>
-                <div style={{ background:'#22c55e', width:`${(d.proc/d.total)*100}%` }} />
-                <div style={{ background:'#f59e0b', width:'4%' }} />
-                <div style={{ background:'#ef4444', width:`${(d.imp/d.total)*100}%` }} />
-                <div style={{ background:'#3b82f6', width:`${(d.andam/d.total)*100}%` }} />
-              </div>
-              <div style={{ display:'flex', justifyContent:'space-between', fontSize:11, marginTop:6 }}>
-                <span style={{ color:cor, fontWeight:700 }}>{taxaP.toFixed(0)}%</span>
-                <span style={{ color:'#6b7280' }}>êxito</span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Taxa de Êxito por Área</h3>
-          <p style={{ fontSize:12, color:'#6b7280', margin:'0 0 8px' }}>% de procedência por matéria</p>
-          <ResponsiveContainer width="100%" height={280}>
-            <RadarChart data={radarData}>
-              <PolarGrid stroke="rgba(255,255,255,.07)" />
-              <PolarAngleAxis dataKey="subject" tick={{ fill:'#9ca3af', fontSize:11 }} />
-              <Radar dataKey="Êxito" fill="rgba(34,197,94,.2)" stroke="#22c55e" strokeWidth={2} />
-            </RadarChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 16px', fontWeight:700 }}>Detalhamento por Área</h3>
-          {sorted.map(d => {
-            const taxaP = (d.proc/d.total)*100;
-            const cor = taxaP>=55?'#22c55e':taxaP>=45?'#f59e0b':'#ef4444';
-            return (
-              <div key={d.area} style={{ marginBottom:12 }}>
-                <div style={{ display:'flex', justifyContent:'space-between', fontSize:12, marginBottom:4 }}>
-                  <span style={{ color:'#d1d5db', fontWeight:500 }}>{d.icon} {d.area}</span>
-                  <div style={{ display:'flex', gap:12 }}>
-                    <span style={{ color:'#22c55e' }}>{d.proc} proc.</span>
-                    <span style={{ color:'#ef4444' }}>{d.imp} imp.</span>
-                    <span style={{ color:cor, fontWeight:700 }}>{taxaP.toFixed(0)}%</span>
-                  </div>
-                </div>
-                <div style={{ display:'flex', height:5, borderRadius:99, overflow:'hidden', gap:1 }}>
-                  <div style={{ background:'#22c55e', width:`${(d.proc/d.total)*100}%` }} />
-                  <div style={{ background:'#f59e0b', width:'4%' }} />
-                  <div style={{ background:'#ef4444', width:`${(d.imp/d.total)*100}%` }} />
-                  <div style={{ background:'#3b82f6', width:`${(d.andam/d.total)*100}%` }} />
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── TIMELINE ──────────────────────────
-function Timeline() {
-  const totalNovos = MENSAL.reduce((a,m)=>a+m.novos,0);
-  const totalEnc   = MENSAL.reduce((a,m)=>a+m.encerrados,0);
-  const totalProc  = MENSAL.reduce((a,m)=>a+m.procedentes,0);
-  const totalAc    = MENSAL.reduce((a,m)=>a+m.acordos,0);
-  const ultimo = MENSAL[MENSAL.length-1];
-
-  return (
-    <div>
-      <h2 style={{ fontSize:24, fontWeight:900, margin:'0 0 4px' }}>Evolução Temporal</h2>
-      <p style={{ color:'#6b7280', fontSize:13, marginBottom:24 }}>Jan/2024 – Jun/2025 · {MENSAL.length} meses de histórico</p>
-
-      <div style={{ display:'grid', gridTemplateColumns:'repeat(4,1fr)', gap:14, marginBottom:20 }}>
-        <KPICard title="Novos (período)"    value={fmt(totalNovos)}  sub={`Último mês: ${ultimo.novos}`}        icon="↗" color="blue" />
-        <KPICard title="Encerrados"         value={fmt(totalEnc)}    sub={`Último mês: ${ultimo.encerrados}`}   icon="✓" color="cyan" />
-        <KPICard title="Procedentes"        value={fmt(totalProc)}   sub={`Último mês: ${ultimo.procedentes}`}  icon="⚖" color="green" />
-        <KPICard title="Acordos"            value={fmt(totalAc)}     sub={`Último mês: ${ultimo.acordos}`}     icon="🤝" color="purple" />
-      </div>
-
-      <div className="glass" style={{ borderRadius:14, padding:20, marginBottom:16 }}>
-        <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Fluxo de Processos</h3>
-        <p style={{ fontSize:12, color:'#6b7280', margin:'0 0 12px' }}>Novos distribuídos vs Encerrados por mês</p>
-        <ResponsiveContainer width="100%" height={220}>
-          <AreaChart data={MENSAL}>
-            <defs>
-              <linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#3b82f6" stopOpacity={.3}/><stop offset="95%" stopColor="#3b82f6" stopOpacity={0}/></linearGradient>
-              <linearGradient id="gE" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#6b7280" stopOpacity={.3}/><stop offset="95%" stopColor="#6b7280" stopOpacity={0}/></linearGradient>
-            </defs>
-            <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.04)" />
-            <XAxis dataKey="mes" tick={{ fill:'#6b7280', fontSize:9 }} tickLine={false} axisLine={false} interval={2} />
-            <YAxis tick={{ fill:'#6b7280', fontSize:10 }} tickLine={false} axisLine={false} />
-            <Tooltip content={<CustomTooltip />} />
-            <Area type="monotone" dataKey="novos"      name="Novos"      stroke="#3b82f6" fill="url(#gN)" strokeWidth={2} />
-            <Area type="monotone" dataKey="encerrados" name="Encerrados" stroke="#6b7280" fill="url(#gE)" strokeWidth={2} />
-          </AreaChart>
-        </ResponsiveContainer>
-      </div>
-
-      <div style={{ display:'grid', gridTemplateColumns:'1fr 1fr', gap:16 }}>
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Resultado das Decisões por Mês</h3>
-          <p style={{ fontSize:12, color:'#6b7280', margin:'0 0 12px' }}>Procedentes · Improcedentes · Acordos</p>
-          <ResponsiveContainer width="100%" height={240}>
-            <ComposedChart data={MENSAL}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.04)" />
-              <XAxis dataKey="mes" tick={{ fill:'#6b7280', fontSize:9 }} tickLine={false} axisLine={false} interval={2} />
-              <YAxis tick={{ fill:'#6b7280', fontSize:10 }} tickLine={false} axisLine={false} />
-              <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="procedentes"  name="Procedentes"   fill="#22c55e" radius={[2,2,0,0]} />
-              <Bar dataKey="improcedentes" name="Improcedentes" fill="#ef4444" radius={[2,2,0,0]} />
-              <Bar dataKey="acordos"      name="Acordos"       fill="#a855f7" radius={[2,2,0,0]} />
-              <Line type="monotone" dataKey="procedentes" stroke="#22c55e" strokeWidth={2} dot={false} />
-            </ComposedChart>
-          </ResponsiveContainer>
-        </div>
-
-        <div className="glass" style={{ borderRadius:14, padding:20 }}>
-          <h3 style={{ margin:'0 0 4px', fontWeight:700 }}>Valor em Causas Distribuídas</h3>
-          <p style={{ fontSize:12, color:'#6b7280', margin:'0 0 12px' }}>R$ milhões por mês</p>
-          <ResponsiveContainer width="100%" height={240}>
-            <AreaChart data={MENSAL}>
-              <defs>
-                <linearGradient id="gV" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#f59e0b" stopOpacity={.3}/><stop offset="95%" stopColor="#f59e0b" stopOpacity={0}/></linearGradient>
-              </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,.04)" />
-              <XAxis dataKey="mes" tick={{ fill:'#6b7280', fontSize:9 }} tickLine={false} axisLine={false} interval={2} />
-              <YAxis tickFormatter={v=>`R$${v}M`} tick={{ fill:'#6b7280', fontSize:10 }} tickLine={false} axisLine={false} />
-              <Tooltip content={<CustomTooltip />} />
-              <Area type="monotone" dataKey="valor" name="R$ Valor (M)" stroke="#f59e0b" fill="url(#gV)" strokeWidth={2} />
-            </AreaChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ────────────────────────── APP PRINCIPAL ──────────────────────────
-const VIEWS = {
-  overview: { label:'Visão Geral', icon:'◈', component: Overview },
-  clientes: { label:'Clientes',    icon:'⬡', component: Clientes },
-  predicao: { label:'Predição IA', icon:'⚡', component: Predicao },
-  estados:  { label:'Por Estado',  icon:'🗺', component: Estados  },
-  juizes:   { label:'Juízes',      icon:'⚖', component: Juizes   },
-  areas:    { label:'Áreas',       icon:'§',  component: Areas    },
-  timeline: { label:'Evolução',    icon:'↗',  component: Timeline },
+const tooltipPlugin = {
+  backgroundColor:'#111827',
+  borderColor:'rgba(255,255,255,0.1)',
+  borderWidth:1,
+  titleColor:'#f9fafb',
+  bodyColor:'#9ca3af',
+  padding:10,
+  cornerRadius:8,
 };
 
-function App() {
-  const [view, setView] = useState('overview');
-  const V = VIEWS[view];
-  const Component = V.component;
+let charts = {};
+function destroyChart(id){ if(charts[id]){ charts[id].destroy(); delete charts[id]; } }
 
-  return (
-    <div style={{ display:'flex', minHeight:'100vh' }}>
-      {/* Sidebar */}
-      <aside style={{ width:200, flexShrink:0, background:'rgba(255,255,255,.025)', borderRight:'1px solid rgba(255,255,255,.06)', display:'flex', flexDirection:'column', minHeight:'100vh' }}>
-        <div style={{ padding:'20px 16px', borderBottom:'1px solid rgba(255,255,255,.06)' }}>
-          <div style={{ fontSize:22, fontWeight:900 }} className="gradient-text">FIUS</div>
-          <div style={{ fontSize:11, color:'#6b7280', marginTop:2 }}>Jurimetria & Predição</div>
-        </div>
-        <nav style={{ flex:1, padding:'10px 8px' }}>
-          {Object.entries(VIEWS).map(([k,v]) => (
-            <button key={k} className={`nav-btn${view===k?' active':''}`} onClick={()=>setView(k)}>
-              <span style={{ fontSize:16 }}>{v.icon}</span>{v.label}
-            </button>
-          ))}
-        </nav>
-        <div style={{ padding:'14px 12px', borderTop:'1px solid rgba(255,255,255,.06)' }}>
-          <div className="glass-blue" style={{ borderRadius:10, padding:'10px 12px' }}>
-            <div style={{ fontSize:11, fontWeight:700, color:'#93c5fd', marginBottom:2 }}>FIUS-Pred v2.4</div>
-            <div style={{ fontSize:11, color:'#6b7280' }}>Modelo IA ativo</div>
-            <div style={{ display:'flex', alignItems:'center', gap:6, marginTop:6 }}>
-              <div className="pulse-dot" style={{ width:6, height:6, borderRadius:'50%', background:'#22c55e' }} />
-              <span style={{ fontSize:11, color:'#22c55e', fontWeight:600 }}>84,7% acurácia</span>
-            </div>
-          </div>
-        </div>
-      </aside>
+// ══════════════════════════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════════════════════════
+const TITLES = { overview:'Visão Geral', clientes:'Clientes', predicao:'Predição IA', estados:'Por Estado', juizes:'Juízes', areas:'Áreas do Direito', timeline:'Evolução' };
+let currentView = 'overview';
 
-      {/* Main */}
-      <div style={{ flex:1, display:'flex', flexDirection:'column', overflow:'hidden' }}>
-        {/* Topbar */}
-        <header style={{ background:'rgba(255,255,255,.025)', borderBottom:'1px solid rgba(255,255,255,.06)', padding:'10px 24px', display:'flex', justifyContent:'space-between', alignItems:'center', flexShrink:0 }}>
-          <div style={{ display:'flex', alignItems:'center', gap:10 }}>
-            <span style={{ fontSize:14, fontWeight:600 }}>{V.label}</span>
-            <span style={{ color:'#374151' }}>·</span>
-            <span style={{ fontSize:12, color:'#6b7280' }}>FIUS · Jurimetria & Predição</span>
-          </div>
-          <div style={{ display:'flex', gap:10 }}>
-            <div className="glass-blue" style={{ borderRadius:8, padding:'5px 12px', display:'flex', alignItems:'center', gap:6 }}>
-              <div className="pulse-dot" style={{ width:6, height:6, borderRadius:'50%', background:'#22c55e' }} />
-              <span style={{ fontSize:12, color:'#93c5fd', fontWeight:600 }}>3.001 processos</span>
-            </div>
-            <div className="glass" style={{ borderRadius:8, padding:'5px 12px' }}>
-              <span style={{ fontSize:12, color:'#6b7280' }}>Atualizado: </span>
-              <span style={{ fontSize:12, fontWeight:600 }}>Jun 2025</span>
-            </div>
-          </div>
-        </header>
+document.querySelectorAll('.nav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const v = btn.dataset.view;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach(el => el.classList.remove('active'));
+    document.getElementById('view-'+v).classList.add('active');
+    document.getElementById('topbar-title').textContent = TITLES[v];
+    currentView = v;
+    renderView(v);
+  });
+});
 
-        {/* Conteúdo */}
-        <main style={{ flex:1, overflowY:'auto', padding:24 }}>
-          <Component />
-        </main>
-      </div>
-    </div>
-  );
+function renderView(v) {
+  if(v==='overview')  renderOverview();
+  if(v==='clientes')  renderClientes();
+  if(v==='predicao')  renderPredicao();
+  if(v==='estados')   renderEstados();
+  if(v==='juizes')    renderJuizes();
+  if(v==='areas')     renderAreas();
+  if(v==='timeline')  renderTimeline();
 }
 
-ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+// ══════════════════════════════════════════════════════════
+// OVERVIEW
+// ══════════════════════════════════════════════════════════
+function renderOverview() {
+  destroyChart('pizza'); destroyChart('areas-bar');
+
+  charts['pizza'] = new Chart(document.getElementById('chart-pizza'), {
+    type:'doughnut',
+    data:{
+      labels:['Procedente','Improcedente','Parcial','Em Andamento','Acordo'],
+      datasets:[{ data:[1045,962,291,243,51], backgroundColor:['#22c55e','#ef4444','#f59e0b','#3b82f6','#a855f7'], borderWidth:3, borderColor:'#030712', hoverOffset:6 }]
+    },
+    options:{ plugins:{ legend:{ position:'bottom', labels:{ padding:14, boxWidth:10, font:{size:12} }}, tooltip:{...tooltipPlugin}}, cutout:'68%' }
+  });
+
+  charts['areas-bar'] = new Chart(document.getElementById('chart-areas-bar'), {
+    type:'bar',
+    data:{
+      labels: AREAS.map(d=>d.a),
+      datasets:[
+        { label:'Procedentes', data:AREAS.map(d=>d.proc), backgroundColor:'rgba(34,197,94,.8)', borderRadius:3 },
+        { label:'Improcedentes', data:AREAS.map(d=>d.imp), backgroundColor:'rgba(239,68,68,.7)', borderRadius:3 },
+        { label:'Em Andamento', data:AREAS.map(d=>d.andam), backgroundColor:'rgba(59,130,246,.7)', borderRadius:3 },
+      ]
+    },
+    options:{ indexAxis:'y', plugins:{ legend:{ display:false }, tooltip:{...tooltipPlugin}}, scales:{ x:{ stacked:true, ticks:{color:'#6b7280',font:{size:10}}, grid:{color:'rgba(255,255,255,.04)'} }, y:{ stacked:true, ticks:{color:'#9ca3af',font:{size:11}}, grid:{display:false} }}, responsive:true }
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// CLIENTES
+// ══════════════════════════════════════════════════════════
+let selectedCli = 'c1';
+function renderClientes() {
+  renderCliCards();
+  renderCliDetail();
+  destroyChart('cli-bar');
+  charts['cli-bar'] = new Chart(document.getElementById('chart-cli-bar'), {
+    type:'bar',
+    data:{
+      labels: CLIENTES.map(c=>c.nome.split(' ')[0]),
+      datasets:[
+        { label:'Procedentes',   data:CLIENTES.map(c=>c.proc),   backgroundColor:'rgba(34,197,94,.8)',  borderRadius:4 },
+        { label:'Acordos',       data:CLIENTES.map(c=>c.acordos),backgroundColor:'rgba(168,85,247,.7)', borderRadius:4 },
+        { label:'Improcedentes', data:CLIENTES.map(c=>c.imp),    backgroundColor:'rgba(239,68,68,.7)',  borderRadius:4 },
+        { label:'Em Andamento',  data:CLIENTES.map(c=>c.andam),  backgroundColor:'rgba(59,130,246,.7)', borderRadius:4 },
+      ]
+    },
+    options:{ plugins:{ legend:{ position:'bottom', labels:{ padding:14, boxWidth:10, font:{size:11} }}, tooltip:{...tooltipPlugin}}, scales:{ x:{ stacked:true, ticks:{color:'#9ca3af'}, grid:{display:false} }, y:{ stacked:true, ticks:{color:'#6b7280'}, grid:{color:'rgba(255,255,255,.04)'} }}}
+  });
+}
+
+function renderCliCards() {
+  const el = document.getElementById('cli-cards');
+  el.innerHTML = CLIENTES.map(c => {
+    const t = c.proc+c.imp+c.parcial+c.andam+c.acordos;
+    const p = n => (n/t*100).toFixed(1)+'%';
+    const cor = c.taxa>.6?'#22c55e':c.taxa>.45?'#f59e0b':'#ef4444';
+    const sc = SETOR_COR[c.setor]||'#9ca3af';
+    return `<div class="cli-card${c.id===selectedCli?' selected':''}" onclick="selectCli('${c.id}')">
+      <div class="cli-top">
+        <div><div class="cli-name">${c.nome}</div><span class="cli-tag" style="background:${sc}20;color:${sc};border:1px solid ${sc}40">${c.setor}</span></div>
+        <div><div class="cli-num">${c.total.toLocaleString('pt-BR')}</div><div class="cli-numsub">processos</div></div>
+      </div>
+      <div class="bar-stack" style="margin-bottom:12px">
+        <div style="background:#22c55e;width:${p(c.proc)}"></div>
+        <div style="background:#f59e0b;width:${p(c.parcial)}"></div>
+        <div style="background:#ef4444;width:${p(c.imp)}"></div>
+        <div style="background:#3b82f6;width:${p(c.andam)}"></div>
+        <div style="background:#a855f7;width:${p(c.acordos)}"></div>
+      </div>
+      <div class="cli-stats">
+        <div><div class="cli-stat-val" style="color:#22c55e">${c.proc}</div><div class="cli-stat-lab">Procedentes</div></div>
+        <div><div class="cli-stat-val" style="color:#ef4444">${c.imp}</div><div class="cli-stat-lab">Improc.</div></div>
+        <div><div class="cli-stat-val" style="color:#60a5fa">${c.andam}</div><div class="cli-stat-lab">Em Curso</div></div>
+      </div>
+      <div class="cli-footer">
+        <div class="cli-footer-item"><div class="cli-footer-lab">Taxa de Êxito</div><div class="cli-footer-val" style="color:${cor}">${(c.taxa*100).toFixed(1)}%</div></div>
+        <div class="cli-footer-item"><div class="cli-footer-lab">Em Risco</div><div class="cli-footer-val" style="color:#ef4444">R$ ${c.risco.toFixed(1)}M</div></div>
+        <div class="cli-footer-item"><div class="cli-footer-lab">Recuperado</div><div class="cli-footer-val" style="color:#22c55e">R$ ${c.recup.toFixed(1)}M</div></div>
+      </div>
+      <div class="cli-estados">${c.estados.map(e=>`<span class="cli-estado">${e}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+function renderCliDetail() {
+  const c = CLIENTES.find(x=>x.id===selectedCli)||CLIENTES[0];
+  const cor = c.taxa>.6?'#22c55e':c.taxa>.45?'#f59e0b':'#ef4444';
+  document.getElementById('cli-detail').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:16px">
+      <div><div style="font-size:18px;font-weight:900">${c.nome}</div><div style="color:#6b7280;font-size:12px;margin-top:2px">${c.setor}</div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;text-align:center">
+        <div><div style="font-size:26px;font-weight:900;color:#22c55e">${c.proc}</div><div style="font-size:11px;color:#6b7280">Procedentes</div></div>
+        <div><div style="font-size:26px;font-weight:900;color:#ef4444">${c.imp}</div><div style="font-size:11px;color:#6b7280">Improcedentes</div></div>
+        <div><div style="font-size:26px;font-weight:900;color:#60a5fa">${c.andam}</div><div style="font-size:11px;color:#6b7280">Em Andamento</div></div>
+      </div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-item"><div class="detail-item-label">Parcialmente Proc.</div><div class="detail-item-val" style="color:#f59e0b">${c.parcial}</div></div>
+      <div class="detail-item"><div class="detail-item-label">Acordos Realizados</div><div class="detail-item-val" style="color:#a855f7">${c.acordos}</div></div>
+      <div class="detail-item"><div class="detail-item-label">Taxa de Êxito</div><div class="detail-item-val" style="color:${cor}">${(c.taxa*100).toFixed(1)}%</div></div>
+      <div class="detail-item"><div class="detail-item-label">Valor em Risco</div><div class="detail-item-val" style="color:#ef4444">R$ ${c.risco.toFixed(1)}M</div></div>
+      <div class="detail-item"><div class="detail-item-label">Valor Recuperado</div><div class="detail-item-val" style="color:#22c55e">R$ ${c.recup.toFixed(1)}M</div></div>
+      <div class="detail-item"><div class="detail-item-label">Taxa de Recuperação</div><div class="detail-item-val" style="color:#60a5fa">${(c.recup/c.risco*100).toFixed(1)}%</div></div>
+    </div>`;
+}
+
+window.selectCli = function(id) {
+  selectedCli = id;
+  renderCliCards();
+  renderCliDetail();
+};
+
+// ══════════════════════════════════════════════════════════
+// PREDIÇÃO
+// ══════════════════════════════════════════════════════════
+let filtroProc = 'todos';
+function renderPredicao() {
+  renderProcCards();
+  document.querySelectorAll('#proc-filters .filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      filtroProc = btn.dataset.f;
+      document.querySelectorAll('#proc-filters .filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProcCards();
+    });
+  });
+}
+
+function renderProcCards() {
+  const list = filtroProc==='todos' ? PROCESSOS : PROCESSOS.filter(p=>p.risco===filtroProc);
+  document.getElementById('proc-cards').innerHTML = list.map(p => {
+    const cor = p.prob>=.7?'#22c55e':p.prob>=.5?'#f59e0b':'#ef4444';
+    const rc = RISCO_COR[p.risco];
+    const res = RESULTADO_COR[p.resultado]||'#9ca3af';
+    return `<div class="proc-card">
+      <div class="proc-top">
+        <div style="flex:1;min-width:0"><div class="proc-num">${p.num}</div><div class="proc-title">${p.assunto}</div></div>
+        <span class="proc-risco" style="background:${rc}18;color:${rc};border:1px solid ${rc}35">${p.risco}</span>
+      </div>
+      <div class="proc-meta">
+        <span>• ${p.cliente}</span><span>${p.tribunal}</span><span>${p.estado}</span>
+        <span class="proc-resultado" style="color:${res}">${p.resultado}</span>
+      </div>
+      <div class="proc-detail">${p.juiz} · ${p.area} · ${p.instancia} · Fase: <strong style="color:white">${p.fase}</strong> · Valor: <strong style="color:#fbbf24">R$ ${p.valor.toLocaleString('pt-BR')}</strong></div>
+      <div class="proc-prob-label"><span style="color:#6b7280">Probabilidade de Vitória</span><span style="color:${cor};font-weight:700">${Math.round(p.prob*100)}%</span></div>
+      <div class="proc-prob-bar"><div class="proc-prob-fill" style="width:${p.prob*100}%;background:${cor}"></div></div>
+      <div class="proc-tags">${p.tags.map(t=>`<span class="proc-tag">${t}</span>`).join('')}</div>
+    </div>`;
+  }).join('');
+}
+
+// ══════════════════════════════════════════════════════════
+// ESTADOS
+// ══════════════════════════════════════════════════════════
+function renderEstados() {
+  // Ranking visual
+  const el = document.getElementById('estado-ranking');
+  el.innerHTML = ESTADOS.map((e,i) => {
+    const taxaP = (e.proc/e.total*100).toFixed(0);
+    const pp = n => (n/e.total*100).toFixed(1)+'%';
+    return `<div class="table-row">
+      <span class="table-rank">${i+1}</span>
+      <span class="table-label" style="width:50px">${e.s}</span>
+      <div class="table-bar">
+        <div style="background:rgba(34,197,94,.7);width:${pp(e.proc)};display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white">${e.proc>100?e.proc:''}</div>
+        <div style="background:rgba(239,68,68,.6);width:${pp(e.imp)}"></div>
+        <div style="background:rgba(59,130,246,.5);width:${pp(e.andam)}"></div>
+      </div>
+      <span class="table-num">${e.total.toLocaleString('pt-BR')}</span>
+      <span class="table-pct">${taxaP}%</span>
+    </div>`;
+  }).join('');
+
+  destroyChart('estados-bar');
+  charts['estados-bar'] = new Chart(document.getElementById('chart-estados-bar'), {
+    type:'bar',
+    data:{
+      labels: ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.s),
+      datasets:[
+        { label:'Procedentes',   data:ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.proc),  backgroundColor:'rgba(34,197,94,.8)',  borderRadius:3 },
+        { label:'Improcedentes', data:ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.imp),   backgroundColor:'rgba(239,68,68,.7)',  borderRadius:3 },
+        { label:'Em Andamento',  data:ESTADOS.filter(e=>e.s!=='Outros').map(e=>e.andam), backgroundColor:'rgba(59,130,246,.7)', borderRadius:3 },
+      ]
+    },
+    options:{ plugins:{ legend:{ position:'bottom', labels:{padding:12,boxWidth:10,font:{size:11}}}, tooltip:{...tooltipPlugin}}, scales:{ x:{stacked:true,ticks:{color:'#9ca3af'},grid:{display:false}}, y:{stacked:true,ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.04)'}} }}
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// JUÍZES
+// ══════════════════════════════════════════════════════════
+function renderJuizes() {
+  const sorted = [...JUIZES].sort((a,b)=>b.taxa-a.taxa);
+  document.getElementById('juiz-cards').innerHTML = sorted.map((j,i) => {
+    const cor = j.taxa>=.7?'#22c55e':j.taxa>=.55?'#f59e0b':'#ef4444';
+    const vel = j.tempo<=12?['⚡ Rápido','#22c55e']:j.tempo<=20?['~ Médio','#f59e0b']:['🐢 Lento','#ef4444'];
+    const fav = j.taxa>=.7?['✓ Favorável','#22c55e']:j.taxa>=.55?['~ Neutro','#f59e0b']:['✗ Desfavorável','#ef4444'];
+    return `<div class="juiz-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span style="font-size:11px;color:#4b5563;font-weight:700">#${i+1}</span>
+            <span style="font-size:14px;font-weight:700">${j.nome}</span>
+          </div>
+          <div style="font-size:11px;color:#6b7280;margin-top:2px">${j.tri} · ${j.area}</div>
+        </div>
+        <div style="text-align:right"><div style="font-size:26px;font-weight:900;color:${cor}">${(j.taxa*100).toFixed(0)}%</div><div style="font-size:11px;color:#6b7280">favorável</div></div>
+      </div>
+      <div style="height:6px;background:#1f2937;border-radius:99px;overflow:hidden;margin-bottom:12px"><div style="height:100%;background:${cor};width:${j.taxa*100}%;border-radius:99px"></div></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;margin-bottom:12px">
+        <div><div style="color:#60a5fa;font-weight:700;font-size:15px">${j.proc}</div><div style="font-size:10px;color:#6b7280">Processos</div></div>
+        <div><div style="color:#fbbf24;font-weight:700;font-size:15px">${j.tempo}m</div><div style="font-size:10px;color:#6b7280">Tempo médio</div></div>
+        <div><div style="color:${cor};font-weight:700;font-size:15px">${j.area}</div><div style="font-size:10px;color:#6b7280">Área</div></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <span style="font-size:10px;padding:3px 9px;border-radius:99px;background:${vel[1]}18;color:${vel[1]};border:1px solid ${vel[1]}30;font-weight:700">${vel[0]}</span>
+        <span style="font-size:10px;padding:3px 9px;border-radius:99px;background:${fav[1]}18;color:${fav[1]};border:1px solid ${fav[1]}30;font-weight:700">${fav[0]}</span>
+      </div>
+    </div>`;
+  }).join('');
+
+  destroyChart('juiz-bar');
+  charts['juiz-bar'] = new Chart(document.getElementById('chart-juiz-bar'), {
+    type:'bar',
+    data:{
+      labels: sorted.map(j=>j.nome.replace('Dra. ','').replace('Dr. ','')),
+      datasets:[{ label:'Taxa Favorável', data:sorted.map(j=>+(j.taxa*100).toFixed(0)), backgroundColor:sorted.map(j=>j.taxa>=.7?'rgba(34,197,94,.8)':j.taxa>=.55?'rgba(245,158,11,.8)':'rgba(239,68,68,.8)'), borderRadius:5 }]
+    },
+    options:{ indexAxis:'y', plugins:{ legend:{display:false}, tooltip:{...tooltipPlugin}}, scales:{ x:{max:100,ticks:{color:'#6b7280',callback:v=>v+'%'},grid:{color:'rgba(255,255,255,.04)'}}, y:{ticks:{color:'#9ca3af'},grid:{display:false}} }}
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// ÁREAS
+// ══════════════════════════════════════════════════════════
+function renderAreas() {
+  const sorted = [...AREAS].sort((a,b)=>b.total-a.total);
+  const totalG = AREAS.reduce((a,d)=>a+d.total,0);
+
+  document.getElementById('area-cards').innerHTML = sorted.map(d => {
+    const taxaP = (d.proc/d.total*100);
+    const cor = taxaP>=55?'#22c55e':taxaP>=45?'#f59e0b':'#ef4444';
+    return `<div class="area-card">
+      <div style="font-size:24px;margin-bottom:6px">${d.icon}</div>
+      <div style="font-weight:700;font-size:13px">${d.a}</div>
+      <div style="font-size:24px;font-weight:900;color:#60a5fa;margin-top:4px">${d.total.toLocaleString('pt-BR')}</div>
+      <div style="font-size:11px;color:#6b7280;margin-bottom:8px">${(d.total/totalG*100).toFixed(1)}% do total</div>
+      <div class="bar-stack sm">
+        <div style="background:#22c55e;width:${(d.proc/d.total*100).toFixed(0)}%"></div>
+        <div style="background:#f59e0b;width:4%"></div>
+        <div style="background:#ef4444;width:${(d.imp/d.total*100).toFixed(0)}%"></div>
+        <div style="background:#3b82f6;width:${(d.andam/d.total*100).toFixed(0)}%"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;margin-top:6px"><span style="color:${cor};font-weight:700">${taxaP.toFixed(0)}%</span><span style="color:#6b7280">êxito</span></div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('area-detail').innerHTML = sorted.map(d => {
+    const taxaP = (d.proc/d.total*100);
+    const cor = taxaP>=55?'#22c55e':taxaP>=45?'#f59e0b':'#ef4444';
+    return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+        <span style="color:#d1d5db;font-weight:500">${d.icon} ${d.a}</span>
+        <div style="display:flex;gap:10px"><span style="color:#22c55e">${d.proc} proc.</span><span style="color:#ef4444">${d.imp} imp.</span><span style="color:${cor};font-weight:700">${taxaP.toFixed(0)}%</span></div>
+      </div>
+      <div class="bar-stack sm">
+        <div style="background:#22c55e;width:${(d.proc/d.total*100).toFixed(0)}%"></div>
+        <div style="background:#f59e0b;width:4%"></div>
+        <div style="background:#ef4444;width:${(d.imp/d.total*100).toFixed(0)}%"></div>
+        <div style="background:#3b82f6;width:${(d.andam/d.total*100).toFixed(0)}%"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  destroyChart('areas-radar');
+  charts['areas-radar'] = new Chart(document.getElementById('chart-areas-radar'), {
+    type:'radar',
+    data:{
+      labels: AREAS.map(d=>d.a),
+      datasets:[{ label:'% Êxito', data:AREAS.map(d=>+(d.proc/d.total*100).toFixed(0)), backgroundColor:'rgba(34,197,94,.15)', borderColor:'#22c55e', borderWidth:2, pointBackgroundColor:'#22c55e', pointRadius:4 }]
+    },
+    options:{ plugins:{ legend:{display:false}, tooltip:{...tooltipPlugin}}, scales:{ r:{ angleLines:{color:'rgba(255,255,255,.07)'}, grid:{color:'rgba(255,255,255,.07)'}, ticks:{color:'#6b7280',backdropColor:'transparent',font:{size:9}}, pointLabels:{color:'#9ca3af',font:{size:11}}, suggestedMin:30, suggestedMax:70 }}}
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// TIMELINE
+// ══════════════════════════════════════════════════════════
+function renderTimeline() {
+  destroyChart('t-area'); destroyChart('t-bar'); destroyChart('t-valor');
+  const labels = MENSAL.map(m=>m.m);
+
+  charts['t-area'] = new Chart(document.getElementById('chart-timeline-area'), {
+    type:'line',
+    data:{
+      labels,
+      datasets:[
+        { label:'Novos', data:MENSAL.map(m=>m.n), borderColor:'#3b82f6', backgroundColor:'rgba(59,130,246,.12)', fill:true, tension:.4, pointRadius:3 },
+        { label:'Encerrados', data:MENSAL.map(m=>m.e), borderColor:'#6b7280', backgroundColor:'rgba(107,114,128,.08)', fill:true, tension:.4, pointRadius:3 },
+      ]
+    },
+    options:{ plugins:{ legend:{ position:'bottom', labels:{padding:14,boxWidth:10,font:{size:11}}}, tooltip:{...tooltipPlugin}}, scales:{ x:{ticks:{color:'#6b7280',font:{size:10},maxRotation:45},grid:{color:'rgba(255,255,255,.04)'}}, y:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.04)'}} }}
+  });
+
+  charts['t-bar'] = new Chart(document.getElementById('chart-timeline-bar'), {
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        { label:'Procedentes',   data:MENSAL.map(m=>m.p), backgroundColor:'rgba(34,197,94,.8)',  borderRadius:3 },
+        { label:'Improcedentes', data:MENSAL.map(m=>m.i), backgroundColor:'rgba(239,68,68,.7)',  borderRadius:3 },
+        { label:'Acordos',       data:MENSAL.map(m=>m.a), backgroundColor:'rgba(168,85,247,.7)', borderRadius:3 },
+      ]
+    },
+    options:{ plugins:{ legend:{ position:'bottom', labels:{padding:12,boxWidth:10,font:{size:11}}}, tooltip:{...tooltipPlugin}}, scales:{ x:{ticks:{color:'#9ca3af',font:{size:9},maxRotation:45},grid:{display:false}}, y:{ticks:{color:'#6b7280'},grid:{color:'rgba(255,255,255,.04)'}} }}
+  });
+
+  charts['t-valor'] = new Chart(document.getElementById('chart-timeline-valor'), {
+    type:'line',
+    data:{
+      labels,
+      datasets:[{ label:'R$ Valor (M)', data:MENSAL.map(m=>m.v), borderColor:'#f59e0b', backgroundColor:'rgba(245,158,11,.12)', fill:true, tension:.4, pointRadius:3, pointBackgroundColor:'#f59e0b' }]
+    },
+    options:{ plugins:{ legend:{display:false}, tooltip:{...tooltipPlugin, callbacks:{label: ctx=>`R$ ${ctx.parsed.y.toFixed(1)}M`}}}, scales:{ x:{ticks:{color:'#6b7280',font:{size:9},maxRotation:45},grid:{color:'rgba(255,255,255,.04)'}}, y:{ticks:{color:'#6b7280',callback:v=>`R$${v}M`},grid:{color:'rgba(255,255,255,.04)'}} }}
+  });
+}
+
+// ══════════════════════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════════════════════
+renderView('overview');
 </script>
 </body>
 </html>
