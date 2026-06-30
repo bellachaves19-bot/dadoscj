@@ -370,23 +370,23 @@ nav{flex:1;padding:16px 10px}
       <div class="kpi-grid g4" style="margin-bottom:20px">
         <div class="kpi card-hover" style="border-color:#009edb33">
           <div class="kpi-top"><div class="kpi-label">Clientes Ativos</div><div class="kpi-icon" style="background:#e8f6fd">🏢</div></div>
-          <div class="kpi-value" style="color:#009edb">10</div>
+          <div class="kpi-value" style="color:#009edb">115</div>
           <div class="kpi-sub">empresas na carteira FIUS</div>
         </div>
         <div class="kpi card-hover" style="border-color:#bb274b33">
           <div class="kpi-top"><div class="kpi-label">Maior Carteira</div><div class="kpi-icon" style="background:#fdf0f3">🏆</div></div>
-          <div class="kpi-value" style="color:#bb274b;font-size:20px">Comporte</div>
-          <div class="kpi-sub">487 processos · 21% da carteira</div>
+          <div class="kpi-value" style="color:#bb274b;font-size:18px">Unimed</div>
+          <div class="kpi-sub">233 processos · 10% da carteira</div>
         </div>
         <div class="kpi card-hover" style="border-color:#efc51733">
           <div class="kpi-top"><div class="kpi-label">Maior Provisão</div><div class="kpi-icon" style="background:#fefbea">R$</div></div>
-          <div class="kpi-value" style="color:#d4a800;font-size:20px">R$ 18,4M</div>
-          <div class="kpi-sub">Grupo Comporte · maior exposição</div>
+          <div class="kpi-value" style="color:#d4a800;font-size:20px">R$ 12,5M</div>
+          <div class="kpi-sub">Unimed Campinas · maior exposição</div>
         </div>
         <div class="kpi card-hover" style="border-color:#8ebf2233">
-          <div class="kpi-top"><div class="kpi-label">Setor Dominante</div><div class="kpi-icon" style="background:#f2f9e6">🚛</div></div>
-          <div class="kpi-value" style="color:#8ebf22;font-size:20px">Transp.</div>
-          <div class="kpi-sub">Transporte & Logística · ~65%</div>
+          <div class="kpi-top"><div class="kpi-label">Maior Valor em Risco</div><div class="kpi-icon" style="background:#f2f9e6">R$</div></div>
+          <div class="kpi-value" style="color:#8ebf22;font-size:18px">R$ 228M</div>
+          <div class="kpi-sub">Unimed Campinas · valor total atualizado</div>
         </div>
       </div>
 
@@ -781,18 +781,23 @@ function renderView(v){
 }
 
 // ══════════════ DADOS REAIS ══════════════
-// ══════════════ CLIENTES ══════════════
+// ══════════════ CLIENTES (extraídos do Excel col. Cliente) ══════════════
 const CLIENTES_DATA = [
-  { nome:'Grupo Comporte',         sigla:'GC', setor:'Transporte',   total:487, prov:18420000, val:92300000, pro:128, pos:289, rem:42, estados:['SP','RJ','MG','PR'], cor:'#009edb' },
-  { nome:'Localfrio',              sigla:'LF', setor:'Logística',    total:364, prov:14310000, val:71500000, pro:97,  pos:218, rem:31, estados:['SP','RJ','PE'],     cor:'#304f9d' },
-  { nome:'Grupo Comfortrans',      sigla:'CF', setor:'Transporte',   total:312, prov:10940000, val:58200000, pro:82,  pos:188, rem:27, estados:['SP','GO','MT'],     cor:'#494092' },
-  { nome:'TNL PCS',                sigla:'TP', setor:'Telecom',      total:278, prov:9870000,  val:51400000, pro:71,  pos:167, rem:24, estados:['SP','RJ','BA'],     cor:'#68c4d4' },
-  { nome:'Pátio Concessionárias',  sigla:'PC', setor:'Automotivo',   total:231, prov:7650000,  val:43800000, pro:60,  pos:138, rem:22, estados:['SP','PR','SC'],     cor:'#8ebf22' },
-  { nome:'Rio Doce Logística',     sigla:'RD', setor:'Logística',    total:198, prov:6210000,  val:37600000, pro:51,  pos:119, rem:18, estados:['MG','SP','RJ'],     cor:'#efc517' },
-  { nome:'Comporte Participações', sigla:'CP', setor:'Holding',      total:154, prov:4830000,  val:29200000, pro:40,  pos:92,  rem:14, estados:['SP','GO'],          cor:'#ea5627' },
-  { nome:'Guanabara Transportes',  sigla:'GT', setor:'Transporte',   total:142, prov:1870000,  val:23100000, pro:36,  pos:87,  rem:12, estados:['RJ','SP'],          cor:'#bb274b' },
-  { nome:'Expresso Nepomuceno',    sigla:'EN', setor:'Logística',    total:97,  prov:890000,   val:16400000, pro:24,  pos:60,  rem:8,  estados:['MG','SP','GO'],     cor:'#21305a' },
-  { nome:'Outros / Diversos',      sigla:'OT', setor:'Variados',     total:58,  prov:370000,   val:14200000, pro:14,  pos:38,  rem:6,  estados:['SP','PE','BA','RS'],'cor':'#6d6e71' },
+  { nome:'Unimed Campinas',        nomeCompleto:'Unimed Campinas Cooperativa de Trabalho Médico',          total:233, prov:12470823, val:228649590, pro:60, pos:169, rem:2,  na:2,  estados:['SP','PE','MG'],      cor:'#009edb' },
+  { nome:'Arcel S.A.',             nomeCompleto:'Arcel S.A Empreendimentos e Participações',               total:197, prov:2327832,  val:6623237,   pro:58, pos:107, rem:32, na:0,  estados:['SP'],               cor:'#304f9d' },
+  { nome:'LongPing High-Tech',     nomeCompleto:'LongPing High - Tech Biotecnologia Ltda.',                total:168, prov:1790871,  val:4318637,   pro:51, pos:88,  rem:25, na:4,  estados:['SP','MG','MT','PI'], cor:'#494092' },
+  { nome:'Benteler Automotivos',   nomeCompleto:'Benteler Componentes Automotivos Ltda.',                  total:143, prov:5507539,  val:14955929,  pro:63, pos:69,  rem:11, na:0,  estados:['SP','RJ','PE','BA'], cor:'#8ebf22' },
+  { nome:'Samsung Amazônia',       nomeCompleto:'Samsung Eletrônica da Amazônia Ltda.',                    total:137, prov:1575992,  val:15161134,  pro:44, pos:28,  rem:65, na:0,  estados:['SP'],               cor:'#efc517' },
+  { nome:'Autoliv do Brasil',      nomeCompleto:'Autoliv do Brasil Ltda.',                                 total:122, prov:268452,   val:1735407,   pro:13, pos:94,  rem:2,  na:13, estados:['SP','PE','GO','PR'], cor:'#68c4d4' },
+  { nome:'Finocchio e Ustra',      nomeCompleto:'Finocchio e Ustra Sociedade de Advogados',               total:119, prov:0,        val:1000064,   pro:4,  pos:34,  rem:4,  na:77, estados:['SP','MG','BA'],      cor:'#ea5627' },
+  { nome:'Silgan Dispensing',      nomeCompleto:'Silgan Dispensing Systems And Packaging do Brasil Ltda.',total:117, prov:7147417,  val:12635808,  pro:43, pos:63,  rem:1,  na:10, estados:['SP'],               cor:'#bb274b' },
+  { nome:'Clean Field',            nomeCompleto:'Clean Field Comércio de Produtos Alimentícios Ltda.',    total:64,  prov:2587088,  val:5473435,   pro:19, pos:44,  rem:1,  na:0,  estados:['SP','RS','RJ','PR'], cor:'#21305a' },
+  { nome:'Aliseo Empreend.',       nomeCompleto:'Aliseo Empreendimentos e Participações S.A.',             total:57,  prov:169716,   val:3164362,   pro:6,  pos:42,  rem:0,  na:9,  estados:['RJ'],               cor:'#004561' },
+  { nome:'Viapol Ltda.',           nomeCompleto:'Viapol Ltda.',                                           total:53,  prov:1218042,  val:4111399,   pro:8,  pos:42,  rem:0,  na:3,  estados:['SP','RJ','BA'],      cor:'#58b031' },
+  { nome:'Transdata Engenharia',   nomeCompleto:'Transdata Engenharia e Movimentação Ltda.',               total:48,  prov:913154,   val:7656214,   pro:11, pos:37,  rem:0,  na:0,  estados:['RJ','SP','BA'],      cor:'#304f9d' },
+  { nome:'Transp. P. Ferreira',    nomeCompleto:'Transportadora Porto Ferreira Ltda.',                     total:47,  prov:2010828,  val:13089279,  pro:16, pos:30,  rem:1,  na:0,  estados:['SP','SC','MG','RJ'], cor:'#009edb' },
+  { nome:'Ingredion Brasil',       nomeCompleto:'Ingredion Brasil Ltda.',                                  total:47,  prov:2062741,  val:4653723,   pro:7,  pos:36,  rem:1,  na:3,  estados:['SP','PR','PE','RJ'], cor:'#494092' },
+  { nome:'Eurochem',               nomeCompleto:'Eurochem Comercio de Produtos Químicos Ltda.',            total:46,  prov:3873284,  val:11951225,  pro:31, pos:12,  rem:2,  na:1,  estados:['PR','SP','MG','MA'], cor:'#bb274b' },
 ];
 
 const ESTADOS_DATA = [
@@ -860,15 +865,14 @@ function renderClientes(){
   document.getElementById('cli-cards').innerHTML = CLIENTES_DATA.map(c=>{
     const pctProc = (c.total/totalProc*100).toFixed(1);
     const pctProv = (c.prov/totalProv*100).toFixed(1);
-    const taxaRisco = (c.pro/c.total*100).toFixed(0);
     const cor = c.cor;
     return `<div class="adv-card" style="border-color:${cor}33">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">
-        <div>
-          <div style="font-size:14px;font-weight:800;color:#111d30">${c.nome}</div>
-          <div style="font-size:11px;color:#6d6e71;margin-top:2px">${c.setor} · ${c.estados.join(', ')}</div>
+        <div style="min-width:0">
+          <div style="font-size:13.5px;font-weight:800;color:#111d30;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${c.nomeCompleto}</div>
+          <div style="font-size:11px;color:#6d6e71;margin-top:2px">${c.estados.join(', ')}</div>
         </div>
-        <div style="width:36px;height:36px;border-radius:9px;background:${cor}18;border:1.5px solid ${cor}55;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${cor};flex-shrink:0">${c.sigla[0]}</div>
+        <div style="width:36px;height:36px;border-radius:9px;background:${cor}18;border:1.5px solid ${cor}55;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:900;color:${cor};flex-shrink:0;margin-left:8px">${c.nomeCompleto[0]}</div>
       </div>
       <div style="display:flex;height:5px;border-radius:99px;overflow:hidden;gap:2px;margin-bottom:12px">
         <div style="background:${VERM};width:${(c.pro/c.total*100).toFixed(0)}%"></div>
@@ -896,7 +900,7 @@ function renderClientes(){
     </div>`;
   }).join('');
 
-  const nomes = CLIENTES_DATA.map(c=>c.nome.length>18?c.nome.slice(0,16)+'…':c.nome);
+  const nomes = CLIENTES_DATA.map(c=>c.nome);
   const cores  = CLIENTES_DATA.map(c=>c.cor);
 
   charts['cli-bar'] = new Chart(document.getElementById('c-cli-bar'),{
@@ -919,7 +923,7 @@ function renderClientes(){
   charts['cli-prov'] = new Chart(document.getElementById('c-cli-prov'),{
     type:'bar',
     data:{
-      labels: sortedProv.map(c=>c.nome.length>18?c.nome.slice(0,16)+'…':c.nome),
+      labels: sortedProv.map(c=>c.nome),
       datasets:[{ label:'Provisão (R$)', data:sortedProv.map(c=>c.prov), backgroundColor:sortedProv.map(c=>c.cor+'cc'), borderRadius:6, borderSkipped:false }]
     },
     options:{
@@ -935,7 +939,7 @@ function renderClientes(){
   charts['cli-pizza'] = new Chart(document.getElementById('c-cli-pizza'),{
     type:'doughnut',
     data:{
-      labels: CLIENTES_DATA.map(c=>c.nome),
+      labels: CLIENTES_DATA.map(c=>c.nomeCompleto),
       datasets:[{ data:CLIENTES_DATA.map(c=>c.total), backgroundColor:cores, borderWidth:3, borderColor:'#fff', hoverOffset:8 }]
     },
     options:{ plugins:{ legend:{position:'bottom',labels:{padding:10,boxWidth:10,font:{size:10}}}, tooltip:{...TT}}, cutout:'58%' }
